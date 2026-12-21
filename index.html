@@ -114,11 +114,11 @@ const MATHS=[
 ["Probability","Probabilities add to 1. Independent events: multiply.","Without replacement, both top and bottom drop by 1.",false,()=>{const r=R(3,7),b=R(2,7),t=r+b;return q(`A bag has ${r} red and ${b} blue. Two taken without replacement. P(both red)?`,fr(r*(r-1),t*(t-1)),[fr(r*r,t*t),fr(r,t),fr(2*r-1,2*t-1)],`${r}/${t} x ${r-1}/${t-1}`)}],
 ["Indices and standard form","Multiply: add powers. Divide: subtract. Power of a power: multiply.","Standard form needs a number from 1 up to (not including) 10.",false,()=>{const a=R(3,9),b=R(2,6);if(Math.random()<.5)return q(`Simplify x^${a} × x^${b}`,`x^${a+b}`,[`x^${a*b}`,`2x^${a+b}`,`x^${a-b}`],"add the powers");const m=R(11,99)/10;return q(`Write ${Math.round(m*1e4)} in standard form`,`${m} × 10^4`,[`${rn(m*10)} × 10^3`,`${m} × 10^5`,`${m} × 10^3`],"decimal point moves 4 places")}],
 ["Averages","Mean = total / how many. Median = middle when ordered.","Order the list before finding the median.",false,()=>{const n=R(5,15),x=R(5,20),o=R(1,4);const nx=n+6*o;return q(`5 numbers have mean ${n}. A sixth number makes the mean ${n+o}. What is it?`,n+6*o,[n+o,n+5*o,6*o],`6 x ${n+o} - 5 x ${n} = ${nx}`)}],
-["Quadratics","x² + bx + c = (x + p)(x + q) where p + q = b and pq = c. Roots are -p and -q.","The roots have the opposite sign to the numbers in the brackets.",true,()=>{let p=R(-8,8)||3,s=R(-8,8)||-2;if(p===s||p===-s)s=p+1||2;if(!s||p+s===0)s=p+2||1;const b=-(p+s),c=p*s,sq=b?` ${b<0?"-":"+"} ${Math.abs(b)===1?"":Math.abs(b)}x`:"",f=(u,v)=>`x = ${Math.min(u,v)} or ${Math.max(u,v)}`;return q(`Solve x²${sq} ${c<0?"-":"+"} ${Math.abs(c)} = 0`,f(p,s),[f(-p,-s),f(-p,s),f(p,-s)],`roots multiply to ${c} and add to ${p+s}`)}],
+["Quadratics","x² + bx + c = (x + p)(x + q) where p + q = b and pq = c. Roots are -p and -q.","The roots have the opposite sign to the numbers in the brackets.",false,()=>{let p=R(-8,8)||3,s=R(-8,8)||-2;if(p===s||p===-s)s=p+1||2;if(!s||p+s===0)s=p+2||1;const b=-(p+s),c=p*s,sq=b?` ${b<0?"-":"+"} ${Math.abs(b)===1?"":Math.abs(b)}x`:"",f=(u,v)=>`x = ${Math.min(u,v)} or ${Math.max(u,v)}`;return q(`Solve x²${sq} ${c<0?"-":"+"} ${Math.abs(c)} = 0`,f(p,s),[f(-p,-s),f(-p,s),f(p,-s)],`roots multiply to ${c} and add to ${p+s}`)}],
 ["Surds","√(a²b) = a√b.","√(a + b) is not √a + √b.",true,()=>{const a=R(2,6),b=pick([2,3,5,6,7]);return q(`Simplify √${a*a*b}`,`${a}√${b}`,[`${b}√${a}`,`${a*a}√${b}`,`${a}√${a*b}`],`√${a*a} x √${b}`)}],
-["Trigonometry","SOH CAH TOA.","Calculator must be in degrees.",true,()=>{const h=R(3,20)*2,[ang,fn,side,val]=pick([[30,"sin","opposite",h/2],[60,"cos","adjacent",h/2]]);return q(`Hypotenuse ${h} cm, angle ${ang}°. Length of the ${side} side?`,val,[h,h*2,rn(h*.866)],`${h} x ${fn} ${ang}°`)}]
+["Trigonometry","SOH CAH TOA.","Calculator must be in degrees.",false,()=>{const h=R(3,20)*2,[ang,fn,side,val]=pick([[30,"sin","opposite",h/2],[60,"cos","adjacent",h/2]]);return q(`Hypotenuse ${h} cm, angle ${ang}°. Length of the ${side} side?`,val,[h,h*2,rn(h*.866)],`${h} x ${fn} ${ang}°`)}]
 ,
-["Simultaneous equations","Make one letter's coefficients match, then add or subtract.","Substitute back to find the second letter.",true,()=>{const x=R(1,8),y=R(1,8),a=R(2,5);return q(`Solve ${a}x + y = ${a*x+y} and x + y = ${x+y}`,`x = ${x}, y = ${y}`,[`x = ${y}, y = ${x+1}`,`x = ${x+1}, y = ${y}`,`x = ${x}, y = ${y+1}`],`subtract: ${a-1}x = ${(a-1)*x}`)}]
+["Simultaneous equations","Make one letter's coefficients match, then add or subtract.","Substitute back to find the second letter.",false,()=>{const x=R(1,8),y=R(1,8),a=R(2,5);return q(`Solve ${a}x + y = ${a*x+y} and x + y = ${x+y}`,`x = ${x}, y = ${y}`,[`x = ${y}, y = ${x+1}`,`x = ${x+1}, y = ${y}`,`x = ${x}, y = ${y+1}`],`subtract: ${a-1}x = ${(a-1)*x}`)}]
 ];const add=(n,...qs)=>BANK.find(b=>b[1]===n)[4].push(...qs);
 add("Literature: A Christmas Carol",
 ["How is the book divided?","Five staves","Three acts","Ten chapters","Four parts","Staves are musical, like the 'carol' in the title."],
@@ -147,7 +147,7 @@ BANK.push(["eng","Literature: comparing poems","One poem is printed; you pick an
 ["Best comparison opening","Both poets present power, but in different ways","Poem one is about power. Poem two is too.","I will now write about two poems","The first poem has four stanzas","Start with the shared idea and the difference."]]]);
 
 const KEY="gcseArcade",app=document.getElementById("app");
-let S={xp:0,best:{},box:{},mins:{},days:[],tier:"H",triple:false};
+let S={xp:0,best:{},box:{},mins:{},days:[],mtier:"F",triple:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const day=()=>new Date().toLocaleDateString("en-CA");
@@ -158,8 +158,8 @@ const btn=(t,f,c="")=>el("button",{class:c,onclick:f},t);
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.floor(Math.random()*i);[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
 const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
 const SUBJ={maths:"Maths (Edexcel)",eng:"English (AQA)",sci:"Science (AQA)"};
-const allow=f=>!(f==="H"&&S.tier!=="H")&&!(f==="T"&&!S.triple);
-function topics(s){if(s==="maths")return MATHS.filter(m=>S.tier==="H"||!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
+const allow=f=>!(f==="T"&&!S.triple);
+function topics(s){if(s==="maths")return MATHS.filter(m=>S.mtier==="H"||!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
  return BANK.filter(b=>b[0]===s).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
 const all=()=>["maths","eng","sci"].flatMap(topics);
 function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
@@ -173,7 +173,7 @@ function home(){clearInterval(timer);const d=due();
  el("div",{class:"card"},el("b",{},d.length?`${d.length} to bring back today`:"Nothing due for review"),el("div",{class:"mut"},"Wrong answers return the same day, right ones after 1, 3, 7, 14 and 30 days."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
  el("h2",{},"Pick a subject"),el("div",{class:"grid"},...Object.keys(SUBJ).map(k=>btn(SUBJ[k],()=>subject(k)))),
  el("h2",{},"60 second blitz"),el("div",{class:"row"},...["maths","eng","sci","mix"].map(k=>btn(`${SUBJ[k]?.split(" ")[0]||"Everything"} · best ${S.best[k]||0}`,()=>blitz(k)))),
- el("h2",{},"Settings"),el("div",{class:"row"},btn("Higher tier",()=>{S.tier="H";save();home()},S.tier==="H"?"on":""),btn("Foundation tier",()=>{S.tier="F";save();home()},S.tier==="F"?"on":"")))}
+ el("h2",{},"Settings"),el("div",{class:"row"},btn("Maths: Foundation",()=>{S.mtier="F";save();home()},S.mtier==="F"?"on":""),btn("Maths: Higher",()=>{S.mtier="H";save();home()},S.mtier==="H"?"on":"")))}
 function subject(s){show(btn("← Home",home),el("h1",{},SUBJ[s]),el("div",{class:"grid"},...topics(s).map(t=>btn(t.name,()=>lesson(t,s)))))}
 function lesson(t,s){const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
  show(btn("← Back",()=>subject(s)),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}

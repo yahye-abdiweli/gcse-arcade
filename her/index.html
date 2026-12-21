@@ -644,7 +644,7 @@ function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,li
    btn("Check",()=>{const miss=list.filter((x,i)=>!boxes[i].checked);res.textContent=miss.length?"Now add these: "+miss.join("; "):"All covered. Ask a teacher to mark it, because a checklist cannot judge quality."},"main"),res)},"main");
  show(btn("← Back",()=>subject(s),"back"),el("h1",{},title),clock,ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
 
-const HER=true,REPORT_URL="",KEY=HER?"gcseArcadeHer":"gcseArcade2",app=document.getElementById("app");
+const HER=true,REPORT_URL="https://script.google.com/macros/s/AKfycbzJTm9Rj3pqsJtd-OAflbZF0fGduNpzyC2HaRC_gjesbl4Xntiyw9xW-aoxUb_ZVQ/exec",KEY=HER?"gcseArcadeHer":"gcseArcade2",app=document.getElementById("app");
 let S={xp:0,best:{},box:{},mins:{},days:[],triple:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};

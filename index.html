@@ -207,7 +207,7 @@ function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,li
  show(btn("← Back",()=>subject(s)),el("h1",{},title),clock,ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
 
 const KEY="gcseArcade",app=document.getElementById("app");
-let S={xp:0,best:{},box:{},mins:{},days:[],mtier:"F",triple:false};
+let S={xp:0,best:{},box:{},mins:{},days:[],triple:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const day=()=>new Date().toLocaleDateString("en-CA");
@@ -217,9 +217,9 @@ function el(t,a={},...k){const e=document.createElement(t);for(const p in a)p.st
 const btn=(t,f,c="")=>el("button",{class:c,onclick:f},t);
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.floor(Math.random()*i);[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
 const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
-const SUBJ={maths:"Maths (Edexcel)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
+const SUBJ={maths:"Maths (Edexcel Foundation)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
 const allow=f=>!(f==="T"&&!S.triple);
-function topics(s){if(s==="maths")return MATHS.filter(m=>S.mtier==="H"||!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
+function topics(s){if(s==="maths")return MATHS.filter(m=>!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
  return BANK.filter(b=>b[0]===s).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
 const all=()=>Object.keys(SUBJ).flatMap(topics);
 function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
@@ -232,8 +232,7 @@ function home(){clearInterval(timer);const d=due();
  show(el("h1",{},"GCSE Arcade"),el("div",{class:"mut"},`${S.xp} XP · ${streak()} day streak · ${Math.round(S.mins[day()]||0)} min today`),
  el("div",{class:"card"},el("b",{},d.length?`${d.length} to bring back today`:"Nothing due for review"),el("div",{class:"mut"},"Wrong answers return the same day, right ones after 1, 3, 7, 14 and 30 days."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
  el("h2",{},"Pick a subject"),el("div",{class:"grid"},...Object.keys(SUBJ).map(k=>btn(SUBJ[k],()=>subject(k)))),
- el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${SUBJ[k]?.split(" ")[0]||"Everything"} · best ${S.best[k]||0}`,()=>blitz(k)))),
- el("h2",{},"Settings"),el("div",{class:"row"},btn("Maths: Foundation",()=>{S.mtier="F";save();home()},S.mtier==="F"?"on":""),btn("Maths: Higher",()=>{S.mtier="H";save();home()},S.mtier==="H"?"on":"")))}
+ el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${SUBJ[k]?.split(" ")[0]||"Everything"} · best ${S.best[k]||0}`,()=>blitz(k)))))}
 function subject(s){clearInterval(timer);show(btn("← Home",home),el("h1",{},SUBJ[s]),...(EXAM.some(q=>q[0]===s)?[el("h2",{},"Exam questions: write, then mark"),el("div",{class:"grid"},...EXAM.filter(q=>q[0]===s).map(q=>btn(`${q[1]} · ${q[2]} marks`,()=>exam(q,s))))]:[]),el("h2",{},"Quick recall"),el("div",{class:"grid"},...topics(s).map(t=>btn(t.name,()=>lesson(t,s)))))}
 function lesson(t,s){const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
  show(btn("← Back",()=>subject(s)),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}

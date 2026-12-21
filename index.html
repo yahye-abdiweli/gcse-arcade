@@ -277,6 +277,238 @@ const EXAM=[
 ["rs","RS: Christianity (12 marks)",12,15,"","'The resurrection is the most important Christian belief.' Evaluate this statement.",EVAL],
 ["rs","RS: Islam (12 marks)",12,15,"","'Prayer is the most important of the Five Pillars.' Evaluate this statement.",EVAL]
 ];
+for(let i=BANK.length-1;i>=0;i--)if(BANK[i][0]==="sci")BANK.splice(i,1);
+const SC=(name,note,watch,rows)=>BANK.push(["sci",name,note,watch,rows.trim().split("\n").map(r=>{const p=r.split("|");if(p.length!==6)throw Error("bad row "+r);return p})]);
+SC("B1 Cell biology","Eukaryotes have a nucleus, prokaryotes do not. Mitosis makes identical cells. Diffusion, osmosis and active transport move substances.","Magnification = image size / real size, in the same units.",`
+Where does aerobic respiration mainly happen?|Mitochondria|Ribosomes|Nucleus|Chloroplasts|Ribosomes make proteins.
+Which structure is found in plant cells but not animal cells?|Cell wall|Cell membrane|Mitochondrion|Ribosome|Made of cellulose.
+Bacterial DNA is found in|a loop and plasmids|a nucleus|chloroplasts|mitochondria|Bacteria are prokaryotes.
+What is mitosis used for?|Growth and repair|Making gametes|Halving chromosomes|Creating variation|Two identical cells.
+Osmosis is the movement of|water through a partially permeable membrane|any particle up a gradient|solute using energy|gas through stomata only|Dilute to concentrated solution.
+Active transport needs|energy from respiration|no energy|a concentrated to dilute gradient|light only|It moves against the gradient.
+A stem cell can|differentiate into other cell types|only divide once|never divide|only make red blood cells|Embryonic stem cells can make most types.
+A villus is adapted for absorption by having|a thin wall and good blood supply|a thick wall|few capillaries|a small surface area|Short diffusion path and steep gradient.
+1 mm in micrometres|1000|100|10|10000|Needed for magnification.`);
+SC("B2 Organisation","Cells, tissues, organs, organ systems. Enzymes digest food. The heart is a double pump. Plants move water in xylem and sugar in phloem.","Enzymes denature; they are not killed.",`
+Which enzyme breaks down starch?|Amylase|Protease|Lipase|Bile|Makes sugars.
+Lipase turns fats into|fatty acids and glycerol|amino acids|glucose|maltose only|Learn the three enzyme pairs.
+What does bile do?|Emulsifies fat and neutralises acid|Digests protein|Makes starch|Kills all enzymes|It is not an enzyme.
+Which vessel carries oxygenated blood from the lungs?|Pulmonary vein|Pulmonary artery|Aorta|Vena cava|Veins go to the heart.
+Which vessel has thick muscular walls?|Artery|Vein|Capillary|Alveolus|High pressure.
+The natural pacemaker is in the|right atrium|left ventricle|aorta|lungs|A group of cells sets the rate.
+A stent is used to|keep a coronary artery open|replace a valve|lower cholesterol in the liver|speed the heart|Treats coronary heart disease.
+Transpiration is faster when it is|warm, windy and bright|cold and still|humid and dark|cold and humid|More evaporation and open stomata.
+Phloem transports|dissolved sugars|water only|oxygen|mineral ions only|This is translocation.`);
+SC("B3 Infection and response","Pathogens: bacteria, viruses, fungi, protists. White blood cells defend. Vaccines give memory. New drugs are tested before use.","Antibiotics do not work on viruses.",`
+Measles is caused by a|virus|bacterium|fungus|protist|Spread by droplets.
+Salmonella is caused by a|bacterium|virus|protist|fungus|Food poisoning.
+Malaria is caused by a|protist|virus|bacterium|fungus|Mosquitoes are the vector.
+Rose black spot is a|fungal disease|viral disease|bacterial disease|deficiency disease|Reduces photosynthesis.
+Which is NOT a way white blood cells defend us?|Carrying oxygen|Phagocytosis|Making antibodies|Making antitoxins|Red blood cells carry oxygen.
+A vaccine contains|a dead or inactive pathogen|antibiotics|red blood cells|live toxins only|Memory cells respond faster next time.
+MRSA is a problem because it is|resistant to antibiotics|a new virus|spread by mosquitoes|a fungus|Caused by natural selection.
+In a double-blind trial, who knows who has the placebo?|Neither patients nor doctors|Only patients|Only doctors|Everyone|Reduces bias.
+Preclinical testing uses|cells, tissues and live animals|healthy volunteers|patients|the general public|Tests toxicity first.`);
+SC("B4 Bioenergetics","Photosynthesis: carbon dioxide + water makes glucose + oxygen, using light. Respiration releases energy.","Respiration is not breathing.",`
+Photosynthesis is|endothermic|exothermic|anaerobic|a type of respiration|It takes in light energy.
+Products of photosynthesis|Glucose and oxygen|Carbon dioxide and water|Starch and nitrogen|Lactic acid|Glucose can be stored as starch.
+Which is a limiting factor?|Light intensity|Soil colour|Leaf age in days only|Oxygen in soil|Also CO2 and temperature.
+If lamp distance doubles, light intensity becomes|a quarter|a half|double|four times|Inverse square law.
+Aerobic respiration products|Carbon dioxide and water|Glucose and oxygen|Lactic acid|Ethanol only|Releases the most energy.
+Anaerobic respiration in muscles makes|lactic acid|ethanol|carbon dioxide and water|oxygen|Causes oxygen debt.
+Fermentation in yeast makes|ethanol and carbon dioxide|lactic acid|water only|glucose|Used in bread and brewing.
+Where is lactic acid taken to be broken down?|Liver|Lungs|Kidneys|Stomach|Converted back to glucose.`);
+SC("B5 Homeostasis and response","Receptor, coordinator, effector. Nerves are fast and brief. Hormones are slower and longer lasting. Negative feedback keeps conditions steady.","Glucagon and glycogen are different things.",`
+Order in a reflex arc|Sensory, relay, motor neurone|Motor, relay, sensory|Relay, motor, sensory|Sensory, motor, relay|Reflexes are automatic.
+The gap between neurones is a|synapse|axon|receptor|gland|A chemical crosses it.
+Insulin makes blood glucose|fall|rise|stay the same|turn into oxygen|Stored as glycogen.
+Glucagon turns|glycogen into glucose|glucose into glycogen|fat into protein|starch into insulin|Raises blood glucose.
+Type 1 diabetes is|the pancreas making too little insulin|cells ignoring insulin|too much insulin|a viral infection of the liver|Treated with injections.
+Which hormone causes ovulation?|LH|FSH|Oestrogen|Progesterone|FSH matures the egg.
+Which hormone maintains the uterus lining?|Progesterone|LH|FSH|Adrenaline|Oestrogen rebuilds it.
+IVF first gives the mother|FSH and LH|insulin|progesterone only|testosterone|Stimulates eggs to mature.
+Adrenaline is released by the|adrenal glands|thyroid|pancreas|pituitary|Prepares for fight or flight.`);
+SC("B6 Inheritance, variation and evolution","DNA makes genes on chromosomes. Meiosis makes gametes. Natural selection drives evolution.","Individuals do not choose to adapt.",`
+Meiosis produces|four different cells with half the chromosomes|two identical cells|one cell|four identical cells|Used for gametes.
+How many chromosomes in a human body cell?|46|23|92|44|23 pairs.
+A gene is|a section of DNA coding for a protein|a whole chromosome|a type of cell|a protein|It codes for a sequence of amino acids.
+Two heterozygous parents (Bb x Bb). Chance of bb?|25%|50%|75%|0%|BB, Bb, Bb, bb.
+Cystic fibrosis is caused by|a recessive allele|a dominant allele|a virus|a poor diet|Polydactyly is dominant.
+Male sex chromosomes|XY|XX|YY|XO|Female is XX.
+Natural selection begins with|variation from mutations|organisms choosing to change|identical individuals|human breeding|The best adapted survive and breed.
+In genetic engineering, a gene is cut out using|enzymes|antibiotics|hormones|lenses|A vector carries it into cells.
+Selective breeding can cause|inbreeding and inherited defects|more variation|new species overnight|no change|Smaller gene pool.
+The broadest classification group listed|Kingdom|Species|Genus|Family|Linnaeus: kingdom down to species.`);
+SC("B7 Ecology","Communities depend on each other. Carbon and water cycle. Human activity affects biodiversity.","Energy is lost at each level of a food chain.",`
+A community is|all the populations in a habitat|one species|only the plants|the non-living factors|Add abiotic factors to get an ecosystem.
+Which is abiotic?|Temperature|Predators|Disease|Competition|Non-living.
+Food chains always start with a|producer|primary consumer|predator|decomposer|Usually a green plant.
+Which process removes CO2 from the air?|Photosynthesis|Respiration|Combustion|Decay|The others release it.
+A quadrat is used to|estimate population size|measure temperature|catch birds|test soil pH|Place at random.
+A transect shows|how distribution changes along a line|total population exactly|the food web|carbon levels|For changes across a gradient.
+Peat should not be destroyed because it|releases CO2 and loses habitats|is a fuel we cannot burn|adds oxygen|causes acid rain only|Peat is a carbon store.
+Biodiversity means|the variety of species|the number of one species|the mass of plants|the amount of rain|High biodiversity gives stability.`);
+SC("C1 Atomic structure and periodic table","Protons = atomic number. Neutrons = mass number - atomic number. Elements are arranged by atomic number.","Mendeleev ordered by atomic weight and left gaps.",`
+Atomic number 11, mass number 23. Neutrons?|12|11|23|34|23 - 11.
+Charge of a neutron|0|+1|-1|+2|Protons +1, electrons -1.
+Isotopes have|same protons, different neutrons|same neutrons, different protons|different charges|different electrons only|Same element.
+Electron structure of sodium (11)|2,8,1|2,9|8,2,1|2,8,8,1|Group 1.
+The plum pudding model was replaced after|the alpha scattering experiment|Chadwick found electrons|chromatography|the mole was defined|It showed a small dense nucleus.
+Group 1 reactivity down the group|increases|decreases|stays the same|falls to zero|Outer electron lost more easily.
+Group 7 reactivity down the group|decreases|increases|stays the same|doubles|Harder to gain an electron.
+Group 0 elements are unreactive because they have|full outer shells|no electrons|no protons|one outer electron|Noble gases.
+Which method separates a soluble solid from water to keep the water?|Distillation|Filtration|Chromatography|Sieving|Evaporate then condense.`);
+SC("C2 Bonding and structure","Ionic: transfer of electrons. Covalent: shared pairs. Metallic: positive ions and delocalised electrons.","Melting small molecules does not break covalent bonds.",`
+Sodium chloride has|ionic bonding|covalent bonding|metallic bonding|no bonding|Metal and non-metal.
+Charge on a magnesium ion|2+|2-|1+|3+|Loses two electrons.
+Ionic compounds conduct when|molten or dissolved|solid|always|never|Ions must be free to move.
+Simple molecules have low boiling points because of|weak forces between molecules|weak covalent bonds|free electrons|strong ionic bonds|Intermolecular forces.
+Diamond is hard because each carbon forms|four strong covalent bonds|three bonds|ionic bonds|weak layers|Giant covalent.
+Graphite conducts because it has|delocalised electrons|free ions|four bonds per atom|metal atoms|Three bonds each.
+Alloys are harder than pure metals because|different sized atoms stop layers sliding|bonds become covalent|electrons are removed|layers slide more|Distorted layers.
+Graphene is|a single layer of graphite|a type of diamond|an ionic lattice|a metal alloy|Strong and conductive.`);
+SC("C3 Quantitative chemistry","Mass is conserved. Moles = mass / Mr. Concentration = mass / volume in g/dm3.","Divide cm3 by 1000 to get dm3.",`
+Mr of CO2 (C=12, O=16)|44|28|40|56|12 + 32.
+Moles in 36 g of water (Mr 18)|2|0.5|18|648|mass / Mr.
+Mass of 0.5 mol of NaOH (Mr 40)|20 g|80 g|40.5 g|0.0125 g|moles x Mr.
+The Avogadro constant is|6.02 x 10^23|6.02 x 10^-23|3 x 10^8|9.8|Particles in one mole.
+The limiting reactant is the one that|gets used up first|is left over|is a catalyst|has the biggest Mr|It decides the amount of product.
+Concentration of 10 g in 500 cm3|20 g/dm3|5 g/dm3|0.02 g/dm3|50 g/dm3|10 / 0.5.
+Mass seems to fall when a carbonate reacts in an open flask because|a gas escapes|atoms are destroyed|water freezes|mass is not conserved|CO2 leaves.
+% of O in CO2 by mass, to nearest whole|73|36|67|27|32 / 44.`);
+SC("C4 Chemical changes","Reactivity series, acids and electrolysis. OIL RIG: oxidation is loss of electrons.","Strong means fully ionised. Concentrated means a lot per volume.",`
+Most reactive of these|Potassium|Zinc|Iron|Copper|Top of the series.
+Metals below carbon are extracted by|reduction with carbon|electrolysis only|filtration|distillation|Above carbon needs electrolysis.
+Acid + metal gives|salt + hydrogen|salt + water|salt + CO2|water only|Squeaky pop test.
+Acid + carbonate gives|salt + water + carbon dioxide|salt + hydrogen|salt only|oxygen|Fizzing.
+Ions that make solutions acidic|H+|OH-|O2-|Cl-|Alkalis give OH-.
+pH falls by 1. Hydrogen ion concentration becomes|10 times greater|10 times smaller|2 times greater|1 greater|Logarithmic scale.
+In electrolysis, positive ions go to the|cathode|anode|wire|battery|Cathode is negative.
+Electrolysis of molten lead bromide gives at the anode|bromine|lead|hydrogen|oxygen|Negative ions lose electrons.
+Aluminium oxide is dissolved in cryolite to|lower the melting point|make it react with carbon|stop conduction|add colour|Saves energy.`);
+SC("C5 Energy changes","Exothermic gives out energy. Endothermic takes it in. Breaking bonds takes energy, making bonds releases it.","The sign of the overall change: energy in minus energy out.",`
+Which is exothermic?|Combustion|Thermal decomposition|Citric acid with sodium hydrogencarbonate|Melting ice|Also neutralisation.
+In an endothermic reaction the surroundings|get colder|get hotter|stay the same|catch fire|Energy is taken in.
+Activation energy is|the minimum energy to react|the energy released|the energy of products|heat lost|Peak of the profile.
+In an exothermic profile, products are|lower than reactants|higher than reactants|level with reactants|above the peak|Energy left the system.
+Bond breaking is|endothermic|exothermic|neither|a catalyst|Bond making is exothermic.
+Energy to break 700 kJ, released 900 kJ. Change?|-200 kJ|+200 kJ|1600 kJ|-1600 kJ|700 - 900, exothermic.`);
+SC("C6 Rate and equilibrium","Temperature, concentration, pressure, surface area and catalysts change rate. Reversible reactions can reach equilibrium.","At equilibrium both reactions continue at equal rates.",`
+Raising temperature speeds reactions because collisions are|more frequent and more energetic|less frequent|gentler|fewer|Give both points.
+Smaller pieces react faster because of a larger|surface area to volume ratio|mass|activation energy|volume only|More collisions.
+A catalyst works by|lowering activation energy|raising temperature|being used up|adding particles|A different pathway.
+Mean rate equals|amount changed / time|time / amount|amount x time|time - amount|Units such as g/s or cm3/s.
+At equilibrium|forward and reverse rates are equal|reactions stop|there is only product|amounts must be equal|In a closed system.
+More pressure shifts equilibrium to the side with|fewer gas molecules|more gas molecules|the catalyst|no change ever|Le Chatelier.
+Raising temperature favours the|endothermic direction|exothermic direction|neither|faster catalyst|To oppose the change.`);
+SC("C7 Organic chemistry","Crude oil is a mixture of hydrocarbons, separated by fractional distillation. Cracking makes shorter molecules.","Alkanes: CnH2n+2. Alkenes: CnH2n.",`
+The first four alkanes in order|Methane, ethane, propane, butane|Ethane, methane, butane, propane|Methane, propane, ethane, butane|Butane, propane, methane, ethane|1 to 4 carbons.
+Formula of propane|C3H8|C3H6|C2H6|C4H10|CnH2n+2.
+Longer hydrocarbons are|more viscous and less flammable|runnier|easier to ignite|lower boiling|Stronger intermolecular forces.
+Complete combustion gives|carbon dioxide and water|carbon monoxide only|soot|hydrogen|Incomplete gives CO and soot.
+Cracking produces|alkanes and alkenes|only water|polymers directly|salts|Uses catalyst or steam.
+Test for an alkene|Bromine water turns colourless|Limewater goes cloudy|Squeaky pop|Glowing splint relights|Alkanes leave it orange.`);
+SC("C8 Chemical analysis","Pure means one substance only. Rf = distance moved by substance / distance moved by solvent.","Draw the start line in pencil.",`
+A pure substance melts|at one fixed temperature|over a wide range|never|only under pressure|Impurities widen the range.
+A formulation is|a mixture designed for a purpose|a single element|a new compound|a pure metal|Paint, medicines, fuels.
+Spot moves 3 cm, solvent 6 cm. Rf?|0.5|2|3|9|3 / 6.
+Test for hydrogen|Burning splint gives a squeaky pop|Relights a glowing splint|Turns limewater cloudy|Bleaches litmus|Learn all four tests.
+Test for oxygen|Relights a glowing splint|Squeaky pop|Cloudy limewater|Turns litmus red|Gas test.
+Test for chlorine|Bleaches damp litmus paper|Relights a splint|Squeaky pop|Turns limewater cloudy|Toxic gas.
+Test for carbon dioxide|Limewater turns cloudy|Splint pops|Litmus bleaches|Splint relights|Calcium carbonate forms.`);
+SC("C9 Atmosphere","Early atmosphere was mostly CO2 from volcanoes. Algae and plants added oxygen. Greenhouse gases warm the Earth.","Climate change and ozone are different issues.",`
+Today the air is about|80% nitrogen, 20% oxygen|80% oxygen, 20% nitrogen|50% CO2|100% oxygen|Plus small amounts of others.
+Oxygen increased mainly because of|photosynthesis|volcanoes|respiration|combustion|Algae first.
+CO2 decreased because it|dissolved in oceans and formed rocks|escaped into space|became nitrogen|was burnt|Also photosynthesis and fossil fuels.
+Which is a greenhouse gas?|Methane|Nitrogen|Oxygen|Argon|Also water vapour and CO2.
+Greenhouse gases absorb|longer wavelength radiation from Earth|all sunlight|short wavelength only|sound|They trap heat.
+Carbon monoxide is dangerous because it|stops blood carrying oxygen|causes acid rain|is a greenhouse gas only|smells strongly|Colourless and odourless.
+Acid rain is caused by|sulfur dioxide and nitrogen oxides|methane|argon|water vapour|From burning fuels.`);
+SC("C10 Using resources","Finite and renewable resources, water treatment, recycling and life cycle assessments.","Potable does not mean pure.",`
+Potable water is|safe to drink|chemically pure|salt water|distilled only|It still contains dissolved substances.
+Fresh water is usually treated by|filtration then sterilising|distillation|cracking|electrolysis|Chlorine, ozone or UV.
+Desalination is costly because it needs|a lot of energy|expensive filters only|rare metals|sunlight|Distillation or reverse osmosis.
+Phytomining uses|plants to absorb metals|bacteria to make leachate|electricity only|blast furnaces|Bioleaching uses bacteria.
+A life cycle assessment studies|environmental impact from raw material to disposal|only the price|only manufacturing|advertising|Some parts need judgement.
+Sewage treatment includes|screening, sedimentation and digestion|cracking and distillation|electrolysis only|chromatography|Sludge is digested anaerobically.`);
+SC("P1 Energy","Energy moves between stores. Ek = half m v^2. Ep = mgh. Efficiency = useful out / total in.","Energy is never used up; it is dissipated.",`
+Kinetic energy of 2 kg at 3 m/s|9 J|6 J|18 J|3 J|0.5 x 2 x 9.
+Gravitational potential energy of 5 kg raised 2 m (g=9.8)|98 J|10 J|49 J|19.6 J|mgh.
+Power = |energy / time|energy x time|time / energy|force x mass|In watts.
+Device takes 200 J, gives 50 J useful. Efficiency?|25%|4%|75%|150%|50 / 200.
+Which is renewable?|Tidal|Coal|Natural gas|Nuclear fuel|Nuclear is low carbon, not renewable.
+Specific heat capacity is energy to raise|1 kg by 1 degree C|1 g to boiling|any mass by 100 degrees|1 kg to melt|E = mc x temperature change.
+To reduce unwanted energy transfer in a house|add thermal insulation|use thinner walls|open windows|paint it black|Lower thermal conductivity.`);
+SC("P2 Electricity","Q = It. V = IR. P = VI = I^2 R. E = QV. Series shares voltage; parallel shares current.","An ammeter goes in series, a voltmeter in parallel.",`
+12 V drives 3 A. Resistance?|4 ohms|36 ohms|0.25 ohms|15 ohms|V / I.
+Charge from 2 A for 30 s|60 C|15 C|32 C|0.07 C|Q = It.
+In series, the current is|the same everywhere|shared|zero|doubled|One path.
+Adding a resistor in parallel makes total resistance|decrease|increase|stay the same|double|More paths.
+As a filament lamp gets hot, resistance|increases|decreases|is zero|stays constant|Curved IV graph.
+A thermistor's resistance falls when|temperature rises|temperature falls|light falls|current stops|An LDR responds to light.
+UK mains|230 V, 50 Hz a.c.|12 V d.c.|230 V d.c.|50 V, 230 Hz|Learn both.
+Earth wire colour|Green and yellow|Blue|Brown|Red|Live brown, neutral blue.
+The national grid uses high voltage to|reduce energy lost in cables|increase current|make it safer to touch|store energy|Lower current, less heating.`);
+SC("P3 Particle model","Density = mass / volume. Internal energy is kinetic plus potential energy of particles.","Temperature stays constant during a change of state.",`
+Density of 200 g in 50 cm3|4 g/cm3|0.25 g/cm3|250 g/cm3|10000 g/cm3|m / V.
+Changes of state are|physical and reversible|chemical|permanent|nuclear|Mass is conserved.
+During melting, temperature|stays the same|rises|falls|doubles|Energy breaks bonds between particles.
+Specific latent heat is energy to|change state of 1 kg|raise 1 kg by 1 degree|heat 1 kg to 100|cool a gas|E = mL.
+Solid to gas directly is|sublimation|condensation|evaporation|freezing|Such as dry ice.
+Heating a gas at fixed volume raises|pressure|mass|density|particle size|Faster, harder collisions.`);
+SC("P4 Atomic structure","Alpha, beta, gamma and neutron radiation. Half-life. Irradiation and contamination differ.","Irradiating something does not make it radioactive.",`
+An alpha particle is|two protons and two neutrons|a fast electron|an EM wave|one neutron|A helium nucleus.
+A beta particle is|a fast electron from the nucleus|a helium nucleus|a proton|light|A neutron becomes a proton.
+Most penetrating|Gamma|Alpha|Beta|All equal|Reduced by thick lead.
+Most ionising|Alpha|Beta|Gamma|Neutral light|Short range.
+Alpha decay changes mass number by|-4|-2|+1|0|Atomic number falls by 2.
+800 counts, half-life 2 days. After 6 days?|100|200|267|400|Three half-lives.
+Contamination is|radioactive material getting on or in something|exposure to rays only|heating a sample|a type of decay|The hazard stays with you.`);
+SC("P5 Forces","Scalars have size, vectors have size and direction. F = ma. W = mg. Momentum = mv.","Terminal velocity: forces balance, so acceleration is zero.",`
+Which is a vector?|Velocity|Speed|Mass|Temperature|It has direction.
+Weight of 5 kg (g=9.8)|49 N|5 N|1.96 N|49 kg|W = mg.
+20 N on 4 kg. Acceleration?|5 m/s2|80 m/s2|0.2 m/s2|16 m/s2|F / m.
+Work done by 10 N over 3 m|30 J|13 J|3.3 J|7 J|W = Fs.
+Spring constant 100 N/m, extension 0.2 m. Force?|20 N|500 N|100.2 N|2 N|F = ke.
+Gradient of a velocity-time graph|acceleration|distance|speed|force|Area gives distance.
+Stopping distance equals|thinking plus braking distance|braking minus thinking|reaction time only|speed x mass|Speed increases both.
+Newton's third law pairs are|equal, opposite and on different objects|on the same object|unequal|only when still|Interaction pairs.
+Momentum of 1000 kg at 20 m/s|20000 kg m/s|50 kg m/s|1020 kg m/s|200000 kg m/s|p = mv.`);
+SC("P6 Waves","v = f x wavelength. Transverse and longitudinal. EM spectrum from radio to gamma.","All EM waves travel at the same speed in a vacuum.",`
+50 Hz, wavelength 4 m. Speed?|200 m/s|12.5 m/s|54 m/s|0.08 m/s|f x wavelength.
+Sound waves are|longitudinal|transverse|electromagnetic|able to cross a vacuum|Compressions and rarefactions.
+Longest wavelength EM wave|Radio|Gamma|X-ray|Visible|Lowest frequency.
+Used for satellite communications|Microwaves|Ultraviolet|Gamma|X-rays|They pass through the atmosphere.
+UV radiation can cause|skin cancer and premature ageing|no harm|broken bones|radio noise|Ionising at higher frequencies.
+Infrared is used for|thermal imaging|sterilising instruments|checking bones|tanning|Also cooking.
+Period of a 4 Hz wave|0.25 s|4 s|40 s|2 s|1 / f.
+Refraction happens because the wave|changes speed|changes frequency|stops|loses all energy|At a boundary.`);
+SC("P7 Magnetism and electromagnetism","Field lines run north to south. A current makes a magnetic field. The motor effect: F = BIl.","Fleming's left hand rule: thumb force, first finger field, second finger current.",`
+Field lines point from|north to south|south to north|east to west|negative to positive|Outside the magnet.
+An induced magnet is always|attracted|repelled|permanent|neutral forever|It loses magnetism when removed.
+A solenoid's field is made stronger by|adding an iron core|using fewer turns|lowering current|adding a plastic core|Also more turns or current.
+Force on 0.5 m wire, 2 A, field 0.3 T|0.3 N|2.8 N|1.2 N|0.03 N|BIl.
+In Fleming's left hand rule, the thumb shows|force|field|current|voltage|FBI.
+A motor spins faster with|a bigger current|a weaker magnet|fewer volts|no coil|Bigger force.`);
+SC("Required practicals","Know the independent, dependent and control variables, and why you repeat.","Say how you make it accurate, not just what you do.",`
+Test for starch|Iodine turns blue-black|Benedict's turns blue|Biuret turns purple|Limewater goes cloudy|Food tests.
+Test for protein|Biuret turns purple|Iodine turns black|Benedict's turns red|Splint pops|Food tests.
+Test for sugar (reducing)|Heat with Benedict's solution|Add iodine|Add Biuret|Add limewater|Turns towards brick red.
+The independent variable is the one you|change|measure|keep the same|ignore|Dependent is measured.
+In the potato osmosis practical, you measure|change in mass|colour|temperature|pH|Use percentage change.
+Pondweed bubbles measure the rate of|photosynthesis|respiration only|osmosis|digestion|Vary lamp distance.
+To find resistance of a wire you measure|voltage and current|mass and volume|force and length|time and temperature|R = V / I.
+Repeating and taking a mean|reduces the effect of random errors|removes all error|changes the variable|fixes a zero error|A systematic error stays.`);
+const six=["Six clear points in a logical order","Correct scientific words","Links cause to effect with 'because' or 'so'"];
+for(const [t,qn,l] of [
+["Biology: osmosis practical","Describe how to investigate the effect of sugar concentration on the mass of potato tissue.",["Range of concentrations","Same size potato pieces","Measure mass before and after","Blot dry before weighing","Same time and temperature","Percentage change, repeat, mean"]],
+["Biology: blood glucose","Explain how the body controls blood glucose concentration.",["Pancreas detects the level","Too high: insulin released","Glucose enters cells; stored as glycogen","Too low: glucagon released","Glycogen converted to glucose","This is negative feedback"]],
+["Biology: natural selection","Explain how bacteria become resistant to antibiotics.",["Mutation gives variation","Some bacteria are resistant","Antibiotic kills the non-resistant","Resistant ones survive and reproduce","Allele passed on","Resistant population spreads"]],
+["Chemistry: electrolysis","Explain how aluminium is extracted from aluminium oxide.",["Dissolved in molten cryolite to lower melting point","Molten so ions can move","Al3+ goes to cathode and gains electrons","Oxide ions go to anode and lose electrons","Oxygen forms","Carbon anode burns to CO2 and is replaced"]],
+["Chemistry: making a salt","Describe how to make pure dry copper sulfate crystals from copper oxide and sulfuric acid.",["Warm the acid","Add copper oxide until no more reacts","Filter off the excess","Heat to evaporate some water","Leave to crystallise","Pat dry"]],
+["Physics: specific heat capacity","Describe how to measure the specific heat capacity of a metal block.",["Measure mass","Electric heater and thermometer","Measure temperature change","Measure energy with a joulemeter","Insulate the block","c = E / (m x temperature change)"]],
+["Physics: stopping distances","Explain the factors that affect the stopping distance of a car.",["Stopping = thinking + braking","Speed affects both","Tiredness, alcohol, drugs, distraction affect thinking","Wet or icy road affects braking","Worn tyres or brakes affect braking","Longer reaction time means further travelled"]]
+])EXAM.push(["sci",t+" (6 marks)",6,8,"",qn,l]);
 function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
  const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
  const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();timer=setInterval(()=>{left--;tick()},1000);

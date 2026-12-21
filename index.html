@@ -9,6 +9,7 @@ button:hover{border-color:var(--acc)}.main{background:var(--acc);color:var(--bg)
 .grid{display:grid;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .mut{color:var(--mut);font-size:14px}.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}.extract{white-space:pre-line;font-family:Georgia,serif}.tick{display:block;margin:8px 0}.tick input{width:auto}
 </style></head><body><main id="app"></main><script>
 // Each topic: [subject, name, note, watchOut, questions]. Question: [q, right, wrong, wrong, wrong, why, flag]  flag: H=Higher only, T=triple only
 const BANK=[
@@ -145,6 +146,65 @@ BANK.push(["eng","Literature: comparing poems","One poem is printed; you pick an
 ["The turn in a poem's mood or argument is the","volta","metre","couplet","motif","Common in sonnets."],
 ["A poem spoken by one invented speaker to a silent listener is","a dramatic monologue","a ballad","an ode","a haiku","Speaker is not the poet."],
 ["Best comparison opening","Both poets present power, but in different ways","Poem one is about power. Poem two is too.","I will now write about two poems","The first poem has four stanzas","Start with the shared idea and the difference."]]]);
+BANK.push(
+["bus","Business: ownership, stakeholders, HR","Sole trader and partnership have unlimited liability. Ltd and plc owners have limited liability.","Apply to the business in the question. Generic answers cap the marks.",[
+["Who has unlimited liability?","A sole trader","A shareholder in a plc","A shareholder in an ltd","A franchisor","Personal possessions are at risk."],
+["Which is a stakeholder but not an owner?","A supplier","A shareholder","A sole trader","A partner","Stakeholders have an interest in the business."],
+["Which is a non-financial motivator?","Job enrichment","Commission","Bonus","Profit share","No money is paid."],
+["On-the-job training means","learning while doing the work","attending college","reading at home","an interview","Cheap, but bad habits can pass on."]]],
+["bus","Business: operations, marketing, finance","Marketing mix: price, product, promotion, place. Break-even units = fixed costs / (price - variable cost per unit).","Profit is not the same as cash.",[
+["Fixed £2,000, price £10, variable £6. Break-even units?","500","200","333","125","2000 / (10 - 6)."],
+["Producing to order with little stock is","just in time","batch production","just in case","job rotation","Cuts storage costs but risks delays."],
+["Setting a low price to enter a market, then raising it, is","penetration pricing","price skimming","cost-plus pricing","loss leading","Skimming starts high."],
+["Gross profit equals","sales revenue minus cost of sales","revenue minus all costs","cash in minus cash out","assets minus liabilities","Expenses come off later for net profit."]]],
+["soc","Sociology: families and education","Functionalists see institutions as useful for society. Marxists see them serving the ruling class. Feminists see them serving men.","Name a sociologist and what they argued.",[
+["Who argued the family has two basic functions for personalities?","Parsons","Marx","Oakley","Willis","Primary socialisation and stabilising adult personalities."],
+["Who studied 'the lads' in Learning to Labour?","Willis","Durkheim","Ball","Becker","A counter-school culture."],
+["The hidden curriculum is","values learnt without being formally taught","optional lessons","homework","the exam syllabus","For example, obedience."],
+["The symmetrical family idea is from","Young and Willmott","Rapoport","Zaretsky","Parsons","Roles becoming more similar."]]],
+["soc","Sociology: crime, stratification, methods","Social construction: what counts as crime changes across time and place.","Validity is truthfulness. Reliability is repeatability.",[
+["Who linked strain between goals and means to deviance?","Merton","Becker","Parsons","Oakley","Anomie and strain theory."],
+["Labelling theory is most linked to","Becker","Murdock","Durkheim","Davis and Moore","Deviance depends on the reaction."],
+["Which method is usually most reliable?","Closed questionnaire","Unstructured interview","Participant observation","Personal diary","Easy to repeat."],
+["Social status you are born with is","ascribed","achieved","earned","mobile","Achieved status is gained."]]],
+["rs","RS: Christianity","Beliefs: Trinity, creation, incarnation, crucifixion, resurrection, salvation. Practices: worship, sacraments, pilgrimage.","Refer to teachings, and note that Christians differ.",[
+["The belief that God became human in Jesus is","incarnation","atonement","ascension","resurrection","God made flesh."],
+["The two sacraments most Protestants keep are","baptism and Eucharist","marriage and confession","ordination and anointing","confirmation and prayer","Catholics have seven."],
+["Atonement means","restoring the relationship between humans and God","rising from the dead","the Second Coming","fasting","Linked to the crucifixion."]]],
+["rs","RS: Islam","Sunni: five roots and Five Pillars. Shi'a: five roots and Ten Obligatory Acts.","Say whether a point is Sunni, Shi'a or both.",[
+["Tawhid means","the oneness of God","prophethood","the Day of Judgement","charity","Central to Islam."],
+["Which pillar is giving to those in need?","Zakah","Salah","Sawm","Hajj","A set share of wealth."],
+["Risalah means","prophethood","predestination","fasting","pilgrimage","God communicates through prophets."]]]);
+const EVAL=["Arguments for, each explained with a teaching or evidence","Arguments against, each explained","Another view within or beyond the religion","A judgement that says which side is stronger and why"];
+const ARG=["Makes a clear point that answers the question","Uses short, accurate quotations","Zooms in on a word or method and explains the effect","Links to the writer's purpose and context","Refers to the whole text, not only the extract","Ends with a conclusion"];
+const SIX=["Two or more points","Each developed with 'this means that... so...'","Uses the business or example in the question","Gives the other side","Reaches a justified judgement"];
+const SOC=["Names a sociologist or study","Explains it with correct terms","Gives a contrasting view","Uses an example","Concludes on how far you agree"];
+// [subject, title, marks, minutes, extract, question, checklist]
+const EXAM=[
+["eng","Macbeth: Lady Macbeth (Act 1)",34,50,"Come, you spirits\nThat tend on mortal thoughts, unsex me here,\nAnd fill me from the crown to the toe top-full\nOf direst cruelty! make thick my blood;\nStop up th' access and passage to remorse,","Starting with this extract, how does Shakespeare present Lady Macbeth as a powerful woman? Write about the extract and the play as a whole.",ARG],
+["eng","Macbeth: the dagger (Act 2)",34,50,"Is this a dagger which I see before me,\nThe handle toward my hand? Come, let me clutch thee.\nI have thee not, and yet I see thee still.","Starting with this extract, how does Shakespeare present Macbeth's troubled mind? Write about the extract and the play as a whole.",ARG],
+["eng","A Christmas Carol: Scrooge (Stave 1)",30,45,"Oh! But he was a tight-fisted hand at the grindstone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner! Hard and sharp as flint, from which no steel had ever struck out generous fire; secret, and self-contained, and solitary as an oyster.","Starting with this extract, how does Dickens present Scrooge as an outsider? Write about the extract and the novel as a whole.",ARG],
+["eng","An Inspector Calls: responsibility",34,45,"","How does Priestley present ideas about responsibility in An Inspector Calls?",ARG],
+["eng","Language Paper 1, Q2: language",8,10,"The kettle screamed. Rain clawed at the window, and the single bulb above the table blinked, held its breath, and gave up. In the dark, the house began to talk: a groan from the stairs, a whisper under the door.","How does the writer use language to describe the house?",["Picks at least two precise quotations","Names the method correctly","Explains the effect of particular words","Links the effects to the mood"]],
+["eng","Language Paper 1, Q5: story opening",40,45,"","Write the opening of a story about someone arriving somewhere they were told never to go.",["Opening hooks the reader","Clear structure with a shift or turn","Ambitious, precise vocabulary","Imagery that is not cliched","Varied sentence lengths and openings","Paragraphs used for effect","Accurate full stops, commas and apostrophes"]],
+["eng","Language Paper 2, Q5: viewpoint",40,45,"","'Phones should be banned for everyone under 16.' Write an article for a newspaper giving your view.",["Sounds like an article (headline, clear voice)","A line of argument that builds","Answers the other side","Rhetorical methods used with purpose","Linked paragraphs","Varied sentences and accurate punctuation"]],
+["sci","Biology: enzymes (6 marks)",6,8,"","Explain how temperature affects the rate of an enzyme-controlled reaction.",["Higher temperature: particles have more kinetic energy","More frequent successful collisions","Rate rises up to the optimum","Above it the active site changes shape","Substrate no longer fits","Enzyme is denatured and rate falls"]],
+["sci","Chemistry: rates (6 marks)",6,8,"","Describe how to investigate the effect of acid concentration on the rate of reaction with magnesium.",["Change the concentration (several values)","Measure gas volume or time to disappear","Keep magnesium mass or length the same","Keep temperature and acid volume the same","Repeat and take a mean","Higher concentration gives more frequent collisions"]],
+["bus","Business: location (9 marks)",9,12,"Amira runs a successful cafe as a sole trader. She wants to open a second one, either in a busy shopping centre with high rent or on a quiet street near a college.","Recommend which location Amira should choose. Justify your answer.",SIX],
+["bus","Business: motivation (6 marks)",6,8,"Staff at a small bakery keep leaving. The owner is considering paying a bonus.","Analyse how a bonus could affect the bakery.",SIX.slice(0,4)],
+["soc","Sociology: education (12 marks)",12,15,"","Discuss how far sociologists would agree that the main role of education is to prepare young people for work.",SOC],
+["soc","Sociology: family (12 marks)",12,15,"","Discuss how far sociologists would agree that the nuclear family benefits all its members.",SOC],
+["rs","RS: Christianity (12 marks)",12,15,"","'The resurrection is the most important Christian belief.' Evaluate this statement.",EVAL],
+["rs","RS: Islam (12 marks)",12,15,"","'Prayer is the most important of the Five Pillars.' Evaluate this statement.",EVAL]
+];
+function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
+ const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
+ const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();timer=setInterval(()=>{left--;tick()},1000);
+ const after=el("div"),done=btn("Finished: show mark checklist",()=>{if(ta.value.trim().length<40){after.replaceChildren(el("div",{class:"card no"},"Write your answer first."));return}clearInterval(timer);
+  const boxes=list.map(x=>el("input",{type:"checkbox"})),res=el("div",{class:"mut"});if(!S.days.includes(day()))S.days.push(day());S.xp+=50;save();
+  after.replaceChildren(el("div",{class:"card"},el("b",{},"Tick only what is really in your answer"),...list.map((x,i)=>el("label",{class:"tick"},boxes[i]," "+x))),
+   btn("Check",()=>{const miss=list.filter((x,i)=>!boxes[i].checked);res.textContent=miss.length?"Now add these: "+miss.join("; "):"All covered. Ask a teacher to mark it, because a checklist cannot judge quality."},"main"),res)},"main");
+ show(btn("← Back",()=>subject(s)),el("h1",{},title),clock,ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
 
 const KEY="gcseArcade",app=document.getElementById("app");
 let S={xp:0,best:{},box:{},mins:{},days:[],mtier:"F",triple:false};
@@ -157,11 +217,11 @@ function el(t,a={},...k){const e=document.createElement(t);for(const p in a)p.st
 const btn=(t,f,c="")=>el("button",{class:c,onclick:f},t);
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.floor(Math.random()*i);[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
 const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
-const SUBJ={maths:"Maths (Edexcel)",eng:"English (AQA)",sci:"Science (AQA)"};
+const SUBJ={maths:"Maths (Edexcel)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
 const allow=f=>!(f==="T"&&!S.triple);
 function topics(s){if(s==="maths")return MATHS.filter(m=>S.mtier==="H"||!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
  return BANK.filter(b=>b[0]===s).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
-const all=()=>["maths","eng","sci"].flatMap(topics);
+const all=()=>Object.keys(SUBJ).flatMap(topics);
 function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
  const x=t.qs[i??Math.floor(Math.random()*t.qs.length)];return{id:t.id+"|"+x[0],t,text:x[0],a:x[1],opts:shuffle(x.slice(1,5)),why:x[5]}}
 const GAP=[0,1,3,7,14,30];
@@ -172,9 +232,9 @@ function home(){clearInterval(timer);const d=due();
  show(el("h1",{},"GCSE Arcade"),el("div",{class:"mut"},`${S.xp} XP · ${streak()} day streak · ${Math.round(S.mins[day()]||0)} min today`),
  el("div",{class:"card"},el("b",{},d.length?`${d.length} to bring back today`:"Nothing due for review"),el("div",{class:"mut"},"Wrong answers return the same day, right ones after 1, 3, 7, 14 and 30 days."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
  el("h2",{},"Pick a subject"),el("div",{class:"grid"},...Object.keys(SUBJ).map(k=>btn(SUBJ[k],()=>subject(k)))),
- el("h2",{},"60 second blitz"),el("div",{class:"row"},...["maths","eng","sci","mix"].map(k=>btn(`${SUBJ[k]?.split(" ")[0]||"Everything"} · best ${S.best[k]||0}`,()=>blitz(k)))),
+ el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${SUBJ[k]?.split(" ")[0]||"Everything"} · best ${S.best[k]||0}`,()=>blitz(k)))),
  el("h2",{},"Settings"),el("div",{class:"row"},btn("Maths: Foundation",()=>{S.mtier="F";save();home()},S.mtier==="F"?"on":""),btn("Maths: Higher",()=>{S.mtier="H";save();home()},S.mtier==="H"?"on":"")))}
-function subject(s){show(btn("← Home",home),el("h1",{},SUBJ[s]),el("div",{class:"grid"},...topics(s).map(t=>btn(t.name,()=>lesson(t,s)))))}
+function subject(s){clearInterval(timer);show(btn("← Home",home),el("h1",{},SUBJ[s]),...(EXAM.some(q=>q[0]===s)?[el("h2",{},"Exam questions: write, then mark"),el("div",{class:"grid"},...EXAM.filter(q=>q[0]===s).map(q=>btn(`${q[1]} · ${q[2]} marks`,()=>exam(q,s))))]:[]),el("h2",{},"Quick recall"),el("div",{class:"grid"},...topics(s).map(t=>btn(t.name,()=>lesson(t,s)))))}
 function lesson(t,s){const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
  show(btn("← Back",()=>subject(s)),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}
 function run(list,title,typed){let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),btn("Home",home,"main"));return}

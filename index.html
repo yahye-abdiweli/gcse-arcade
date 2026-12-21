@@ -509,6 +509,126 @@ for(const [t,qn,l] of [
 ["Physics: specific heat capacity","Describe how to measure the specific heat capacity of a metal block.",["Measure mass","Electric heater and thermometer","Measure temperature change","Measure energy with a joulemeter","Insulate the block","c = E / (m x temperature change)"]],
 ["Physics: stopping distances","Explain the factors that affect the stopping distance of a car.",["Stopping = thinking + braking","Speed affects both","Tiredness, alcohol, drugs, distraction affect thinking","Wet or icy road affects braking","Worn tyres or brakes affect braking","Longer reaction time means further travelled"]]
 ])EXAM.push(["sci",t+" (6 marks)",6,8,"",qn,l]);
+for(let i=BANK.length-1;i>=0;i--)if(BANK[i][0]==="rs")BANK.splice(i,1);
+for(let i=EXAM.length-1;i>=0;i--)if(EXAM[i][0]==="rs")EXAM.splice(i,1);
+const RS=(name,note,watch,rows)=>BANK.push(["rs",name,note,watch,rows.trim().split("\n").map(r=>{const p=r.split("|");if(p.length!==6)throw Error("bad row "+r);return p})]);
+RS("Christianity: beliefs","God is omnipotent, loving and just, and one in three persons. Jesus is incarnate, was crucified, rose and ascended. Salvation comes through law, grace and Spirit.","Show that Christians differ.",`
+God as three in one|Trinity|Incarnation|Atonement|Omnipotence|Father, Son and Holy Spirit.
+God made flesh in Jesus|Incarnation|Resurrection|Ascension|Revelation|John 1 calls him the Word.
+Jesus returning to heaven|Ascension|Resurrection|Crucifixion|Atonement|Forty days after Easter in Acts.
+Sin inherited from the Fall|Original sin|Actual sin|Grace|Penance|From Adam and Eve.
+God's unearned love and help|Grace|Law|Sin|Judgement|A means of salvation.
+Restoring the relationship between God and humanity|Atonement|Creation|Mission|Sacrament|Through Christ's death.
+The problem of evil challenges belief that God is|loving and all-powerful|three persons|the creator only|eternal only|Why allow suffering?
+Which opens 'In the beginning was the Word'?|John's Gospel|Genesis|Mark's Gospel|Exodus|John 1:1.`);
+RS("Christianity: practices","Worship, prayer, sacraments, pilgrimage, festivals and the work of the Church.","Give a named example: Lourdes, Iona, food banks, CAFOD, Christian Aid or Tearfund.",`
+Worship following a set pattern|Liturgical|Informal|Private|Non-liturgical|For example the Eucharist.
+The prayer Jesus taught|Lord's Prayer|Hail Mary|Nicene Creed|Grace|Begins 'Our Father'.
+Baptism of adults who choose|Believers' baptism|Infant baptism|Confirmation|Ordination|Often full immersion.
+Pilgrimage site in France linked to healing|Lourdes|Iona|Walsingham|Rome|Bernadette's visions of Mary.
+Scottish island linked to St Columba|Iona|Lourdes|Lindisfarne|Skye|Quiet reflection.
+Which celebrates the resurrection?|Easter|Christmas|Pentecost|Lent|The most important festival for many.
+Volunteers helping people out at night|Street pastors|Missionaries|Deacons|Monks|Local work of the Church.
+Spreading the gospel|Evangelism|Reconciliation|Persecution|Liturgy|Part of mission.`);
+RS("Islam: beliefs","Sunni: six articles of faith. Shi'a: five roots of Usul ad-Din. Both affirm Tawhid, prophethood and the Day of Judgement.","Sunni and Shi'a are not identical: the imamate is Shi'a.",`
+The oneness of God|Tawhid|Risalah|Akhirah|Adalat|Surah 112.
+Prophethood|Risalah|Tawhid|Imamate|Zakah|Adam, Ibrahim, Muhammad.
+Life after death|Akhirah|Sawm|Ummah|Jihad|Judgement, heaven, hell.
+Divine justice in Shi'a Islam|Adalat|Khums|Salah|Hajj|One of the five roots.
+The angel who revealed the Qur'an|Jibril|Mika'il|Israfil|Adam|Mika'il is linked to provision.
+God being beyond the world|Transcendence|Immanence|Mercy|Predestination|Immanence means present in it.
+Leaders after Muhammad central to Shi'a belief|Imams|Caliphs only|Angels|Scribes|The imamate.
+Which is one of the named holy books?|Torah|Vedas|Talmud|Tripitaka|Also Psalms, Gospel, Scrolls of Abraham.`);
+RS("Islam: practices","Five Pillars: Shahadah, Salah, Zakah, Sawm, Hajj. Shi'a Ten Obligatory Acts add others such as Khums. Jihad has greater and lesser forms.","Greater jihad is the inner struggle.",`
+Declaration of faith|Shahadah|Salah|Sawm|Zakah|The first pillar.
+Washing before prayer|Wudu|Rak'ah|Jummah|Ihram|Purity before God.
+Special Friday prayer|Jummah|Fajr|Id|Tarawih|Held in the mosque.
+The month of fasting|Ramadan|Muharram|Dhul-Hijjah|Shawwal|Contains the Night of Power.
+A Shi'a tax of one fifth of surplus income|Khums|Zakah|Sadaqah|Jizya|Additional duty.
+Where pilgrims stand in prayer on Hajj|Arafat|Madinah|Jerusalem|Karbala|A high point of Hajj.
+The festival ending Ramadan|Id-ul-Fitr|Id-ul-Adha|Ashura|Hajj|Adha marks Ibrahim's sacrifice.
+Greater jihad is|the struggle to live a faithful life|holy war|pilgrimage|fasting|Lesser jihad is defence.
+Ashura for Shi'a Muslims mourns|Husayn's death|Muhammad's birth|the first revelation|the Hijrah|Battle of Karbala.`);
+RS("Theme A: Relationships and families","Sex, marriage, divorce, contraception, families and gender.","Give contrasting views, including Christian ones.",`
+Living together without marrying|Cohabitation|Adultery|Celibacy|Polygamy|Views differ.
+Sex with someone other than your spouse|Adultery|Cohabitation|Procreation|Annulment|Breaks marriage vows.
+Having children|Procreation|Contraception|Cohabitation|Annulment|A purpose of families.
+Catholic teaching opposes|artificial contraception|natural family planning|marriage|procreation|Natural methods are allowed.
+More than one spouse|Polygamy|Monogamy|Bigotry|Celibacy|The Qur'an permits up to four wives with fairness.
+Parents, children and grandparents together|Extended family|Nuclear family|Single parent family|Reconstituted family|Valued in many faiths.
+Unfair treatment based on gender|Gender discrimination|Gender equality|Stereotype only|Tolerance|Prejudice is the attitude; discrimination the action.`);
+RS("Theme B: Religion and life","The universe, the environment, animals, abortion, euthanasia and death.","Link to sanctity of life and quality of life.",`
+Life is holy and given by God|Sanctity of life|Quality of life|Dominion|Evolution|Key to abortion debates.
+Caring for the earth on God's behalf|Stewardship|Dominion|Awe|Creationism|Khalifah in Islam.
+Humans having control over nature|Dominion|Stewardship|Sanctity|Wonder|Genesis 1.
+Ending a life to relieve suffering|Euthanasia|Abortion|Murder trial|Palliative care|Hospices are an alternative.
+Scientific account of the universe's origin|Big Bang theory|Evolution|Intelligent design|Genesis|Some believers accept both.
+The judgement of how good a life is|Quality of life|Sanctity of life|Soul|Stewardship|Used in ethical arguments.
+UK law: abortion is usually permitted up to|24 weeks|12 weeks|36 weeks|any time|With two doctors, in Great Britain.`);
+RS("Theme C: God and revelation","Design, First Cause, miracles, evil and suffering, science, and revelation.","Each argument needs a strength and a weakness.",`
+Order in nature points to a designer|Design argument|First Cause argument|Problem of evil|Atheism|Paley's watch.
+Everything has a cause, so there is a first cause|First Cause argument|Design argument|Miracle argument|Humanism|Aquinas.
+An event science cannot explain, attributed to God|Miracle|Vision|Enlightenment|Scripture|For example healings at Lourdes.
+Knowing God through nature|General revelation|Special revelation|Atheism|Agnosticism|Open to anyone.
+A vision is|special revelation|general revelation|a scientific proof|a moral law|For example Saul on the road to Damascus.
+God is all-knowing|Omniscient|Omnipotent|Immanent|Impersonal|Omnipotent is all-powerful.
+Someone unsure whether God exists|Agnostic|Atheist|Theist|Humanist only|Atheists do not believe.`);
+RS("Theme D: Peace and conflict","Violence, war, terrorism, pacifism, weapons of mass destruction and peacemaking.","Christian view plus one more tradition or contrast.",`
+Refusing all violence and war|Pacifism|Just war|Holy war|Deterrence|Quakers are a common example.
+Which is a just war criterion?|Last resort|Gaining land|Revenge|Unlimited force|Also just cause and proportion.
+War fought in God's name|Holy war|Just war|Civil war|Cold war|Differs from just war.
+Restoring a friendly relationship|Reconciliation|Retaliation|Justice|Deterrence|Goes beyond a ceasefire.
+Using a threat to stop attacks|Deterrence|Pacifism|Forgiveness|Terrorism|The nuclear argument.
+Unlawful violence to frighten people for a cause|Terrorism|Self-defence|Protest|Pacifism|Condemned by mainstream faiths.
+Nuclear, chemical and biological weapons|Weapons of mass destruction|Conventional weapons|Deterrents only|Small arms|Indiscriminate.`);
+RS("Theme E: Crime and punishment","Causes of crime, aims of punishment, treatment of criminals, forgiveness and the death penalty.","Name the aim of punishment you mean.",`
+Punishment to make the offender pay|Retribution|Deterrence|Reformation|Forgiveness|'Eye for an eye'.
+Punishment to put others off|Deterrence|Retribution|Reformation|Restoration only|Discourages crime.
+Punishment to change behaviour|Reformation|Retribution|Deterrence|Revenge|Often favoured by Christians.
+Crime motivated by prejudice|Hate crime|Theft|Fraud|Trespass|Against a group.
+Physical punishment|Corporal punishment|Capital punishment|Community service|Probation|Illegal in UK courts.
+The death penalty is also called|capital punishment|corporal punishment|life sentence|retribution only|Abolished in the UK for murder.
+Greatest happiness for the greatest number|Principle of utility|Sanctity of life|Just war|Free will|Used in death penalty arguments.`);
+RS("Theme F: Rights and social justice","Human rights, prejudice, religious freedom, wealth and poverty.","Separate prejudice (attitude) from discrimination (action).",`
+Judging before knowing|Prejudice|Discrimination|Justice|Tolerance|An attitude.
+Favouring a disadvantaged group|Positive discrimination|Direct racism|Segregation|Persecution|Debated ethically.
+Fairness in society|Social justice|Charity only|Usury|Retribution|Includes equal opportunity.
+Lending at very high interest|Excessive interest|Fair pay|Zakah|Tithing|Islam forbids interest (riba).
+Moving people by force to exploit them|People-trafficking|Migration|Evangelism|Asylum|A form of modern slavery.
+Right to practise and speak about faith|Freedom of religious expression|Social justice|Dominion|Secularism|A human right.
+Giving a tenth of income|Tithing|Zakah|Khums|Usury|Some Christians do this.`);
+RS("Theme G: Mark, life of Jesus","Ministry, Caesarea Philippi, transfiguration, passion and resurrection.","Use the titles Son of Man, Son of God, Christ and Son of David.",`
+Who baptised Jesus?|John|Peter|James|Levi|Mark 1.
+Whose daughter did Jesus raise?|Jairus'|Pilate's|The Syro-Phoenician woman's|Bartimaeus'|Mark 5.
+Who said 'You are the Messiah' at Caesarea Philippi?|Peter|John|Judas|Andrew|Mark 8.
+Who asked to sit beside Jesus in glory?|James and John|Peter and Andrew|Matthew and Thomas|Mary and Martha|Mark 10.
+The blind man healed near Jericho|Bartimaeus|Jairus|Levi|Lazarus|He calls Jesus Son of David.
+Where did Jesus pray before his arrest?|Gethsemane|Nazareth|Galilee|Bethany|Mark 14.
+Who handed Jesus over to be crucified?|Pilate|Herod|Peter|Nicodemus|Mark 15.`);
+RS("Theme H: Mark, truths","The Kingdom of God, people disregarded by society, faith and discipleship.","Say what it meant then and what it means now.",`
+In the parable of the sower the seed is|the word|money|the temple|the law|Mark 4.
+The tiny seed that grows very large|Mustard seed|Wheat|Fig|Olive|The Kingdom grows.
+The tax collector Jesus called|Levi|Zacchaeus|Simon|Bartimaeus|Mark 2.
+The rich man went away sad because he|had great wealth|was ill|broke the law|lost his family|Mark 10.
+The widow at the treasury gave|all she had to live on|a tenth|nothing|a large sum|Mark 12.
+How many times did Peter deny Jesus?|Three|One|Two|Seven|Mark 14.
+Who was healed after touching Jesus' cloak?|A woman with a haemorrhage|A man with leprosy|A paralysed man|Jairus|Faith made her well.`);
+const EV=["Refers to the statement directly","Arguments for, developed with teaching or evidence","Arguments against, developed","More than one religious or non-religious view","Reasoned chains, not a list","A justified conclusion"];
+const EX=["First point","First point developed","Second point, clearly different","Second point developed","A source of wisdom or authority (needed for 5 marks)"];
+for(const [t,s,e] of [
+["Christianity: beliefs","The resurrection is the most important Christian belief.","two Christian beliefs about the afterlife"],
+["Christianity: practices","Food banks are the most important work of the Church today.","two ways Christians celebrate Holy Communion"],
+["Islam: beliefs","Tawhid is the most important Muslim belief.","two Muslim beliefs about angels"],
+["Islam: practices","Prayer is the most important of the Five Pillars.","two ways Sunni or Shi'a Muslims perform salah"],
+["Theme A: Relationships and families","Religious people should never divorce.","two religious beliefs about the purpose of families"],
+["Theme B: Religion and life","Religious believers should never accept euthanasia.","two religious beliefs about looking after the world"],
+["Theme C: God and revelation","The Design argument proves that God exists.","two religious beliefs about miracles"],
+["Theme D: Peace and conflict","Religious people should all be pacifists.","two religious beliefs about forgiveness"],
+["Theme E: Crime and punishment","The death penalty can never be right.","two religious beliefs about the aims of punishment"],
+["Theme F: Rights and social justice","Religious people should give away most of their wealth.","two religious beliefs about the status of women"],
+["Theme G: Mark, life of Jesus","The most important title for Jesus is Son of God.","two beliefs about the Last Supper"],
+["Theme H: Mark, truths","The Kingdom of God is only a future hope.","two things Mark's Gospel teaches about faith"]]){
+ EXAM.push(["rs",t+": evaluate",12,15,"",`'${s}' Evaluate this statement.`,EV,t],["rs",t+": explain",5,7,"",`Explain ${e}. Refer to sacred writings or another source of religious belief and teaching.`,EX,t])}
 function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
  const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
  const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();timer=setInterval(()=>{left--;tick()},1000);
@@ -532,7 +652,7 @@ const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
 const SUBJ={maths:"Maths (Edexcel Foundation)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
 const allow=f=>!(f==="T"&&!S.triple);
 function topics(s){if(s==="maths")return MATHS.filter(m=>!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
- return BANK.filter(b=>b[0]===s).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
+ return BANK.filter(b=>b[0]===s&&!(S.off||{})[b[1]]).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
 const all=()=>Object.keys(SUBJ).flatMap(topics);
 function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
  const x=t.qs[i??Math.floor(Math.random()*t.qs.length)];return{id:t.id+"|"+x[0],t,text:x[0],a:x[1],opts:shuffle(x.slice(1,5)),why:x[5]}}
@@ -545,7 +665,7 @@ function home(){clearInterval(timer);const d=due();
  el("div",{class:"card"},el("b",{},d.length?`${d.length} to bring back today`:"Nothing due for review"),el("div",{class:"mut"},"Wrong answers return the same day, right ones after 1, 3, 7, 14 and 30 days."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
  el("h2",{},"Pick a subject"),el("div",{class:"grid"},...Object.keys(SUBJ).map(k=>btn(SUBJ[k],()=>subject(k)))),
  el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${SUBJ[k]?.split(" ")[0]||"Everything"} · best ${S.best[k]||0}`,()=>blitz(k)))))}
-function subject(s){clearInterval(timer);show(btn("← Home",home),el("h1",{},SUBJ[s]),...(EXAM.some(q=>q[0]===s)?[el("h2",{},"Exam questions: write, then mark"),el("div",{class:"grid"},...EXAM.filter(q=>q[0]===s).map(q=>btn(`${q[1]} · ${q[2]} marks`,()=>exam(q,s))))]:[]),el("h2",{},"Quick recall"),el("div",{class:"grid"},...topics(s).map(t=>btn(t.name,()=>lesson(t,s)))))}
+function subject(s){clearInterval(timer);const hid=n=>(S.off||{})[n],themes=BANK.filter(b=>b[0]==="rs"&&b[1].startsWith("Theme")).map(b=>b[1]);show(btn("← Home",home),el("h1",{},SUBJ[s]),...(s==="rs"?[el("div",{class:"mut"},"Tap a theme to hide or show it. Highlighted ones are on."),el("div",{class:"row"},...themes.map(n=>btn(n.split(":")[0],()=>{S.off=S.off||{};S.off[n]=!S.off[n];save();subject(s)},hid(n)?"":"on")))]:[]),...(EXAM.some(q=>q[0]===s)?[el("h2",{},"Exam questions: write, then mark"),el("div",{class:"grid"},...EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]).map(q=>btn(`${q[1]} · ${q[2]} marks`,()=>exam(q,s))))]:[]),el("h2",{},"Quick recall"),el("div",{class:"grid"},...topics(s).map(t=>btn(t.name,()=>lesson(t,s)))))}
 function lesson(t,s){const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
  show(btn("← Back",()=>subject(s)),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}
 function run(list,title,typed){let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),btn("Home",home,"main"));return}

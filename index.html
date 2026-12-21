@@ -108,7 +108,7 @@ const MATHS=[
 ["Fractions","Add: common denominator. Multiply: tops and bottoms. Divide: flip the second and multiply.","Never add the denominators.",false,()=>{const b=R(2,7),d=R(2,7),a=R(1,b-1),c=R(1,d-1),op=pick(["+","x","÷"]);
  const n=op==="+"?a*d+c*b:op==="x"?a*c:a*d, m=op==="÷"?b*c:b*d;return q(`${a}/${b} ${op} ${c}/${d} = ? (simplest form, improper is fine)`,fr(n,m),[fr(a+c,b+d),fr(a*c,b*d),fr(a*d,b*c),fr(n+1,m)],op==="+"?`(${a*d} + ${c*b}) / ${b*d}`:op==="x"?`${a*c} / ${b*d}`:`${a}/${b} x ${d}/${c}`)}],
 ["Ratio","Add the parts, find one part, then multiply.","Check whether the number given is the total or one share.",false,()=>{const a=R(1,5),b=a+R(1,4),k=R(3,15),t=(a+b)*k;return q(`Share £${t} in the ratio ${a}:${b}. How much in £ is the larger share?`,b*k,[a*k,k,t/2],`one part = ${t} / ${a+b} = ${k}, x ${b}`)}],
-["Linear equations","Do the same to both sides. Collect x on one side.","Watch the sign when a term crosses the equals.",false,()=>{const x=R(-6,9),a=R(3,9),c=R(1,a-1),b=R(-12,12),d=(a-c)*x+b;return q(`Solve ${lin(a,b)} = ${lin(c,d)}. x = ?`,x,[-x,x+2,rn((d+b)/(a-c))],`${a-c}x = ${d-b}`)}],
+["Linear equations","Do the same to both sides. Collect x on one side.","Watch the sign when a term crosses the equals.",false,()=>{const x=R(-6,9),a=R(3,9),c=R(1,a-1),b=R(-12,12),d=(a-c)*x+b;return q(`Solve ${lin(a,b)} = ${lin(c,d)}. x = ?`,x,[-x,x+2,rn((d+b)/(a-c))],`${a-c===1?"":a-c}x = ${d-b}`)}],
 ["Sequences","nth term = dn + (first term - d), where d is the common difference.","The difference goes in front of n. It is not 'n + d'.",false,()=>{const d=R(2,9),a=R(-5,12),c=a-d,t=[0,1,2,3].map(i=>a+i*d);const f=(m,k)=>k===0?`${m}n`:`${m}n ${k<0?"-":"+"} ${Math.abs(k)}`;return q(`nth term of ${t.join(", ")}, ... ?`,f(d,c),[f(d,a),`n + ${d}`,f(d,-c),f(d+1,c)],`difference ${d}, first term ${a}`)}],
 ["Area and circles","Circle area = pi r squared. Circumference = pi d.","Halve the diameter before finding area.",false,()=>{const r=R(2,12);return Math.random()<.5?q(`Area of a circle with diameter ${2*r} cm, in terms of π`,`${r*r}π`,[`${4*r*r}π`,`${2*r}π`,`${r}π`],`r = ${r}, π x ${r}²`):q(`Circumference of a circle with radius ${r} cm, in terms of π`,`${2*r}π`,[`${r*r}π`,`${r}π`,`${4*r}π`],`2 x π x ${r}`)}],
 ["Pythagoras","a² + b² = c², where c is the longest side.","For a shorter side you subtract.",false,()=>{const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=R(1,3);return Math.random()<.5?q(`Right triangle, shorter sides ${a*k} and ${b*k}. Hypotenuse?`,c*k,[(a+b)*k,(c+1)*k,(b-a)*k],`√(${(a*k)**2} + ${(b*k)**2})`):q(`Right triangle, hypotenuse ${c*k}, one side ${a*k}. Other side?`,b*k,[(c-a)*k,(c+a)*k,c*k],`√(${(c*k)**2} - ${(a*k)**2})`)}],
@@ -120,7 +120,87 @@ const MATHS=[
 ["Trigonometry","SOH CAH TOA.","Calculator must be in degrees.",false,()=>{const h=R(3,20)*2,[ang,fn,side,val]=pick([[30,"sin","opposite",h/2],[60,"cos","adjacent",h/2]]);return q(`Hypotenuse ${h} cm, angle ${ang}°. Length of the ${side} side?`,val,[h,h*2,rn(h*.866)],`${h} x ${fn} ${ang}°`)}]
 ,
 ["Simultaneous equations","Make one letter's coefficients match, then add or subtract.","Substitute back to find the second letter.",false,()=>{const x=R(1,8),y=R(1,8),a=R(2,5);return q(`Solve ${a}x + y = ${a*x+y} and x + y = ${x+y}`,`x = ${x}, y = ${y}`,[`x = ${y}, y = ${x+1}`,`x = ${x+1}, y = ${y}`,`x = ${x}, y = ${y+1}`],`subtract: ${a-1}x = ${(a-1)*x}`)}]
-];const add=(n,...qs)=>BANK.find(b=>b[1]===n)[4].push(...qs);
+];const N=(t,a,w,why)=>q(t,rn(a),w.map(rn),why), sg=x=>x<0?`(${x})`:`${x}`, one=(list)=>()=>{const [t,a,w,why]=pick(list);return q(t,a,w,why)};
+const mix=(...f)=>()=>pick(f)();
+const T=(name,note,watch,f)=>MATHS.push([name,note,watch,false,f]);
+T("Negatives and BIDMAS","Order: brackets, indices, divide and multiply, add and subtract.","Two negatives multiply to a positive.",mix(
+ ()=>{const a=R(2,9),b=R(2,9),c=R(2,9);return N(`${a} + ${b} × ${c}`,a+b*c,[(a+b)*c,a*b+c,a+b+c],`multiply first: ${a} + ${b*c}`)},
+ ()=>{const a=-R(2,9),b=-R(2,9),c=R(2,20);return N(`${sg(a)} × ${sg(b)} - ${c}`,a*b-c,[-a*b-c,a*b+c,a+b-c],`${a*b} - ${c}`)}));
+T("Decimals","Line up the decimal points to add or subtract. To multiply, ignore the points, then put the places back.","0.3 × 0.2 is 0.06, not 0.6.",mix(
+ ()=>{const a=R(2,9),b=R(2,9);return N(`0.${a} × 0.${b}`,a*b/100,[a*b/10,a*b/1000,(a+b)/10],`${a} × ${b} = ${a*b}, two decimal places`)},
+ ()=>{const a=R(11,99)/10,b=R(101,999)/100;return N(`${a} + ${b}`,a+b,[a+b+1,a+b-.1,a*10+b],"line up the points")}));
+T("Factors, multiples and primes","HCF: biggest number that divides both. LCM: smallest number both divide into. 1 is not prime.","Do not mix up factor and multiple.",mix(
+ ()=>{const a=R(4,24),b=a+R(1,18),h=gcd(a,b);return N(`Highest common factor of ${a} and ${b}`,h,[a*b/h,h*2,h+1],`largest number dividing ${a} and ${b}`)},
+ ()=>{const a=R(3,12),b=a+R(1,8),l=a*b/gcd(a,b);return N(`Lowest common multiple of ${a} and ${b}`,l,[gcd(a,b),a*b*2,l+a],`first number in both times tables`)},
+ ()=>{const p=pick([23,29,31,37,41,43,47]);return q("Which of these is prime?",p,pick([[21,27,33],[39,51,57],[25,35,49]]),"A prime has exactly two factors.")}));
+T("Rounding and estimation","To estimate, round each number to 1 significant figure first.","Leading zeros are not significant figures.",mix(
+ ()=>{const a=R(2,8)*10,b=R(2,8),c=R(2,5)*10;return N(`Estimate (${a-1}.8 × ${b}.1) ÷ ${c}.2`,a*b/c,[a*b,a*b/c*10,a+b],`(${a} × ${b}) ÷ ${c}`)},
+ ()=>{const n=R(1001,9899);const s=Math.round(n/100)*100;return N(`Round ${n} to 2 significant figures`,s,[Math.round(n/10)*10,Math.round(n/1000)*1000,s+100],"look at the third figure")}));
+T("Bounds","The bounds are half of the rounding unit either side.","Error intervals use ≤ at the bottom and < at the top.",()=>{const a=R(12,90),u=pick([1,10]),v=a*u,h=u/2;return q(`A length is ${v} cm to the nearest ${u} cm. Error interval?`,`${v-h} ≤ x < ${v+h}`,[`${v-u} ≤ x < ${v+u}`,`${v-h} < x ≤ ${v+h}`,`${v} ≤ x < ${v+u}`],`half of ${u} is ${h}`)});
+T("Simplify and expand","Add only like terms. Multiply every term inside the bracket.","x + x is 2x, but x × x is x².",mix(
+ ()=>{const a=R(3,9),b=R(1,a-1),c=R(2,9);return q(`Simplify ${a}x + ${c}y - ${b}x`,`${a-b}x + ${c}y`,[`${a+b}x + ${c}y`,`${a-b+c}xy`,`${a-b}x - ${c}y`],"collect the x terms")},
+ ()=>{const a=R(2,7),b=R(2,9);return q(`Expand ${a}(x - ${b})`,`${a}x - ${a*b}`,[`${a}x - ${b}`,`${a}x + ${a*b}`,`x - ${a*b}`],`${a} × x and ${a} × -${b}`)},
+ ()=>{const a=R(1,8),b=a+R(1,5);return q(`Expand (x + ${a})(x + ${b})`,`x² + ${a+b}x + ${a*b}`,[`x² + ${a*b}x + ${a+b}`,`x² + ${a*b}`,`2x + ${a+b}`],"four products, then collect")}));
+T("Factorising","Take out the biggest common factor. For quadratics find two numbers that multiply and add correctly.","x² - a² is (x - a)(x + a).",mix(
+ ()=>{const k=R(2,9),a=R(2,6),b=a*R(1,3)+1;return q(`Factorise fully ${k*a}x + ${k*b}`,`${k*gcd(a,b)}(${a/gcd(a,b)}x + ${b/gcd(a,b)})`,[`${k}x(${a} + ${b})`,`${k*a}(x + ${b})`,`${k}(${a}x + ${k*b})`],`highest common factor`)},
+ ()=>{const a=R(2,12);return q(`Factorise x² - ${a*a}`,`(x - ${a})(x + ${a})`,[`(x - ${a})²`,`x(x - ${a*a})`,`(x - ${a*a})(x + 1)`],"difference of two squares")}));
+T("Substitution and formulae","Replace letters with numbers in brackets, then use BIDMAS.","3x² means square first, then times 3.",()=>{const a=R(2,5),x=-R(2,6),c=R(1,9);return N(`Work out ${a}x² + ${c} when x = ${x}`,a*x*x+c,[(a*x)**2+c,-a*x*x+c,a*x*2+c],`${a} × ${x*x} + ${c}`)});
+T("Inequalities","Solve like an equation.","Flip the sign if you multiply or divide by a negative.",()=>{const x=R(-3,9),a=R(2,8),b=R(1,12);return q(`Solve ${a}x + ${b} > ${a*x+b}`,`x > ${x}`,[`x < ${x}`,`x ≥ ${x}`,`x > ${a*x}`],`${a}x > ${a*x}`)});
+T("Straight-line graphs","y = mx + c. m is the gradient, c is where it crosses the y-axis. Gradient = change in y / change in x.","Parallel lines have the same gradient.",mix(
+ ()=>{const m=R(-5,6)||2,x=R(0,4),y=R(-5,9),d=R(1,5);return N(`Gradient of the line through (${x}, ${y}) and (${x+d}, ${y+m*d})`,m,[-m,m*d,d],`${m*d} / ${d}`)},
+ ()=>{const m=R(2,7),c=R(1,9);return q(`Which line is parallel to y = ${m}x + ${c}?`,`y = ${m}x - ${c}`,[`y = -${m}x + ${c}`,`y = ${m+1}x + ${c}`,`y = x/${m} + ${c}`],"same gradient")}));
+T("Curved graphs","x² gives a U shape. x³ gives an S shape. 1/x has two separate curves. Roots are where the graph crosses the x-axis.","-x² is an upside-down U.",one([["Shape of y = x²","U-shaped parabola",["Straight line","S-shaped curve","Two separate curves"],"quadratic"],["Shape of y = x³","S-shaped cubic",["U-shaped parabola","Straight line","A circle"],"cubic"],["Shape of y = 1/x","Two separate curves (reciprocal)",["U-shaped parabola","Straight line","S-shaped cubic"],"never touches the axes"],["Shape of y = -x²","Upside-down U",["U shape","Straight line sloping down","S shape"],"negative x² term"],["The roots of a quadratic are where its graph","crosses the x-axis",["crosses the y-axis","turns","has gradient 1"],"y = 0 there"]]));
+T("Direct and inverse proportion","Direct: both scale the same way. Inverse: one doubles, the other halves.","More workers means less time.",mix(
+ ()=>{const u=R(2,9),a=R(2,6),b=a+R(1,8);return N(`${a} pens cost ${a*u*10}p. Cost of ${b} pens in pence?`,b*u*10,[a*u*10+b-a,a*u*10*b,u*10],`one pen = ${u*10}p`)},
+ ()=>{const w=R(2,6),k=R(2,4),d=R(2,8)*k;return N(`${w} workers take ${d} days. Days for ${w*k} workers at the same rate?`,d/k,[d*k,d-k,d],`${w*d} worker-days ÷ ${w*k}`)}));
+T("Speed, density and pressure","Speed = distance / time. Density = mass / volume. Pressure = force / area.","30 minutes is 0.5 hours, not 0.3.",mix(
+ ()=>{const s=R(3,12)*10,h=pick([.5,1.5,2,2.5]);return N(`A car travels ${s*h} km in ${h} hours. Speed in km/h?`,s,[s*h*h,s*h,s+10],`${s*h} / ${h}`)},
+ ()=>{const d=R(2,12),v=R(5,40);return N(`Mass ${d*v} g, volume ${v} cm³. Density in g/cm³?`,d,[d*v*v,v,d+v],`${d*v} / ${v}`)},
+ ()=>{const p=R(2,20),a=R(2,8);return N(`Force ${p*a} N on area ${a} m². Pressure in N/m²?`,p,[p*a*a,p*a+a,a],`${p*a} / ${a}`)}));
+T("Unit conversions","1 km = 1000 m. 1 m = 100 cm. 1 kg = 1000 g. 1 litre = 1000 ml. 1 hour = 3600 s.","Area: 1 m² is 10,000 cm², not 100.",mix(
+ ()=>{const k=R(11,99)/10;return N(`${k} km in metres`,k*1000,[k*100,k*10,k*10000],"× 1000")},
+ ()=>{const a=R(2,9);return N(`${a} m² in cm²`,a*10000,[a*100,a*1000,a*100000],"× 100 × 100")},
+ ()=>{const h=R(2,5),m=pick([15,30,45]);return N(`${h} hours ${m} minutes in minutes`,h*60+m,[h*100+m,h*60,m*60+h],`${h} × 60 + ${m}`)}));
+T("Best buys","Find the price of one unit, or the amount per penny, for each.","The bigger pack is not always cheaper.",()=>{const u=R(20,40),a=R(3,5),b=a*2,cheapBig=Math.random()<.5,pa=a*u,pb=b*(u+(cheapBig?-3:3));return q(`${a} cans cost ${pa}p. ${b} cans cost ${pb}p. Which is better value?`,cheapBig?`${b} cans`:`${a} cans`,[cheapBig?`${a} cans`:`${b} cans`,"Both the same","Cannot be worked out"],`${pa/a}p each against ${pb/b}p each`)});
+T("Compound interest and growth","Amount = start × multiplier to the power of the number of years.","Do not multiply one year's interest by the number of years.",()=>{const P=pick([100,200,500,1000]),r=pick([10,20]),a=P*(1+r/100)**2;return N(`£${P} at ${r}% compound interest for 2 years. Total in £?`,a,[P+2*P*r/100,P*(1+r/100),a-P],`${P} × ${1+r/100}²`)});
+T("Angles","Line: 180°. Around a point: 360°. Triangle: 180°. Quadrilateral: 360°. Parallel lines: alternate and corresponding angles are equal.","Name the angle rule in the exam.",mix(
+ ()=>{const a=R(30,80),b=R(30,80);return N(`A triangle has angles ${a}° and ${b}°. Third angle?`,180-a-b,[360-a-b,a+b,90-a],"angles in a triangle = 180°")},
+ ()=>{const a=R(25,155);return N(`Two angles on a straight line. One is ${a}°. The other?`,180-a,[360-a,90-a,a],"straight line = 180°")},
+ ()=>{const a=R(40,140);return N(`Co-interior angle to ${a}° between parallel lines`,180-a,[a,360-a,90],"co-interior angles add to 180°")}));
+T("Polygons","Exterior angles add to 360°. Interior + exterior = 180°. Interior sum = (n - 2) × 180°.","Do not confuse interior and exterior.",mix(
+ ()=>{const n=pick([5,6,8,9,10,12]);return N(`Each exterior angle of a regular ${n}-sided polygon, in degrees`,360/n,[180-360/n,180/n,360],`360 / ${n}`)},
+ ()=>{const n=R(5,10);return N(`Sum of interior angles of a ${n}-sided polygon, in degrees`,(n-2)*180,[n*180,360,(n-1)*180],`(${n} - 2) × 180`)}));
+T("Perimeter and area","Triangle = half base × height. Parallelogram = base × height. Trapezium = half (a + b) × h.","Use the perpendicular height, not the slant.",mix(
+ ()=>{const b=R(3,12)*2,h=R(3,12);return N(`Triangle with base ${b} cm and height ${h} cm. Area in cm²?`,b*h/2,[b*h,b+h,b*h*2],`½ × ${b} × ${h}`)},
+ ()=>{const a=R(3,9),b=a+2*R(1,4),h=R(2,8);return N(`Trapezium: parallel sides ${a} and ${b}, height ${h}. Area?`,(a+b)/2*h,[(a+b)*h,a*b*h,a+b+h],`½ × ${a+b} × ${h}`)},
+ ()=>{const a=R(3,15),b=R(3,15);return N(`Perimeter of a ${a} cm by ${b} cm rectangle, in cm`,2*(a+b),[a*b,a+b,4*a],`2 × (${a} + ${b})`)}));
+T("Volume and surface area","Prism volume = cross-section area × length. Cylinder = π r² h. Surface area = total area of every face.","Volume is cubed units, area is squared.",mix(
+ ()=>{const a=R(2,9),b=R(2,9),c=R(2,9);return N(`Cuboid ${a} × ${b} × ${c} cm. Volume in cm³?`,a*b*c,[2*(a*b+b*c+a*c),a+b+c,a*b+c],"multiply all three")},
+ ()=>{const a=R(2,9);return N(`Cube of side ${a} cm. Surface area in cm²?`,6*a*a,[a*a*a,4*a*a,a*a],`6 faces of ${a*a}`)},
+ ()=>{const r=R(2,6),h=R(2,10);return q(`Cylinder radius ${r}, height ${h}. Volume in terms of π`,`${r*r*h}π`,[`${2*r*h}π`,`${r*h}π`,`${4*r*r*h}π`],`π × ${r}² × ${h}`)}));
+T("Transformations","Translation: slide by a vector. Reflection: needs a mirror line. Rotation: centre, angle, direction. Enlargement: centre and scale factor.","Give every detail, and only one transformation.",mix(
+ ()=>{const x=R(1,9),y=R(1,9);return pick([0,1])?q(`Reflect (${x}, ${y}) in the x-axis`,`(${x}, ${-y})`,[`(${-x}, ${y})`,`(${-x}, ${-y})`,`(${y}, ${x})`],"y changes sign"):q(`Rotate (${x}, ${y}) by 180° about the origin`,`(${-x}, ${-y})`,[`(${x}, ${-y})`,`(${-x}, ${y})`,`(${y}, ${x})`],"both change sign")},
+ ()=>{const x=R(-5,5),y=R(-5,5),a=R(1,6),b=-R(1,6);return q(`Translate (${x}, ${y}) by ${a} right and ${-b} down`,`(${x+a}, ${y+b})`,[`(${x+a}, ${y-b})`,`(${x-a}, ${y+b})`,`(${x+b}, ${y+a})`],"add to x, subtract from y")},
+ ()=>{const k=R(2,5),a=R(2,9);return N(`Enlarge by scale factor ${k}. A ${a} cm side becomes, in cm`,a*k,[a+k,a*k*k,a],`${a} × ${k}`)}));
+T("Similar shapes and congruence","Similar: same angles, sides in the same ratio. Congruent: identical (SSS, SAS, ASA, RHS).","AAA shows similar, not congruent.",mix(
+ ()=>{const a=R(2,8),k=R(2,4),b=R(3,9);return N(`Similar shapes: side ${a} matches ${a*k}. What matches side ${b}?`,b*k,[b+a*k-a,b*a,b],`scale factor ${k}`)},
+ one([["Which does NOT prove triangles congruent?","AAA",["SSS","SAS","RHS"],"Same angles can be different sizes."]])));
+T("Bearings","Measure clockwise from north and use three figures.","A back bearing differs by 180°.",mix(
+ ()=>{const a=R(20,340);const b=a<180?a+180:a-180,f=x=>String(x).padStart(3,"0")+"°";return q(`Bearing of B from A is ${f(a)}. Bearing of A from B?`,f(b),[f(360-a),f((a+90)%360),f(a)],"add or subtract 180°")},
+ one([["Bearing of due east","090°",["90°","180°","270°"],"three figures"],["Bearing of due west","270°",["090°","180°","360°"],"clockwise from north"]])));
+T("Vectors","Add top numbers together and bottom numbers together. Multiplying by a number scales both.","Subtracting a negative adds.",()=>{const a=R(-6,9),b=R(-6,9),c=R(1,9),d=R(1,9),v=(x,y)=>`(${x}, ${y})`;return q(`Vectors as (across, up). a = ${v(a,b)}, b = ${v(c,d)}. Find 2a - b`,v(2*a-c,2*b-d),[v(2*a+c,2*b+d),v(a-c,b-d),v(2*(a-c),2*(b-d))],"double a, then subtract b")});
+T("Constructions and loci","Use compasses and leave the arcs showing.","No arcs, no method marks.",one([["All points the same distance from A and B","Perpendicular bisector of AB",["Circle centre A","Angle bisector","Line AB"],"equidistant from two points"],["All points 3 cm from point P","Circle of radius 3 cm",["Square of side 3 cm","A straight line","Perpendicular bisector"],"fixed distance from a point"],["All points the same distance from two meeting lines","Angle bisector",["Perpendicular bisector","A circle","A parallel line"],"equidistant from two lines"],["Shortest distance from a point to a line is","the perpendicular",["any slanted line","the angle bisector","an arc"],"meets at 90°"]]));
+T("Venn and tree diagrams","Fill a Venn diagram from the middle outwards. On a tree, multiply along branches and add between outcomes.","Do not count the overlap twice.",mix(
+ ()=>{const both=R(2,8),a=both+R(3,10),b=both+R(3,10),none=R(1,8);return N(`${a+b-both+none} students: ${a} like tea, ${b} like coffee, ${both} like both. How many like neither?`,none,[both,a+b-both,none+both],`${a+b-both+none} - (${a} + ${b} - ${both})`)},
+ ()=>{const d=R(3,7);return q(`P(win) = 1/${d} each game. P(win two games in a row)?`,`1/${d*d}`,[`2/${d}`,`1/${2*d}`,`2/${d*d}`],"multiply along the branches")}));
+T("Charts, tables and scatter graphs","Pie chart: angle = frequency / total × 360. Mean from a table = total of (value × frequency) / total frequency.","Divide by total frequency, not the number of rows.",mix(
+ ()=>{const t=pick([30,36,40,60,72,90]),f=R(3,15);return N(`${f} of ${t} students walk. Pie chart angle in degrees?`,f*360/t,[f*100/t,f,f*360],`${f} / ${t} × 360`)},
+ ()=>{const a=R(1,9),b=10-a;return N(`Value 2 appears ${a} times, value 5 appears ${b} times. Mean?`,(2*a+5*b)/10,[3.5,(2*a+5*b)/2,7/10],`(${2*a} + ${5*b}) / 10`)},
+ one([["As temperature rises, ice cream sales rise. Correlation?","Positive",["Negative","None","Inverse proportion"],"both increase"],["A line of best fit is least reliable when","predicting beyond the data",["inside the data","there are many points","points lie close to it"],"extrapolation"]])));
+T("Sampling and range","A sample should be random and large enough. Range = biggest - smallest.","A small or convenient sample is biased.",mix(
+ ()=>{const l=Array.from({length:6},()=>R(2,60));return N(`Range of ${l.join(", ")}`,Math.max(...l)-Math.min(...l),[Math.max(...l),Math.abs(l[5]-l[0]),Math.min(...l)],"biggest minus smallest")},
+ one([["Which sample is least biased?","Names picked at random from the whole school",["Your friends","The football team","The first 10 in the canteen"],"everyone has an equal chance"]])));
+const add=(n,...qs)=>BANK.find(b=>b[1]===n)[4].push(...qs);
 add("Literature: A Christmas Carol",
 ["How is the book divided?","Five staves","Three acts","Ten chapters","Four parts","Staves are musical, like the 'carol' in the title."],
 ["What does Scrooge send the Cratchits on Christmas morning?","A large turkey","A goose","A bag of coal","A plum pudding","An early proof that he has changed."],

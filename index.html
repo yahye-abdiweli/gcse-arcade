@@ -1,0 +1,195 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GCSE Arcade</title>
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1d1a33;--mut:#66617f;--acc:#5b3df5;--ok:#137a45;--no:#b3261e;--line:#e2def3}
+@media(prefers-color-scheme:dark){:root{--bg:#14121f;--card:#1f1c2e;--ink:#f1effa;--mut:#a9a4c4;--acc:#a996ff;--ok:#5fd396;--no:#ff8a80;--line:#332f49}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 60px}h1{margin:0 0 4px;font-size:28px}h2{font-size:18px;margin:22px 0 8px}
+button,input{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--acc)}.main{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700;text-align:center}
+.grid{display:grid;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+</style></head><body><main id="app"></main><script>
+// Each topic: [subject, name, note, watchOut, questions]. Question: [q, right, wrong, wrong, wrong, why, flag]  flag: H=Higher only, T=triple only
+const BANK=[
+["sci","Biology: cells","Animal cells have a nucleus, cytoplasm, membrane, mitochondria and ribosomes. Plant cells add a cell wall, chloroplasts and a permanent vacuole.","Diffusion and osmosis need no energy. Active transport does.",[
+["Where does aerobic respiration mainly happen?","Mitochondria","Ribosomes","Nucleus","Chloroplasts","Mitochondria release energy. Ribosomes make proteins."],
+["What is osmosis?","Water moving from dilute to concentrated solution through a partially permeable membrane","Any particle moving from low to high concentration","Solute moving through a cell wall","Water moving using energy from respiration","It is only water, and it needs no energy."],
+["Which process moves mineral ions into root hairs against the gradient?","Active transport","Osmosis","Diffusion","Transpiration","Against the concentration gradient needs energy."],
+["A cell image is 30 mm wide, the real cell is 0.06 mm. Magnification?","x500","x1.8","x50","x5000","Magnification = image size / real size = 30 / 0.06."],
+["What is mitosis used for?","Growth and repair","Making gametes","Increasing variation","Halving chromosome number","Mitosis makes two identical cells. Meiosis makes gametes."],
+["Which cells lack a nucleus?","Bacteria","Plant cells","Animal cells","Yeast","Bacteria are prokaryotes: DNA loop and plasmids."]]],
+["sci","Biology: body and disease","Enzymes are proteins with an active site. The heart is a double pump. Vaccines give white blood cells a memory.","Enzymes are denatured, never 'killed'.",[
+["Which enzyme breaks down starch?","Amylase","Protease","Lipase","Bile","Amylase turns starch into sugars. Bile is not an enzyme."],
+["Why does high temperature stop an enzyme working?","The active site changes shape","The enzyme dies","The substrate is used up","The enzyme dissolves","Say 'denatured: active site changed shape'."],
+["Which vessel carries oxygenated blood from the lungs to the heart?","Pulmonary vein","Pulmonary artery","Aorta","Vena cava","Veins go to the heart. Pulmonary = lungs."],
+["Why do antibiotics not treat colds?","Colds are caused by viruses","Colds are caused by fungi","Antibiotics only work on skin","White blood cells destroy the antibiotic","Antibiotics kill bacteria, not viruses."],
+["What does insulin do?","Lowers blood glucose","Raises blood glucose","Breaks down fat","Controls body temperature","Glucose moves into cells and is stored as glycogen."],
+["Which is a product of anaerobic respiration in muscles?","Lactic acid","Ethanol","Carbon dioxide and water","Oxygen","Ethanol and CO2 is yeast, not muscles."]]],
+["sci","Chemistry: atoms and bonding","Protons = atomic number. Neutrons = mass number minus atomic number. Ionic: electrons transferred. Covalent: electrons shared.","Melting a simple molecule breaks forces BETWEEN molecules, not covalent bonds.",[
+["An atom has atomic number 11 and mass number 23. Neutrons?","12","11","23","34","23 - 11 = 12."],
+["What are isotopes?","Same protons, different neutrons","Same neutrons, different protons","Same mass, different protons","Atoms with a charge","Same element, different mass."],
+["Which bonding is in sodium chloride?","Ionic","Covalent","Metallic","Intermolecular","Metal + non-metal."],
+["Why do metals conduct electricity?","Delocalised electrons can move","Ions can move in the solid","They have shared pairs","Their atoms vibrate","Name the delocalised electrons."],
+["Why does methane have a low boiling point?","Weak forces between molecules","Weak covalent bonds","It has no electrons","Its ions are far apart","The covalent bonds do not break."],
+["Group 1 reactivity going down the group","Increases","Decreases","Stays the same","Rises then falls","The outer electron is further out and lost more easily."],
+["How many electrons fill the second shell?","8","2","6","18","2, 8, 8."]]],
+["sci","Chemistry: reactions and rates","Acid + metal gives salt + hydrogen. Acid + carbonate gives salt + water + carbon dioxide. OIL RIG: oxidation is loss of electrons.","A catalyst lowers activation energy and is not used up.",[
+["Products of an acid reacting with a carbonate","Salt, water and carbon dioxide","Salt and hydrogen","Salt and water only","Salt and oxygen","Carbonates fizz with CO2."],
+["pH of a neutral solution","7","0","1","14","Below 7 acid, above 7 alkali."],
+["Why does heating speed up a reaction?","More frequent and more energetic collisions","Activation energy rises","Particles get bigger","The catalyst is released","Both frequency AND energy for full marks."],
+["An exothermic reaction","Transfers energy to the surroundings","Takes in energy from the surroundings","Has no activation energy","Always needs a catalyst","Temperature of surroundings rises."],
+["Which forms at the cathode in electrolysis of molten lead bromide?","Lead","Bromine","Hydrogen","Oxygen","Positive metal ions go to the negative electrode."],
+["Relative formula mass of CO2 (C=12, O=16)","44","28","40","56","12 + 2 x 16 = 44.","H"]]],
+["sci","Physics: energy and electricity","V = IR. P = IV. Kinetic energy = half m v squared. Current is the same everywhere in series.","Convert units first: minutes to seconds, g to kg, kJ to J.",[
+["A 12 V supply drives 3 A. Resistance?","4 ohms","36 ohms","0.25 ohms","15 ohms","R = V / I."],
+["Kinetic energy of 2 kg moving at 3 m/s","9 J","6 J","18 J","3 J","0.5 x 2 x 3 squared = 9."],
+["In a parallel circuit, the voltage across each branch is","the same as the supply","shared between branches","zero","double the supply","Current splits; voltage does not."],
+["Which is a renewable resource?","Tidal","Natural gas","Coal","Nuclear fuel","Nuclear is low carbon but not renewable."],
+["Power of a device using 600 J in 1 minute","10 W","600 W","36000 W","60 W","600 / 60 seconds."],
+["UK mains supply","About 230 V, 50 Hz a.c.","12 V d.c.","230 V d.c.","50 V, 230 Hz a.c.","Learn both numbers."]]],
+["sci","Physics: forces, waves, radiation","F = ma. Wave speed = frequency x wavelength. Alpha is stopped by paper, beta by a few mm of aluminium, gamma needs thick lead.","Weight is a force in newtons. Mass is in kg.",[
+["Weight of a 5 kg mass (g = 9.8)","49 N","5 N","1.96 N","49 kg","W = mg."],
+["Acceleration when 20 N acts on 4 kg","5 m/s2","80 m/s2","0.2 m/s2","16 m/s2","a = F / m."],
+["Wave of 50 Hz and wavelength 4 m. Speed?","200 m/s","12.5 m/s","54 m/s","0.08 m/s","v = f x wavelength."],
+["Sound waves are","longitudinal","transverse","electromagnetic","able to cross a vacuum","Vibrations are parallel to travel."],
+["Which radiation is most ionising?","Alpha","Beta","Gamma","All equal","Most ionising, least penetrating."],
+["The gradient of a velocity-time graph gives","acceleration","distance","speed","force","The area under it gives distance."],
+["A half-life is the time for","the count rate to halve","all nuclei to decay","the mass to double","radiation to stop","Or the number of unstable nuclei to halve."]]],
+["eng","Language: techniques","Name the technique, quote a few words, then say what it makes the reader feel or picture. The effect earns the marks.","Never just spot a device. 'This is a simile' scores almost nothing.",[
+["'The wind screamed down the alley' is","personification","simile","alliteration","hyperbole","A human action given to the wind."],
+["'The classroom was a zoo' is","a metaphor","a simile","onomatopoeia","an oxymoron","It says it IS, with no 'like' or 'as'."],
+["'Deafening silence' is","an oxymoron","a pun","a simile","repetition","Two opposites side by side."],
+["'Who wants their child to breathe filthy air?' is","a rhetorical question","an imperative","a statistic","an anecdote","It expects no answer."],
+["Weather reflecting a character's mood is","pathetic fallacy","foreshadowing","irony","juxtaposition","A favourite in AQA Paper 1."],
+["'Act now.' uses","an imperative","a declarative","an interrogative","an exclamative","A command verb."],
+["Placing a mansion next to a slum in one paragraph is","juxtaposition","sibilance","zoomorphism","cliche","Contrast by placing side by side."],
+["Short sentences in a tense moment usually","quicken the pace and build tension","slow the reader and relax them","show formality","add description","Say the effect on pace."]]],
+["eng","Language: exam craft","Paper 1 is fiction and creative writing. Paper 2 is non-fiction viewpoints and persuasive writing. The big writing question is worth 40 marks on each paper.","Leave about 45 minutes for Question 5.",[
+["How many marks is Question 5?","40","20","24","8","24 for content and organisation, 16 for accuracy."],
+["Which paper asks you to compare two writers' viewpoints?","Paper 2","Paper 1","Both Literature papers","Neither","Paper 2, Question 4."],
+["Which paper has a structure question on a fiction extract?","Paper 1","Paper 2","Literature Paper 1","Spoken Language","Paper 1, Question 3."],
+["Best way to use a quotation","Short, built into your own sentence","Copy the whole paragraph","Line numbers only","One per essay","Short quotes let you zoom in on a word."],
+["Which sentence is punctuated correctly?","It was late; we went home.","It was late, we went home.","It was late we, went home.","It was; late we went home.","A comma alone cannot join two sentences."],
+["Choose the correct one","The dog wagged its tail.","The dog wagged it's tail.","The dog wagged its' tail.","The dog wagged it tail.","It's means it is."]]],
+["eng","Literature: Macbeth","Ambition, guilt, the supernatural, kingship and gender. Link each quotation to what a Jacobean audience believed.","Write about what Shakespeare is doing, not only what Macbeth does.",[
+["Who says 'Fair is foul, and foul is fair'?","The Witches","Macbeth","Banquo","Lady Macbeth","Opening scene: appearances deceive."],
+["What does Macbeth call his motive?","Vaulting ambition","Burning envy","Righteous anger","Loyal duty","His hamartia, in Act 1 Scene 7."],
+["'Out, damned spot!' shows Lady Macbeth's","guilt","ambition","joy","loyalty to Duncan","Sleepwalking in Act 5."],
+["Who kills Macbeth?","Macduff","Malcolm","Banquo","Fleance","Born by caesarean, so the prophecy holds."],
+["Whose ghost appears at the banquet?","Banquo's","Duncan's","Macduff's","The king of Norway's","Only Macbeth sees it."],
+["Which king was on the throne, interested in witchcraft?","James I","Henry VIII","Charles I","Victoria","James wrote Daemonologie."]]],
+["eng","Literature: A Christmas Carol","Redemption, poverty, family and social responsibility. Dickens attacks Victorian attitudes to the poor.","Say why Dickens wrote it, in 1843, not only what happens.",[
+["What is Scrooge's first response to charity collectors about prisons?","'Are there no prisons?'","'Take all I have.'","'God bless us.'","'Come back at Christmas.'","His words are thrown back at him later."],
+["Who visits Scrooge first?","Marley's ghost","Ghost of Christmas Past","Tiny Tim","Fezziwig","Marley warns him of the three spirits."],
+["What do the children Ignorance and Want represent?","Society's neglect of the poor","Scrooge's childhood","The Cratchit family","Christmas joy","Revealed by the Ghost of Christmas Present."],
+["Fezziwig mainly shows","what a generous employer looks like","the dangers of debt","Scrooge's father","a greedy rival","A direct contrast with Scrooge."],
+["Scrooge is described as solitary as","an oyster","a wolf","a stone","a shadow","Hard shell, possible pearl inside."]]],
+["eng","Literature: An Inspector Calls","Set in 1912, written in 1945. Class, gender, responsibility and the generation gap. Priestley speaks through the Inspector.","Use dramatic irony: the audience knows what Birling gets wrong.",[
+["When is the play set?","1912","1945","1918","1939","Before both world wars."],
+["Birling says the Titanic is","unsinkable","badly built","too expensive","doomed","Dramatic irony makes him look foolish."],
+["Who had Eva Smith sacked from Milwards?","Sheila","Sybil","Gerald","Eric","Out of jealousy and temper."],
+["Which characters change the most?","Sheila and Eric","Mr and Mrs Birling","Gerald and Birling","Edna and Sybil","The younger generation accepts blame."],
+["The Inspector's main message","We are responsible for each other","Look after yourself first","Business comes before people","The police are always right","Socialism against Birling's individualism."]]]
+];
+// Generators: [name, note, watchOut, higherOnly, fn -> [question, answer, [wrong x3], working]]
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a), fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?""+n:n+"/"+d};
+const rn=x=>+x.toFixed(2);
+function wrongs(ans,list){const out=[];for(const w of list)if(String(w)!==String(ans)&&!out.includes(String(w)))out.push(String(w));
+ let k=1;const m=String(ans).match(/-?\d+(\.\d+)?/);while(out.length<3){const w=m?String(ans).replace(m[0],String(rn(+m[0]+k))):ans+" "+k;if(!out.includes(w)&&w!==String(ans))out.push(w);k++}return out.slice(0,3)}
+const q=(t,a,w,why)=>[t,String(a),wrongs(a,w),why];
+const lin=(a,b)=>`${a===1?"":a}x ${b<0?"-":"+"} ${Math.abs(b)}`;
+const MATHS=[
+["Percentages","To change by a percentage, multiply: up 20% is x1.2, down 20% is x0.8.","Reverse percentages: divide by the multiplier. Do not take the percentage off the new price.",false,()=>{const p=pick([10,15,20,25,30,40]),o=R(2,30)*20,up=Math.random()<.5,m=up?1+p/100:1-p/100;
+ if(Math.random()<.5){const n=rn(o*m);return q(`A price of £${o} ${up?"rises":"falls"} by ${p}%. New price in £?`,n,[rn(o*(2-m)),rn(o*p/100),up?o+p:o-p],`${o} x ${rn(m)} = ${n}`)}
+ const n=rn(o*m);return q(`After a ${p}% ${up?"rise":"cut"} a price is £${n}. Original price in £?`,o,[rn(n*(2-m)),rn(n*m),up?rn(n-p):rn(n+p)],`${n} / ${rn(m)} = ${o}`)}],
+["Fractions","Add: common denominator. Multiply: tops and bottoms. Divide: flip the second and multiply.","Never add the denominators.",false,()=>{const b=R(2,7),d=R(2,7),a=R(1,b-1),c=R(1,d-1),op=pick(["+","x","÷"]);
+ const n=op==="+"?a*d+c*b:op==="x"?a*c:a*d, m=op==="÷"?b*c:b*d;return q(`${a}/${b} ${op} ${c}/${d} = ? (simplest form, improper is fine)`,fr(n,m),[fr(a+c,b+d),fr(a*c,b*d),fr(a*d,b*c),fr(n+1,m)],op==="+"?`(${a*d} + ${c*b}) / ${b*d}`:op==="x"?`${a*c} / ${b*d}`:`${a}/${b} x ${d}/${c}`)}],
+["Ratio","Add the parts, find one part, then multiply.","Check whether the number given is the total or one share.",false,()=>{const a=R(1,5),b=a+R(1,4),k=R(3,15),t=(a+b)*k;return q(`Share £${t} in the ratio ${a}:${b}. How much in £ is the larger share?`,b*k,[a*k,k,t/2],`one part = ${t} / ${a+b} = ${k}, x ${b}`)}],
+["Linear equations","Do the same to both sides. Collect x on one side.","Watch the sign when a term crosses the equals.",false,()=>{const x=R(-6,9),a=R(3,9),c=R(1,a-1),b=R(-12,12),d=(a-c)*x+b;return q(`Solve ${lin(a,b)} = ${lin(c,d)}. x = ?`,x,[-x,x+2,rn((d+b)/(a-c))],`${a-c}x = ${d-b}`)}],
+["Sequences","nth term = dn + (first term - d), where d is the common difference.","The difference goes in front of n. It is not 'n + d'.",false,()=>{const d=R(2,9),a=R(-5,12),c=a-d,t=[0,1,2,3].map(i=>a+i*d);const f=(m,k)=>k===0?`${m}n`:`${m}n ${k<0?"-":"+"} ${Math.abs(k)}`;return q(`nth term of ${t.join(", ")}, ... ?`,f(d,c),[f(d,a),`n + ${d}`,f(d,-c),f(d+1,c)],`difference ${d}, first term ${a}`)}],
+["Area and circles","Circle area = pi r squared. Circumference = pi d.","Halve the diameter before finding area.",false,()=>{const r=R(2,12);return Math.random()<.5?q(`Area of a circle with diameter ${2*r} cm, in terms of π`,`${r*r}π`,[`${4*r*r}π`,`${2*r}π`,`${r}π`],`r = ${r}, π x ${r}²`):q(`Circumference of a circle with radius ${r} cm, in terms of π`,`${2*r}π`,[`${r*r}π`,`${r}π`,`${4*r}π`],`2 x π x ${r}`)}],
+["Pythagoras","a² + b² = c², where c is the longest side.","For a shorter side you subtract.",false,()=>{const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=R(1,3);return Math.random()<.5?q(`Right triangle, shorter sides ${a*k} and ${b*k}. Hypotenuse?`,c*k,[(a+b)*k,(c+1)*k,(b-a)*k],`√(${(a*k)**2} + ${(b*k)**2})`):q(`Right triangle, hypotenuse ${c*k}, one side ${a*k}. Other side?`,b*k,[(c-a)*k,(c+a)*k,c*k],`√(${(c*k)**2} - ${(a*k)**2})`)}],
+["Probability","Probabilities add to 1. Independent events: multiply.","Without replacement, both top and bottom drop by 1.",false,()=>{const r=R(3,7),b=R(2,7),t=r+b;return q(`A bag has ${r} red and ${b} blue. Two taken without replacement. P(both red)?`,fr(r*(r-1),t*(t-1)),[fr(r*r,t*t),fr(r,t),fr(2*r-1,2*t-1)],`${r}/${t} x ${r-1}/${t-1}`)}],
+["Indices and standard form","Multiply: add powers. Divide: subtract. Power of a power: multiply.","Standard form needs a number from 1 up to (not including) 10.",false,()=>{const a=R(3,9),b=R(2,6);if(Math.random()<.5)return q(`Simplify x^${a} × x^${b}`,`x^${a+b}`,[`x^${a*b}`,`2x^${a+b}`,`x^${a-b}`],"add the powers");const m=R(11,99)/10;return q(`Write ${Math.round(m*1e4)} in standard form`,`${m} × 10^4`,[`${rn(m*10)} × 10^3`,`${m} × 10^5`,`${m} × 10^3`],"decimal point moves 4 places")}],
+["Averages","Mean = total / how many. Median = middle when ordered.","Order the list before finding the median.",false,()=>{const n=R(5,15),x=R(5,20),o=R(1,4);const nx=n+6*o;return q(`5 numbers have mean ${n}. A sixth number makes the mean ${n+o}. What is it?`,n+6*o,[n+o,n+5*o,6*o],`6 x ${n+o} - 5 x ${n} = ${nx}`)}],
+["Quadratics","x² + bx + c = (x + p)(x + q) where p + q = b and pq = c. Roots are -p and -q.","The roots have the opposite sign to the numbers in the brackets.",true,()=>{let p=R(-8,8)||3,s=R(-8,8)||-2;if(p===s||p===-s)s=p+1||2;if(!s||p+s===0)s=p+2||1;const b=-(p+s),c=p*s,sq=b?` ${b<0?"-":"+"} ${Math.abs(b)===1?"":Math.abs(b)}x`:"",f=(u,v)=>`x = ${Math.min(u,v)} or ${Math.max(u,v)}`;return q(`Solve x²${sq} ${c<0?"-":"+"} ${Math.abs(c)} = 0`,f(p,s),[f(-p,-s),f(-p,s),f(p,-s)],`roots multiply to ${c} and add to ${p+s}`)}],
+["Surds","√(a²b) = a√b.","√(a + b) is not √a + √b.",true,()=>{const a=R(2,6),b=pick([2,3,5,6,7]);return q(`Simplify √${a*a*b}`,`${a}√${b}`,[`${b}√${a}`,`${a*a}√${b}`,`${a}√${a*b}`],`√${a*a} x √${b}`)}],
+["Trigonometry","SOH CAH TOA.","Calculator must be in degrees.",true,()=>{const h=R(3,20)*2,[ang,fn,side,val]=pick([[30,"sin","opposite",h/2],[60,"cos","adjacent",h/2]]);return q(`Hypotenuse ${h} cm, angle ${ang}°. Length of the ${side} side?`,val,[h,h*2,rn(h*.866)],`${h} x ${fn} ${ang}°`)}]
+,
+["Simultaneous equations","Make one letter's coefficients match, then add or subtract.","Substitute back to find the second letter.",true,()=>{const x=R(1,8),y=R(1,8),a=R(2,5);return q(`Solve ${a}x + y = ${a*x+y} and x + y = ${x+y}`,`x = ${x}, y = ${y}`,[`x = ${y}, y = ${x+1}`,`x = ${x+1}, y = ${y}`,`x = ${x}, y = ${y+1}`],`subtract: ${a-1}x = ${(a-1)*x}`)}]
+];const add=(n,...qs)=>BANK.find(b=>b[1]===n)[4].push(...qs);
+add("Literature: A Christmas Carol",
+["How is the book divided?","Five staves","Three acts","Ten chapters","Four parts","Staves are musical, like the 'carol' in the title."],
+["What does Scrooge send the Cratchits on Christmas morning?","A large turkey","A goose","A bag of coal","A plum pudding","An early proof that he has changed."],
+["Who is Scrooge's nephew?","Fred","Dick Wilkins","Peter","Bob","Fred's cheerfulness is a foil to Scrooge."],
+["Why does Belle end the engagement?","Money has replaced her in his heart","He moves abroad","Her father forbids it","He is in debt","She says another idol has displaced her."],
+["The final spirit is frightening mainly because it","is silent and shrouded","shouts at Scrooge","looks like Marley","carries chains","The Ghost of Christmas Yet to Come only points."]);
+add("Literature: An Inspector Calls",
+["What news does Birling celebrate at the start?","Sheila's engagement to Gerald","Eric's new job","His knighthood","A factory opening","The celebration is interrupted by the doorbell."],
+["Why did Birling sack Eva Smith?","She was a leader in a strike for higher pay","She stole from the works","She was often late","She insulted Sheila","Profit before people."],
+["What name did Eva use when Gerald knew her?","Daisy Renton","Edna","Alice Grey","Mrs Croft","She used Mrs Birling's title with the charity."],
+["Who does Mrs Birling blame, without knowing it is Eric?","The father of the child","The Inspector","Sheila","Gerald","Dramatic irony traps her."],
+["How does the play end?","A phone call says an inspector is on the way","Birling is arrested","Eric leaves home","The Inspector returns","The older Birlings are made to face it again."]);
+add("Literature: Macbeth",
+["What is Macbeth's first new title?","Thane of Cawdor","Thane of Fife","Prince of Cumberland","King of Norway","It makes the witches seem truthful."],
+["What do the witches predict for Banquo?","His descendants will be kings","He will be king","He will kill Macbeth","He will flee to England","James I claimed descent from Banquo."],
+["Who says 'unsex me here'?","Lady Macbeth","Macbeth","A witch","Lady Macduff","She asks to lose qualities seen as feminine."],
+["What moves towards Dunsinane?","Birnam Wood","A storm","A ghost army","The sea","Soldiers carry branches."]);
+BANK.push(["eng","Literature: comparing poems","One poem is printed; you pick another from your cluster to compare. Compare ideas, methods and context in the same paragraph.","The second poem is from memory. Learn short quotations for several poems.",[
+["In the anthology question, what is printed in the exam?","One named poem","Both poems","No poems","The whole cluster","You choose the second from memory."],
+["How many poems are in an AQA cluster?","15","10","18","20","You can be asked about any of them."],
+["A break in the middle of a line is a","caesura","enjambment","stanza","volta","Often a pause or a jolt."],
+["A sentence running over a line end is","enjambment","caesura","rhyme","refrain","Say what the flow suggests."],
+["The turn in a poem's mood or argument is the","volta","metre","couplet","motif","Common in sonnets."],
+["A poem spoken by one invented speaker to a silent listener is","a dramatic monologue","a ballad","an ode","a haiku","Speaker is not the poet."],
+["Best comparison opening","Both poets present power, but in different ways","Poem one is about power. Poem two is too.","I will now write about two poems","The first poem has four stanzas","Start with the shared idea and the difference."]]]);
+
+const KEY="gcseArcade",app=document.getElementById("app");
+let S={xp:0,best:{},box:{},mins:{},days:[],tier:"H",triple:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=()=>new Date().toLocaleDateString("en-CA");
+setInterval(()=>{if(!document.hidden&&Date.now()-touched<90000){S.mins[day()]=(S.mins[day()]||0)+.25;save()}},15000);
+let touched=Date.now(),timer=null;addEventListener("pointerdown",()=>touched=Date.now());addEventListener("keydown",()=>touched=Date.now());
+function el(t,a={},...k){const e=document.createElement(t);for(const p in a)p.startsWith("on")?e[p]=a[p]:e.setAttribute(p,a[p]);e.append(...k);return e}
+const btn=(t,f,c="")=>el("button",{class:c,onclick:f},t);
+const shuffle=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.floor(Math.random()*i);[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
+const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
+const SUBJ={maths:"Maths (Edexcel)",eng:"English (AQA)",sci:"Science (AQA)"};
+const allow=f=>!(f==="H"&&S.tier!=="H")&&!(f==="T"&&!S.triple);
+function topics(s){if(s==="maths")return MATHS.filter(m=>S.tier==="H"||!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
+ return BANK.filter(b=>b[0]===s).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
+const all=()=>["maths","eng","sci"].flatMap(topics);
+function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
+ const x=t.qs[i??Math.floor(Math.random()*t.qs.length)];return{id:t.id+"|"+x[0],t,text:x[0],a:x[1],opts:shuffle(x.slice(1,5)),why:x[5]}}
+const GAP=[0,1,3,7,14,30];
+function mark(id,ok){const b=S.box[id]||{n:0};b.n=ok?Math.min(b.n+1,5):0;const d=new Date();d.setDate(d.getDate()+GAP[b.n]);b.due=d.toLocaleDateString("en-CA");S.box[id]=b;if(!S.days.includes(day()))S.days.push(day());if(ok)S.xp+=10;save()}
+function streak(){let n=0;const d=new Date();if(!S.days.includes(day()))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString("en-CA"))){n++;d.setDate(d.getDate()-1)}return n}
+function due(){return all().flatMap(t=>t.gen?(S.box[t.id]?.due<=day()?[make(t)]:[]):t.qs.map((x,i)=>S.box[t.id+"|"+x[0]]?.due<=day()?make(t,i):null).filter(Boolean))}
+function home(){clearInterval(timer);const d=due();
+ show(el("h1",{},"GCSE Arcade"),el("div",{class:"mut"},`${S.xp} XP · ${streak()} day streak · ${Math.round(S.mins[day()]||0)} min today`),
+ el("div",{class:"card"},el("b",{},d.length?`${d.length} to bring back today`:"Nothing due for review"),el("div",{class:"mut"},"Wrong answers return the same day, right ones after 1, 3, 7, 14 and 30 days."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
+ el("h2",{},"Pick a subject"),el("div",{class:"grid"},...Object.keys(SUBJ).map(k=>btn(SUBJ[k],()=>subject(k)))),
+ el("h2",{},"60 second blitz"),el("div",{class:"row"},...["maths","eng","sci","mix"].map(k=>btn(`${SUBJ[k]?.split(" ")[0]||"Everything"} · best ${S.best[k]||0}`,()=>blitz(k)))),
+ el("h2",{},"Settings"),el("div",{class:"row"},btn("Higher tier",()=>{S.tier="H";save();home()},S.tier==="H"?"on":""),btn("Foundation tier",()=>{S.tier="F";save();home()},S.tier==="F"?"on":"")))}
+function subject(s){show(btn("← Home",home),el("h1",{},SUBJ[s]),el("div",{class:"grid"},...topics(s).map(t=>btn(t.name,()=>lesson(t,s)))))}
+function lesson(t,s){const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
+ show(btn("← Back",()=>subject(s)),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}
+function run(list,title,typed){let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),btn("Home",home,"main"));return}
+ const c=list[i++],fb=el("div"),box=el("div",{class:"grid"});let done=false;
+ const answer=(v,node)=>{if(done)return;done=true;const norm=x=>x.replace(/\s/g,"").replace(/^(x=|£)/,""),num=x=>/^-?\d+(\.\d+)?$/.test(x)?String(+x):x;const ok=num(norm(v))===num(norm(c.a));if(ok)right++;mark(c.id,ok);node&&node.classList.add(ok?"ok":"no");
+  fb.replaceChildren(el("div",{class:"card "+(ok?"ok":"no")},el("b",{},ok?"Correct. ":`Not yet. Answer: ${c.a}. `),c.why),btn("Next",next,"main"))};
+ if(typed&&/^-?[\d./]+$/.test(c.a)){const inp=el("input",{inputmode:"text",placeholder:"Type your answer",autocomplete:"off"});inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.stopPropagation();answer(inp.value,inp)}};box.append(inp,btn("Check",()=>inp.value.trim()&&answer(inp.value,inp)))}
+ else c.opts.forEach(o=>{const b=btn(o,()=>answer(o,b));box.append(b)});
+ show(btn("← Quit",home),el("div",{class:"mut"},`${title} · ${i} of ${list.length}`),el("h2",{},c.text),box,fb);box.querySelector("input")?.focus()};next()}
+function blitz(k){const pool=k==="mix"?all():topics(k);let score=0,combo=0,left=60;
+ const head=el("div",{class:"mut"}),body=el("div");const draw=()=>head.textContent=`${left}s · score ${score} · combo x${1+Math.floor(combo/3)}`;
+ const next=()=>{const c=make(pool[Math.floor(Math.random()*pool.length)]),g=el("div",{class:"grid"});let done=false;
+  c.opts.forEach(o=>{const b=btn(o,()=>{if(done||left<=0)return;done=true;const ok=o===c.a;mark(c.id,ok);if(ok){score+=1+Math.floor(combo/3);combo++}else combo=0;b.classList.add(ok?"ok":"no");draw();
+   if(!ok)g.append(el("div",{class:"card"},`${c.a}. ${c.why}`));setTimeout(()=>left>0&&next(),ok?350:1800)});g.append(b)});body.replaceChildren(el("h2",{},c.text),g)};
+ clearInterval(timer);timer=setInterval(()=>{left--;draw();if(left<=0){clearInterval(timer);const nb=score>(S.best[k]||0);if(nb){S.best[k]=score;save()}show(el("h1",{},`Score ${score}`),el("div",{class:"card"},nb?"New best!":`Best: ${S.best[k]||0}`),btn("Play again",()=>blitz(k),"main"),btn("Home",home))}},1000);
+ show(btn("← Quit",home),head,body);draw();next()}
+home();
+</script></body></html>

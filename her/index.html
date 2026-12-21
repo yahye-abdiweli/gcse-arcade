@@ -1,0 +1,713 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GCSE Arcade</title>
+<style>
+:root{--bg:#f5f5f8;--card:#fff;--ink:#17172b;--mut:#64647a;--acc:#4f46e5;--onacc:#fff;--ok:#137a45;--no:#b3261e;--line:#e4e4ec}
+@media(prefers-color-scheme:dark){:root{--bg:#111118;--card:#1b1b25;--ink:#f0f0f6;--mut:#a3a3b8;--acc:#a5a0ff;--onacc:#14142a;--ok:#5fd396;--no:#ff8a80;--line:#2d2d3b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:680px;margin:auto;padding:16px 16px 64px}h1{margin:8px 0 2px;font-size:26px;line-height:1.2}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 0 8px}h3{font-size:18px;margin:14px 0}
+button,input,textarea{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--acc)}button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.back{border:0;background:none;padding:6px 0;color:var(--acc)}.main{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700;text-align:center;width:100%;margin-top:8px}
+.grid{display:grid;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}.stats b{display:block;font-size:22px;color:var(--ink)}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sub{border-top:5px solid var(--c);padding:14px}.sub b{display:block;font-size:17px}.sub span{font-size:13px;color:var(--mut)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}.tabs button{text-align:center;font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}summary{padding:14px 16px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:12px}summary span{font-weight:400;color:var(--mut);font-size:14px;white-space:nowrap}
+.item{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.item span:last-child{color:var(--mut);font-size:14px;white-space:nowrap}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.extract{white-space:pre-line;font-family:Georgia,serif}.tick{display:block;margin:8px 0}.tick input{width:auto}
+</style></head><body><main id="app"></main><script>
+// Each topic: [subject, name, note, watchOut, questions]. Question: [q, right, wrong, wrong, wrong, why, flag]  flag: H=Higher only, T=triple only
+const BANK=[
+["sci","Biology: cells","Animal cells have a nucleus, cytoplasm, membrane, mitochondria and ribosomes. Plant cells add a cell wall, chloroplasts and a permanent vacuole.","Diffusion and osmosis need no energy. Active transport does.",[
+["Where does aerobic respiration mainly happen?","Mitochondria","Ribosomes","Nucleus","Chloroplasts","Mitochondria release energy. Ribosomes make proteins."],
+["What is osmosis?","Water moving from dilute to concentrated solution through a partially permeable membrane","Any particle moving from low to high concentration","Solute moving through a cell wall","Water moving using energy from respiration","It is only water, and it needs no energy."],
+["Which process moves mineral ions into root hairs against the gradient?","Active transport","Osmosis","Diffusion","Transpiration","Against the concentration gradient needs energy."],
+["A cell image is 30 mm wide, the real cell is 0.06 mm. Magnification?","x500","x1.8","x50","x5000","Magnification = image size / real size = 30 / 0.06."],
+["What is mitosis used for?","Growth and repair","Making gametes","Increasing variation","Halving chromosome number","Mitosis makes two identical cells. Meiosis makes gametes."],
+["Which cells lack a nucleus?","Bacteria","Plant cells","Animal cells","Yeast","Bacteria are prokaryotes: DNA loop and plasmids."]]],
+["sci","Biology: body and disease","Enzymes are proteins with an active site. The heart is a double pump. Vaccines give white blood cells a memory.","Enzymes are denatured, never 'killed'.",[
+["Which enzyme breaks down starch?","Amylase","Protease","Lipase","Bile","Amylase turns starch into sugars. Bile is not an enzyme."],
+["Why does high temperature stop an enzyme working?","The active site changes shape","The enzyme dies","The substrate is used up","The enzyme dissolves","Say 'denatured: active site changed shape'."],
+["Which vessel carries oxygenated blood from the lungs to the heart?","Pulmonary vein","Pulmonary artery","Aorta","Vena cava","Veins go to the heart. Pulmonary = lungs."],
+["Why do antibiotics not treat colds?","Colds are caused by viruses","Colds are caused by fungi","Antibiotics only work on skin","White blood cells destroy the antibiotic","Antibiotics kill bacteria, not viruses."],
+["What does insulin do?","Lowers blood glucose","Raises blood glucose","Breaks down fat","Controls body temperature","Glucose moves into cells and is stored as glycogen."],
+["Which is a product of anaerobic respiration in muscles?","Lactic acid","Ethanol","Carbon dioxide and water","Oxygen","Ethanol and CO2 is yeast, not muscles."]]],
+["sci","Chemistry: atoms and bonding","Protons = atomic number. Neutrons = mass number minus atomic number. Ionic: electrons transferred. Covalent: electrons shared.","Melting a simple molecule breaks forces BETWEEN molecules, not covalent bonds.",[
+["An atom has atomic number 11 and mass number 23. Neutrons?","12","11","23","34","23 - 11 = 12."],
+["What are isotopes?","Same protons, different neutrons","Same neutrons, different protons","Same mass, different protons","Atoms with a charge","Same element, different mass."],
+["Which bonding is in sodium chloride?","Ionic","Covalent","Metallic","Intermolecular","Metal + non-metal."],
+["Why do metals conduct electricity?","Delocalised electrons can move","Ions can move in the solid","They have shared pairs","Their atoms vibrate","Name the delocalised electrons."],
+["Why does methane have a low boiling point?","Weak forces between molecules","Weak covalent bonds","It has no electrons","Its ions are far apart","The covalent bonds do not break."],
+["Group 1 reactivity going down the group","Increases","Decreases","Stays the same","Rises then falls","The outer electron is further out and lost more easily."],
+["How many electrons fill the second shell?","8","2","6","18","2, 8, 8."]]],
+["sci","Chemistry: reactions and rates","Acid + metal gives salt + hydrogen. Acid + carbonate gives salt + water + carbon dioxide. OIL RIG: oxidation is loss of electrons.","A catalyst lowers activation energy and is not used up.",[
+["Products of an acid reacting with a carbonate","Salt, water and carbon dioxide","Salt and hydrogen","Salt and water only","Salt and oxygen","Carbonates fizz with CO2."],
+["pH of a neutral solution","7","0","1","14","Below 7 acid, above 7 alkali."],
+["Why does heating speed up a reaction?","More frequent and more energetic collisions","Activation energy rises","Particles get bigger","The catalyst is released","Both frequency AND energy for full marks."],
+["An exothermic reaction","Transfers energy to the surroundings","Takes in energy from the surroundings","Has no activation energy","Always needs a catalyst","Temperature of surroundings rises."],
+["Which forms at the cathode in electrolysis of molten lead bromide?","Lead","Bromine","Hydrogen","Oxygen","Positive metal ions go to the negative electrode."],
+["Relative formula mass of CO2 (C=12, O=16)","44","28","40","56","12 + 2 x 16 = 44.","H"]]],
+["sci","Physics: energy and electricity","V = IR. P = IV. Kinetic energy = half m v squared. Current is the same everywhere in series.","Convert units first: minutes to seconds, g to kg, kJ to J.",[
+["A 12 V supply drives 3 A. Resistance?","4 ohms","36 ohms","0.25 ohms","15 ohms","R = V / I."],
+["Kinetic energy of 2 kg moving at 3 m/s","9 J","6 J","18 J","3 J","0.5 x 2 x 3 squared = 9."],
+["In a parallel circuit, the voltage across each branch is","the same as the supply","shared between branches","zero","double the supply","Current splits; voltage does not."],
+["Which is a renewable resource?","Tidal","Natural gas","Coal","Nuclear fuel","Nuclear is low carbon but not renewable."],
+["Power of a device using 600 J in 1 minute","10 W","600 W","36000 W","60 W","600 / 60 seconds."],
+["UK mains supply","About 230 V, 50 Hz a.c.","12 V d.c.","230 V d.c.","50 V, 230 Hz a.c.","Learn both numbers."]]],
+["sci","Physics: forces, waves, radiation","F = ma. Wave speed = frequency x wavelength. Alpha is stopped by paper, beta by a few mm of aluminium, gamma needs thick lead.","Weight is a force in newtons. Mass is in kg.",[
+["Weight of a 5 kg mass (g = 9.8)","49 N","5 N","1.96 N","49 kg","W = mg."],
+["Acceleration when 20 N acts on 4 kg","5 m/s2","80 m/s2","0.2 m/s2","16 m/s2","a = F / m."],
+["Wave of 50 Hz and wavelength 4 m. Speed?","200 m/s","12.5 m/s","54 m/s","0.08 m/s","v = f x wavelength."],
+["Sound waves are","longitudinal","transverse","electromagnetic","able to cross a vacuum","Vibrations are parallel to travel."],
+["Which radiation is most ionising?","Alpha","Beta","Gamma","All equal","Most ionising, least penetrating."],
+["The gradient of a velocity-time graph gives","acceleration","distance","speed","force","The area under it gives distance."],
+["A half-life is the time for","the count rate to halve","all nuclei to decay","the mass to double","radiation to stop","Or the number of unstable nuclei to halve."]]],
+["eng","Language: techniques","Name the technique, quote a few words, then say what it makes the reader feel or picture. The effect earns the marks.","Never just spot a device. 'This is a simile' scores almost nothing.",[
+["'The wind screamed down the alley' is","personification","simile","alliteration","hyperbole","A human action given to the wind."],
+["'The classroom was a zoo' is","a metaphor","a simile","onomatopoeia","an oxymoron","It says it IS, with no 'like' or 'as'."],
+["'Deafening silence' is","an oxymoron","a pun","a simile","repetition","Two opposites side by side."],
+["'Who wants their child to breathe filthy air?' is","a rhetorical question","an imperative","a statistic","an anecdote","It expects no answer."],
+["Weather reflecting a character's mood is","pathetic fallacy","foreshadowing","irony","juxtaposition","A favourite in AQA Paper 1."],
+["'Act now.' uses","an imperative","a declarative","an interrogative","an exclamative","A command verb."],
+["Placing a mansion next to a slum in one paragraph is","juxtaposition","sibilance","zoomorphism","cliche","Contrast by placing side by side."],
+["Short sentences in a tense moment usually","quicken the pace and build tension","slow the reader and relax them","show formality","add description","Say the effect on pace."]]],
+["eng","Language: exam craft","Paper 1 is fiction and creative writing. Paper 2 is non-fiction viewpoints and persuasive writing. The big writing question is worth 40 marks on each paper.","Leave about 45 minutes for Question 5.",[
+["How many marks is Question 5?","40","20","24","8","24 for content and organisation, 16 for accuracy."],
+["Which paper asks you to compare two writers' viewpoints?","Paper 2","Paper 1","Both Literature papers","Neither","Paper 2, Question 4."],
+["Which paper has a structure question on a fiction extract?","Paper 1","Paper 2","Literature Paper 1","Spoken Language","Paper 1, Question 3."],
+["Best way to use a quotation","Short, built into your own sentence","Copy the whole paragraph","Line numbers only","One per essay","Short quotes let you zoom in on a word."],
+["Which sentence is punctuated correctly?","It was late; we went home.","It was late, we went home.","It was late we, went home.","It was; late we went home.","A comma alone cannot join two sentences."],
+["Choose the correct one","The dog wagged its tail.","The dog wagged it's tail.","The dog wagged its' tail.","The dog wagged it tail.","It's means it is."]]],
+["eng","Literature: Macbeth","Ambition, guilt, the supernatural, kingship and gender. Link each quotation to what a Jacobean audience believed.","Write about what Shakespeare is doing, not only what Macbeth does.",[
+["Who says 'Fair is foul, and foul is fair'?","The Witches","Macbeth","Banquo","Lady Macbeth","Opening scene: appearances deceive."],
+["What does Macbeth call his motive?","Vaulting ambition","Burning envy","Righteous anger","Loyal duty","His hamartia, in Act 1 Scene 7."],
+["'Out, damned spot!' shows Lady Macbeth's","guilt","ambition","joy","loyalty to Duncan","Sleepwalking in Act 5."],
+["Who kills Macbeth?","Macduff","Malcolm","Banquo","Fleance","Born by caesarean, so the prophecy holds."],
+["Whose ghost appears at the banquet?","Banquo's","Duncan's","Macduff's","The king of Norway's","Only Macbeth sees it."],
+["Which king was on the throne, interested in witchcraft?","James I","Henry VIII","Charles I","Victoria","James wrote Daemonologie."]]],
+["eng","Literature: A Christmas Carol","Redemption, poverty, family and social responsibility. Dickens attacks Victorian attitudes to the poor.","Say why Dickens wrote it, in 1843, not only what happens.",[
+["What is Scrooge's first response to charity collectors about prisons?","'Are there no prisons?'","'Take all I have.'","'God bless us.'","'Come back at Christmas.'","His words are thrown back at him later."],
+["Who visits Scrooge first?","Marley's ghost","Ghost of Christmas Past","Tiny Tim","Fezziwig","Marley warns him of the three spirits."],
+["What do the children Ignorance and Want represent?","Society's neglect of the poor","Scrooge's childhood","The Cratchit family","Christmas joy","Revealed by the Ghost of Christmas Present."],
+["Fezziwig mainly shows","what a generous employer looks like","the dangers of debt","Scrooge's father","a greedy rival","A direct contrast with Scrooge."],
+["Scrooge is described as solitary as","an oyster","a wolf","a stone","a shadow","Hard shell, possible pearl inside."]]],
+["eng","Literature: An Inspector Calls","Set in 1912, written in 1945. Class, gender, responsibility and the generation gap. Priestley speaks through the Inspector.","Use dramatic irony: the audience knows what Birling gets wrong.",[
+["When is the play set?","1912","1945","1918","1939","Before both world wars."],
+["Birling says the Titanic is","unsinkable","badly built","too expensive","doomed","Dramatic irony makes him look foolish."],
+["Who had Eva Smith sacked from Milwards?","Sheila","Sybil","Gerald","Eric","Out of jealousy and temper."],
+["Which characters change the most?","Sheila and Eric","Mr and Mrs Birling","Gerald and Birling","Edna and Sybil","The younger generation accepts blame."],
+["The Inspector's main message","We are responsible for each other","Look after yourself first","Business comes before people","The police are always right","Socialism against Birling's individualism."]]]
+];
+// Generators: [name, note, watchOut, higherOnly, fn -> [question, answer, [wrong x3], working]]
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a), fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?""+n:n+"/"+d};
+const rn=x=>+x.toFixed(2);
+function wrongs(ans,list){const out=[];for(const w of list)if(String(w)!==String(ans)&&!out.includes(String(w)))out.push(String(w));
+ let k=1;const m=String(ans).match(/-?\d+(\.\d+)?/);while(out.length<3){const w=m?String(ans).replace(m[0],String(rn(+m[0]+k))):ans+" "+k;if(!out.includes(w)&&w!==String(ans))out.push(w);k++}return out.slice(0,3)}
+const q=(t,a,w,why)=>[t,String(a),wrongs(a,w),why];
+const lin=(a,b)=>`${a===1?"":a}x ${b<0?"-":"+"} ${Math.abs(b)}`;
+const MATHS=[
+["Percentages","To change by a percentage, multiply: up 20% is x1.2, down 20% is x0.8.","Reverse percentages: divide by the multiplier. Do not take the percentage off the new price.",false,()=>{const p=pick([10,15,20,25,30,40]),o=R(2,30)*20,up=Math.random()<.5,m=up?1+p/100:1-p/100;
+ if(Math.random()<.5){const n=rn(o*m);return q(`A price of £${o} ${up?"rises":"falls"} by ${p}%. New price in £?`,n,[rn(o*(2-m)),rn(o*p/100),up?o+p:o-p],`${o} x ${rn(m)} = ${n}`)}
+ const n=rn(o*m);return q(`After a ${p}% ${up?"rise":"cut"} a price is £${n}. Original price in £?`,o,[rn(n*(2-m)),rn(n*m),up?rn(n-p):rn(n+p)],`${n} / ${rn(m)} = ${o}`)}],
+["Fractions","Add: common denominator. Multiply: tops and bottoms. Divide: flip the second and multiply.","Never add the denominators.",false,()=>{const b=R(2,7),d=R(2,7),a=R(1,b-1),c=R(1,d-1),op=pick(["+","x","÷"]);
+ const n=op==="+"?a*d+c*b:op==="x"?a*c:a*d, m=op==="÷"?b*c:b*d;return q(`${a}/${b} ${op} ${c}/${d} = ? (simplest form, improper is fine)`,fr(n,m),[fr(a+c,b+d),fr(a*c,b*d),fr(a*d,b*c),fr(n+1,m)],op==="+"?`(${a*d} + ${c*b}) / ${b*d}`:op==="x"?`${a*c} / ${b*d}`:`${a}/${b} x ${d}/${c}`)}],
+["Ratio","Add the parts, find one part, then multiply.","Check whether the number given is the total or one share.",false,()=>{const a=R(1,5),b=a+R(1,4),k=R(3,15),t=(a+b)*k;return q(`Share £${t} in the ratio ${a}:${b}. How much in £ is the larger share?`,b*k,[a*k,k,t/2],`one part = ${t} / ${a+b} = ${k}, x ${b}`)}],
+["Linear equations","Do the same to both sides. Collect x on one side.","Watch the sign when a term crosses the equals.",false,()=>{const x=R(-6,9),a=R(3,9),c=R(1,a-1),b=R(-12,12),d=(a-c)*x+b;return q(`Solve ${lin(a,b)} = ${lin(c,d)}. x = ?`,x,[-x,x+2,rn((d+b)/(a-c))],`${a-c===1?"":a-c}x = ${d-b}`)}],
+["Sequences","nth term = dn + (first term - d), where d is the common difference.","The difference goes in front of n. It is not 'n + d'.",false,()=>{const d=R(2,9),a=R(-5,12),c=a-d,t=[0,1,2,3].map(i=>a+i*d);const f=(m,k)=>k===0?`${m}n`:`${m}n ${k<0?"-":"+"} ${Math.abs(k)}`;return q(`nth term of ${t.join(", ")}, ... ?`,f(d,c),[f(d,a),`n + ${d}`,f(d,-c),f(d+1,c)],`difference ${d}, first term ${a}`)}],
+["Area and circles","Circle area = pi r squared. Circumference = pi d.","Halve the diameter before finding area.",false,()=>{const r=R(2,12);return Math.random()<.5?q(`Area of a circle with diameter ${2*r} cm, in terms of π`,`${r*r}π`,[`${4*r*r}π`,`${2*r}π`,`${r}π`],`r = ${r}, π x ${r}²`):q(`Circumference of a circle with radius ${r} cm, in terms of π`,`${2*r}π`,[`${r*r}π`,`${r}π`,`${4*r}π`],`2 x π x ${r}`)}],
+["Pythagoras","a² + b² = c², where c is the longest side.","For a shorter side you subtract.",false,()=>{const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=R(1,3);return Math.random()<.5?q(`Right triangle, shorter sides ${a*k} and ${b*k}. Hypotenuse?`,c*k,[(a+b)*k,(c+1)*k,(b-a)*k],`√(${(a*k)**2} + ${(b*k)**2})`):q(`Right triangle, hypotenuse ${c*k}, one side ${a*k}. Other side?`,b*k,[(c-a)*k,(c+a)*k,c*k],`√(${(c*k)**2} - ${(a*k)**2})`)}],
+["Probability","Probabilities add to 1. Independent events: multiply.","Without replacement, both top and bottom drop by 1.",false,()=>{const r=R(3,7),b=R(2,7),t=r+b;return q(`A bag has ${r} red and ${b} blue. Two taken without replacement. P(both red)?`,fr(r*(r-1),t*(t-1)),[fr(r*r,t*t),fr(r,t),fr(2*r-1,2*t-1)],`${r}/${t} x ${r-1}/${t-1}`)}],
+["Indices and standard form","Multiply: add powers. Divide: subtract. Power of a power: multiply.","Standard form needs a number from 1 up to (not including) 10.",false,()=>{const a=R(3,9),b=R(2,6);if(Math.random()<.5)return q(`Simplify x^${a} × x^${b}`,`x^${a+b}`,[`x^${a*b}`,`2x^${a+b}`,`x^${a-b}`],"add the powers");const m=R(11,99)/10;return q(`Write ${Math.round(m*1e4)} in standard form`,`${m} × 10^4`,[`${rn(m*10)} × 10^3`,`${m} × 10^5`,`${m} × 10^3`],"decimal point moves 4 places")}],
+["Averages","Mean = total / how many. Median = middle when ordered.","Order the list before finding the median.",false,()=>{const n=R(5,15),x=R(5,20),o=R(1,4);const nx=n+6*o;return q(`5 numbers have mean ${n}. A sixth number makes the mean ${n+o}. What is it?`,n+6*o,[n+o,n+5*o,6*o],`6 x ${n+o} - 5 x ${n} = ${nx}`)}],
+["Quadratics","x² + bx + c = (x + p)(x + q) where p + q = b and pq = c. Roots are -p and -q.","The roots have the opposite sign to the numbers in the brackets.",false,()=>{let p=R(-8,8)||3,s=R(-8,8)||-2;if(p===s||p===-s)s=p+1||2;if(!s||p+s===0)s=p+2||1;const b=-(p+s),c=p*s,sq=b?` ${b<0?"-":"+"} ${Math.abs(b)===1?"":Math.abs(b)}x`:"",f=(u,v)=>`x = ${Math.min(u,v)} or ${Math.max(u,v)}`;return q(`Solve x²${sq} ${c<0?"-":"+"} ${Math.abs(c)} = 0`,f(p,s),[f(-p,-s),f(-p,s),f(p,-s)],`roots multiply to ${c} and add to ${p+s}`)}],
+["Surds","√(a²b) = a√b.","√(a + b) is not √a + √b.",true,()=>{const a=R(2,6),b=pick([2,3,5,6,7]);return q(`Simplify √${a*a*b}`,`${a}√${b}`,[`${b}√${a}`,`${a*a}√${b}`,`${a}√${a*b}`],`√${a*a} x √${b}`)}],
+["Trigonometry","SOH CAH TOA.","Calculator must be in degrees.",false,()=>{const h=R(3,20)*2,[ang,fn,side,val]=pick([[30,"sin","opposite",h/2],[60,"cos","adjacent",h/2]]);return q(`Hypotenuse ${h} cm, angle ${ang}°. Length of the ${side} side?`,val,[h,h*2,rn(h*.866)],`${h} x ${fn} ${ang}°`)}]
+,
+["Simultaneous equations","Make one letter's coefficients match, then add or subtract.","Substitute back to find the second letter.",false,()=>{const x=R(1,8),y=R(1,8),a=R(2,5);return q(`Solve ${a}x + y = ${a*x+y} and x + y = ${x+y}`,`x = ${x}, y = ${y}`,[`x = ${y}, y = ${x+1}`,`x = ${x+1}, y = ${y}`,`x = ${x}, y = ${y+1}`],`subtract: ${a-1}x = ${(a-1)*x}`)}]
+];const N=(t,a,w,why)=>q(t,rn(a),w.map(rn),why), sg=x=>x<0?`(${x})`:`${x}`, one=(list)=>()=>{const [t,a,w,why]=pick(list);return q(t,a,w,why)};
+const mix=(...f)=>()=>pick(f)();
+const T=(name,note,watch,f)=>MATHS.push([name,note,watch,false,f]);
+T("Negatives and BIDMAS","Order: brackets, indices, divide and multiply, add and subtract.","Two negatives multiply to a positive.",mix(
+ ()=>{const a=R(2,9),b=R(2,9),c=R(2,9);return N(`${a} + ${b} × ${c}`,a+b*c,[(a+b)*c,a*b+c,a+b+c],`multiply first: ${a} + ${b*c}`)},
+ ()=>{const a=-R(2,9),b=-R(2,9),c=R(2,20);return N(`${sg(a)} × ${sg(b)} - ${c}`,a*b-c,[-a*b-c,a*b+c,a+b-c],`${a*b} - ${c}`)}));
+T("Decimals","Line up the decimal points to add or subtract. To multiply, ignore the points, then put the places back.","0.3 × 0.2 is 0.06, not 0.6.",mix(
+ ()=>{const a=R(2,9),b=R(2,9);return N(`0.${a} × 0.${b}`,a*b/100,[a*b/10,a*b/1000,(a+b)/10],`${a} × ${b} = ${a*b}, two decimal places`)},
+ ()=>{const a=R(11,99)/10,b=R(101,999)/100;return N(`${a} + ${b}`,a+b,[a+b+1,a+b-.1,a*10+b],"line up the points")}));
+T("Factors, multiples and primes","HCF: biggest number that divides both. LCM: smallest number both divide into. 1 is not prime.","Do not mix up factor and multiple.",mix(
+ ()=>{const a=R(4,24),b=a+R(1,18),h=gcd(a,b);return N(`Highest common factor of ${a} and ${b}`,h,[a*b/h,h*2,h+1],`largest number dividing ${a} and ${b}`)},
+ ()=>{const a=R(3,12),b=a+R(1,8),l=a*b/gcd(a,b);return N(`Lowest common multiple of ${a} and ${b}`,l,[gcd(a,b),a*b*2,l+a],`first number in both times tables`)},
+ ()=>{const p=pick([23,29,31,37,41,43,47]);return q("Which of these is prime?",p,pick([[21,27,33],[39,51,57],[25,35,49]]),"A prime has exactly two factors.")}));
+T("Rounding and estimation","To estimate, round each number to 1 significant figure first.","Leading zeros are not significant figures.",mix(
+ ()=>{const a=R(2,8)*10,b=R(2,8),c=R(2,5)*10;return N(`Estimate (${a-1}.8 × ${b}.1) ÷ ${c}.2`,a*b/c,[a*b,a*b/c*10,a+b],`(${a} × ${b}) ÷ ${c}`)},
+ ()=>{const n=R(1001,9899);const s=Math.round(n/100)*100;return N(`Round ${n} to 2 significant figures`,s,[Math.round(n/10)*10,Math.round(n/1000)*1000,s+100],"look at the third figure")}));
+T("Bounds","The bounds are half of the rounding unit either side.","Error intervals use ≤ at the bottom and < at the top.",()=>{const a=R(12,90),u=pick([1,10]),v=a*u,h=u/2;return q(`A length is ${v} cm to the nearest ${u} cm. Error interval?`,`${v-h} ≤ x < ${v+h}`,[`${v-u} ≤ x < ${v+u}`,`${v-h} < x ≤ ${v+h}`,`${v} ≤ x < ${v+u}`],`half of ${u} is ${h}`)});
+T("Simplify and expand","Add only like terms. Multiply every term inside the bracket.","x + x is 2x, but x × x is x².",mix(
+ ()=>{const a=R(3,9),b=R(1,a-1),c=R(2,9);return q(`Simplify ${a}x + ${c}y - ${b}x`,`${a-b}x + ${c}y`,[`${a+b}x + ${c}y`,`${a-b+c}xy`,`${a-b}x - ${c}y`],"collect the x terms")},
+ ()=>{const a=R(2,7),b=R(2,9);return q(`Expand ${a}(x - ${b})`,`${a}x - ${a*b}`,[`${a}x - ${b}`,`${a}x + ${a*b}`,`x - ${a*b}`],`${a} × x and ${a} × -${b}`)},
+ ()=>{const a=R(1,8),b=a+R(1,5);return q(`Expand (x + ${a})(x + ${b})`,`x² + ${a+b}x + ${a*b}`,[`x² + ${a*b}x + ${a+b}`,`x² + ${a*b}`,`2x + ${a+b}`],"four products, then collect")}));
+T("Factorising","Take out the biggest common factor. For quadratics find two numbers that multiply and add correctly.","x² - a² is (x - a)(x + a).",mix(
+ ()=>{const k=R(2,9),a=R(2,6),b=a*R(1,3)+1;return q(`Factorise fully ${k*a}x + ${k*b}`,`${k*gcd(a,b)}(${a/gcd(a,b)}x + ${b/gcd(a,b)})`,[`${k}x(${a} + ${b})`,`${k*a}(x + ${b})`,`${k}(${a}x + ${k*b})`],`highest common factor`)},
+ ()=>{const a=R(2,12);return q(`Factorise x² - ${a*a}`,`(x - ${a})(x + ${a})`,[`(x - ${a})²`,`x(x - ${a*a})`,`(x - ${a*a})(x + 1)`],"difference of two squares")}));
+T("Substitution and formulae","Replace letters with numbers in brackets, then use BIDMAS.","3x² means square first, then times 3.",()=>{const a=R(2,5),x=-R(2,6),c=R(1,9);return N(`Work out ${a}x² + ${c} when x = ${x}`,a*x*x+c,[(a*x)**2+c,-a*x*x+c,a*x*2+c],`${a} × ${x*x} + ${c}`)});
+T("Inequalities","Solve like an equation.","Flip the sign if you multiply or divide by a negative.",()=>{const x=R(-3,9),a=R(2,8),b=R(1,12);return q(`Solve ${a}x + ${b} > ${a*x+b}`,`x > ${x}`,[`x < ${x}`,`x ≥ ${x}`,`x > ${a*x}`],`${a}x > ${a*x}`)});
+T("Straight-line graphs","y = mx + c. m is the gradient, c is where it crosses the y-axis. Gradient = change in y / change in x.","Parallel lines have the same gradient.",mix(
+ ()=>{const m=R(-5,6)||2,x=R(0,4),y=R(-5,9),d=R(1,5);return N(`Gradient of the line through (${x}, ${y}) and (${x+d}, ${y+m*d})`,m,[-m,m*d,d],`${m*d} / ${d}`)},
+ ()=>{const m=R(2,7),c=R(1,9);return q(`Which line is parallel to y = ${m}x + ${c}?`,`y = ${m}x - ${c}`,[`y = -${m}x + ${c}`,`y = ${m+1}x + ${c}`,`y = x/${m} + ${c}`],"same gradient")}));
+T("Curved graphs","x² gives a U shape. x³ gives an S shape. 1/x has two separate curves. Roots are where the graph crosses the x-axis.","-x² is an upside-down U.",one([["Shape of y = x²","U-shaped parabola",["Straight line","S-shaped curve","Two separate curves"],"quadratic"],["Shape of y = x³","S-shaped cubic",["U-shaped parabola","Straight line","A circle"],"cubic"],["Shape of y = 1/x","Two separate curves (reciprocal)",["U-shaped parabola","Straight line","S-shaped cubic"],"never touches the axes"],["Shape of y = -x²","Upside-down U",["U shape","Straight line sloping down","S shape"],"negative x² term"],["The roots of a quadratic are where its graph","crosses the x-axis",["crosses the y-axis","turns","has gradient 1"],"y = 0 there"]]));
+T("Direct and inverse proportion","Direct: both scale the same way. Inverse: one doubles, the other halves.","More workers means less time.",mix(
+ ()=>{const u=R(2,9),a=R(2,6),b=a+R(1,8);return N(`${a} pens cost ${a*u*10}p. Cost of ${b} pens in pence?`,b*u*10,[a*u*10+b-a,a*u*10*b,u*10],`one pen = ${u*10}p`)},
+ ()=>{const w=R(2,6),k=R(2,4),d=R(2,8)*k;return N(`${w} workers take ${d} days. Days for ${w*k} workers at the same rate?`,d/k,[d*k,d-k,d],`${w*d} worker-days ÷ ${w*k}`)}));
+T("Speed, density and pressure","Speed = distance / time. Density = mass / volume. Pressure = force / area.","30 minutes is 0.5 hours, not 0.3.",mix(
+ ()=>{const s=R(3,12)*10,h=pick([.5,1.5,2,2.5]);return N(`A car travels ${s*h} km in ${h} hours. Speed in km/h?`,s,[s*h*h,s*h,s+10],`${s*h} / ${h}`)},
+ ()=>{const d=R(2,12),v=R(5,40);return N(`Mass ${d*v} g, volume ${v} cm³. Density in g/cm³?`,d,[d*v*v,v,d+v],`${d*v} / ${v}`)},
+ ()=>{const p=R(2,20),a=R(2,8);return N(`Force ${p*a} N on area ${a} m². Pressure in N/m²?`,p,[p*a*a,p*a+a,a],`${p*a} / ${a}`)}));
+T("Unit conversions","1 km = 1000 m. 1 m = 100 cm. 1 kg = 1000 g. 1 litre = 1000 ml. 1 hour = 3600 s.","Area: 1 m² is 10,000 cm², not 100.",mix(
+ ()=>{const k=R(11,99)/10;return N(`${k} km in metres`,k*1000,[k*100,k*10,k*10000],"× 1000")},
+ ()=>{const a=R(2,9);return N(`${a} m² in cm²`,a*10000,[a*100,a*1000,a*100000],"× 100 × 100")},
+ ()=>{const h=R(2,5),m=pick([15,30,45]);return N(`${h} hours ${m} minutes in minutes`,h*60+m,[h*100+m,h*60,m*60+h],`${h} × 60 + ${m}`)}));
+T("Best buys","Find the price of one unit, or the amount per penny, for each.","The bigger pack is not always cheaper.",()=>{const u=R(20,40),a=R(3,5),b=a*2,cheapBig=Math.random()<.5,pa=a*u,pb=b*(u+(cheapBig?-3:3));return q(`${a} cans cost ${pa}p. ${b} cans cost ${pb}p. Which is better value?`,cheapBig?`${b} cans`:`${a} cans`,[cheapBig?`${a} cans`:`${b} cans`,"Both the same","Cannot be worked out"],`${pa/a}p each against ${pb/b}p each`)});
+T("Compound interest and growth","Amount = start × multiplier to the power of the number of years.","Do not multiply one year's interest by the number of years.",()=>{const P=pick([100,200,500,1000]),r=pick([10,20]),a=P*(1+r/100)**2;return N(`£${P} at ${r}% compound interest for 2 years. Total in £?`,a,[P+2*P*r/100,P*(1+r/100),a-P],`${P} × ${1+r/100}²`)});
+T("Angles","Line: 180°. Around a point: 360°. Triangle: 180°. Quadrilateral: 360°. Parallel lines: alternate and corresponding angles are equal.","Name the angle rule in the exam.",mix(
+ ()=>{const a=R(30,80),b=R(30,80);return N(`A triangle has angles ${a}° and ${b}°. Third angle?`,180-a-b,[360-a-b,a+b,90-a],"angles in a triangle = 180°")},
+ ()=>{const a=R(25,155);return N(`Two angles on a straight line. One is ${a}°. The other?`,180-a,[360-a,90-a,a],"straight line = 180°")},
+ ()=>{const a=R(40,140);return N(`Co-interior angle to ${a}° between parallel lines`,180-a,[a,360-a,90],"co-interior angles add to 180°")}));
+T("Polygons","Exterior angles add to 360°. Interior + exterior = 180°. Interior sum = (n - 2) × 180°.","Do not confuse interior and exterior.",mix(
+ ()=>{const n=pick([5,6,8,9,10,12]);return N(`Each exterior angle of a regular ${n}-sided polygon, in degrees`,360/n,[180-360/n,180/n,360],`360 / ${n}`)},
+ ()=>{const n=R(5,10);return N(`Sum of interior angles of a ${n}-sided polygon, in degrees`,(n-2)*180,[n*180,360,(n-1)*180],`(${n} - 2) × 180`)}));
+T("Perimeter and area","Triangle = half base × height. Parallelogram = base × height. Trapezium = half (a + b) × h.","Use the perpendicular height, not the slant.",mix(
+ ()=>{const b=R(3,12)*2,h=R(3,12);return N(`Triangle with base ${b} cm and height ${h} cm. Area in cm²?`,b*h/2,[b*h,b+h,b*h*2],`½ × ${b} × ${h}`)},
+ ()=>{const a=R(3,9),b=a+2*R(1,4),h=R(2,8);return N(`Trapezium: parallel sides ${a} and ${b}, height ${h}. Area?`,(a+b)/2*h,[(a+b)*h,a*b*h,a+b+h],`½ × ${a+b} × ${h}`)},
+ ()=>{const a=R(3,15),b=R(3,15);return N(`Perimeter of a ${a} cm by ${b} cm rectangle, in cm`,2*(a+b),[a*b,a+b,4*a],`2 × (${a} + ${b})`)}));
+T("Volume and surface area","Prism volume = cross-section area × length. Cylinder = π r² h. Surface area = total area of every face.","Volume is cubed units, area is squared.",mix(
+ ()=>{const a=R(2,9),b=R(2,9),c=R(2,9);return N(`Cuboid ${a} × ${b} × ${c} cm. Volume in cm³?`,a*b*c,[2*(a*b+b*c+a*c),a+b+c,a*b+c],"multiply all three")},
+ ()=>{const a=R(2,9);return N(`Cube of side ${a} cm. Surface area in cm²?`,6*a*a,[a*a*a,4*a*a,a*a],`6 faces of ${a*a}`)},
+ ()=>{const r=R(2,6),h=R(2,10);return q(`Cylinder radius ${r}, height ${h}. Volume in terms of π`,`${r*r*h}π`,[`${2*r*h}π`,`${r*h}π`,`${4*r*r*h}π`],`π × ${r}² × ${h}`)}));
+T("Transformations","Translation: slide by a vector. Reflection: needs a mirror line. Rotation: centre, angle, direction. Enlargement: centre and scale factor.","Give every detail, and only one transformation.",mix(
+ ()=>{const x=R(1,9),y=R(1,9);return pick([0,1])?q(`Reflect (${x}, ${y}) in the x-axis`,`(${x}, ${-y})`,[`(${-x}, ${y})`,`(${-x}, ${-y})`,`(${y}, ${x})`],"y changes sign"):q(`Rotate (${x}, ${y}) by 180° about the origin`,`(${-x}, ${-y})`,[`(${x}, ${-y})`,`(${-x}, ${y})`,`(${y}, ${x})`],"both change sign")},
+ ()=>{const x=R(-5,5),y=R(-5,5),a=R(1,6),b=-R(1,6);return q(`Translate (${x}, ${y}) by ${a} right and ${-b} down`,`(${x+a}, ${y+b})`,[`(${x+a}, ${y-b})`,`(${x-a}, ${y+b})`,`(${x+b}, ${y+a})`],"add to x, subtract from y")},
+ ()=>{const k=R(2,5),a=R(2,9);return N(`Enlarge by scale factor ${k}. A ${a} cm side becomes, in cm`,a*k,[a+k,a*k*k,a],`${a} × ${k}`)}));
+T("Similar shapes and congruence","Similar: same angles, sides in the same ratio. Congruent: identical (SSS, SAS, ASA, RHS).","AAA shows similar, not congruent.",mix(
+ ()=>{const a=R(2,8),k=R(2,4),b=R(3,9);return N(`Similar shapes: side ${a} matches ${a*k}. What matches side ${b}?`,b*k,[b+a*k-a,b*a,b],`scale factor ${k}`)},
+ one([["Which does NOT prove triangles congruent?","AAA",["SSS","SAS","RHS"],"Same angles can be different sizes."]])));
+T("Bearings","Measure clockwise from north and use three figures.","A back bearing differs by 180°.",mix(
+ ()=>{const a=R(20,340);const b=a<180?a+180:a-180,f=x=>String(x).padStart(3,"0")+"°";return q(`Bearing of B from A is ${f(a)}. Bearing of A from B?`,f(b),[f(360-a),f((a+90)%360),f(a)],"add or subtract 180°")},
+ one([["Bearing of due east","090°",["90°","180°","270°"],"three figures"],["Bearing of due west","270°",["090°","180°","360°"],"clockwise from north"]])));
+T("Vectors","Add top numbers together and bottom numbers together. Multiplying by a number scales both.","Subtracting a negative adds.",()=>{const a=R(-6,9),b=R(-6,9),c=R(1,9),d=R(1,9),v=(x,y)=>`(${x}, ${y})`;return q(`Vectors as (across, up). a = ${v(a,b)}, b = ${v(c,d)}. Find 2a - b`,v(2*a-c,2*b-d),[v(2*a+c,2*b+d),v(a-c,b-d),v(2*(a-c),2*(b-d))],"double a, then subtract b")});
+T("Constructions and loci","Use compasses and leave the arcs showing.","No arcs, no method marks.",one([["All points the same distance from A and B","Perpendicular bisector of AB",["Circle centre A","Angle bisector","Line AB"],"equidistant from two points"],["All points 3 cm from point P","Circle of radius 3 cm",["Square of side 3 cm","A straight line","Perpendicular bisector"],"fixed distance from a point"],["All points the same distance from two meeting lines","Angle bisector",["Perpendicular bisector","A circle","A parallel line"],"equidistant from two lines"],["Shortest distance from a point to a line is","the perpendicular",["any slanted line","the angle bisector","an arc"],"meets at 90°"]]));
+T("Venn and tree diagrams","Fill a Venn diagram from the middle outwards. On a tree, multiply along branches and add between outcomes.","Do not count the overlap twice.",mix(
+ ()=>{const both=R(2,8),a=both+R(3,10),b=both+R(3,10),none=R(1,8);return N(`${a+b-both+none} students: ${a} like tea, ${b} like coffee, ${both} like both. How many like neither?`,none,[both,a+b-both,none+both],`${a+b-both+none} - (${a} + ${b} - ${both})`)},
+ ()=>{const d=R(3,7);return q(`P(win) = 1/${d} each game. P(win two games in a row)?`,`1/${d*d}`,[`2/${d}`,`1/${2*d}`,`2/${d*d}`],"multiply along the branches")}));
+T("Charts, tables and scatter graphs","Pie chart: angle = frequency / total × 360. Mean from a table = total of (value × frequency) / total frequency.","Divide by total frequency, not the number of rows.",mix(
+ ()=>{const t=pick([30,36,40,60,72,90]),f=R(3,15);return N(`${f} of ${t} students walk. Pie chart angle in degrees?`,f*360/t,[f*100/t,f,f*360],`${f} / ${t} × 360`)},
+ ()=>{const a=R(1,9),b=10-a;return N(`Value 2 appears ${a} times, value 5 appears ${b} times. Mean?`,(2*a+5*b)/10,[3.5,(2*a+5*b)/2,7/10],`(${2*a} + ${5*b}) / 10`)},
+ one([["As temperature rises, ice cream sales rise. Correlation?","Positive",["Negative","None","Inverse proportion"],"both increase"],["A line of best fit is least reliable when","predicting beyond the data",["inside the data","there are many points","points lie close to it"],"extrapolation"]])));
+T("Sampling and range","A sample should be random and large enough. Range = biggest - smallest.","A small or convenient sample is biased.",mix(
+ ()=>{const l=Array.from({length:6},()=>R(2,60));return N(`Range of ${l.join(", ")}`,Math.max(...l)-Math.min(...l),[Math.max(...l),Math.abs(l[5]-l[0]),Math.min(...l)],"biggest minus smallest")},
+ one([["Which sample is least biased?","Names picked at random from the whole school",["Your friends","The football team","The first 10 in the canteen"],"everyone has an equal chance"]])));
+const add=(n,...qs)=>BANK.find(b=>b[1]===n)[4].push(...qs);
+add("Literature: A Christmas Carol",
+["How is the book divided?","Five staves","Three acts","Ten chapters","Four parts","Staves are musical, like the 'carol' in the title."],
+["What does Scrooge send the Cratchits on Christmas morning?","A large turkey","A goose","A bag of coal","A plum pudding","An early proof that he has changed."],
+["Who is Scrooge's nephew?","Fred","Dick Wilkins","Peter","Bob","Fred's cheerfulness is a foil to Scrooge."],
+["Why does Belle end the engagement?","Money has replaced her in his heart","He moves abroad","Her father forbids it","He is in debt","She says another idol has displaced her."],
+["The final spirit is frightening mainly because it","is silent and shrouded","shouts at Scrooge","looks like Marley","carries chains","The Ghost of Christmas Yet to Come only points."]);
+add("Literature: An Inspector Calls",
+["What news does Birling celebrate at the start?","Sheila's engagement to Gerald","Eric's new job","His knighthood","A factory opening","The celebration is interrupted by the doorbell."],
+["Why did Birling sack Eva Smith?","She was a leader in a strike for higher pay","She stole from the works","She was often late","She insulted Sheila","Profit before people."],
+["What name did Eva use when Gerald knew her?","Daisy Renton","Edna","Alice Grey","Mrs Croft","She used Mrs Birling's title with the charity."],
+["Who does Mrs Birling blame, without knowing it is Eric?","The father of the child","The Inspector","Sheila","Gerald","Dramatic irony traps her."],
+["How does the play end?","A phone call says an inspector is on the way","Birling is arrested","Eric leaves home","The Inspector returns","The older Birlings are made to face it again."]);
+add("Literature: Macbeth",
+["What is Macbeth's first new title?","Thane of Cawdor","Thane of Fife","Prince of Cumberland","King of Norway","It makes the witches seem truthful."],
+["What do the witches predict for Banquo?","His descendants will be kings","He will be king","He will kill Macbeth","He will flee to England","James I claimed descent from Banquo."],
+["Who says 'unsex me here'?","Lady Macbeth","Macbeth","A witch","Lady Macduff","She asks to lose qualities seen as feminine."],
+["What moves towards Dunsinane?","Birnam Wood","A storm","A ghost army","The sea","Soldiers carry branches."]);
+BANK.push(["eng","Literature: comparing poems","One poem is printed; you pick another from your cluster to compare. Compare ideas, methods and context in the same paragraph.","The second poem is from memory. Learn short quotations for several poems.",[
+["In the anthology question, what is printed in the exam?","One named poem","Both poems","No poems","The whole cluster","You choose the second from memory."],
+["How many poems are in an AQA cluster?","15","10","18","20","You can be asked about any of them."],
+["A break in the middle of a line is a","caesura","enjambment","stanza","volta","Often a pause or a jolt."],
+["A sentence running over a line end is","enjambment","caesura","rhyme","refrain","Say what the flow suggests."],
+["The turn in a poem's mood or argument is the","volta","metre","couplet","motif","Common in sonnets."],
+["A poem spoken by one invented speaker to a silent listener is","a dramatic monologue","a ballad","an ode","a haiku","Speaker is not the poet."],
+["Best comparison opening","Both poets present power, but in different ways","Poem one is about power. Poem two is too.","I will now write about two poems","The first poem has four stanzas","Start with the shared idea and the difference."]]]);
+BANK.push(
+["bus","Business: ownership, stakeholders, HR","Sole trader and partnership have unlimited liability. Ltd and plc owners have limited liability.","Apply to the business in the question. Generic answers cap the marks.",[
+["Who has unlimited liability?","A sole trader","A shareholder in a plc","A shareholder in an ltd","A franchisor","Personal possessions are at risk."],
+["Which is a stakeholder but not an owner?","A supplier","A shareholder","A sole trader","A partner","Stakeholders have an interest in the business."],
+["Which is a non-financial motivator?","Job enrichment","Commission","Bonus","Profit share","No money is paid."],
+["On-the-job training means","learning while doing the work","attending college","reading at home","an interview","Cheap, but bad habits can pass on."]]],
+["bus","Business: operations, marketing, finance","Marketing mix: price, product, promotion, place. Break-even units = fixed costs / (price - variable cost per unit).","Profit is not the same as cash.",[
+["Fixed £2,000, price £10, variable £6. Break-even units?","500","200","333","125","2000 / (10 - 6)."],
+["Producing to order with little stock is","just in time","batch production","just in case","job rotation","Cuts storage costs but risks delays."],
+["Setting a low price to enter a market, then raising it, is","penetration pricing","price skimming","cost-plus pricing","loss leading","Skimming starts high."],
+["Gross profit equals","sales revenue minus cost of sales","revenue minus all costs","cash in minus cash out","assets minus liabilities","Expenses come off later for net profit."]]],
+["soc","Sociology: families and education","Functionalists see institutions as useful for society. Marxists see them serving the ruling class. Feminists see them serving men.","Name a sociologist and what they argued.",[
+["Who argued the family has two basic functions for personalities?","Parsons","Marx","Oakley","Willis","Primary socialisation and stabilising adult personalities."],
+["Who studied 'the lads' in Learning to Labour?","Willis","Durkheim","Ball","Becker","A counter-school culture."],
+["The hidden curriculum is","values learnt without being formally taught","optional lessons","homework","the exam syllabus","For example, obedience."],
+["The symmetrical family idea is from","Young and Willmott","Rapoport","Zaretsky","Parsons","Roles becoming more similar."]]],
+["soc","Sociology: crime, stratification, methods","Social construction: what counts as crime changes across time and place.","Validity is truthfulness. Reliability is repeatability.",[
+["Who linked strain between goals and means to deviance?","Merton","Becker","Parsons","Oakley","Anomie and strain theory."],
+["Labelling theory is most linked to","Becker","Murdock","Durkheim","Davis and Moore","Deviance depends on the reaction."],
+["Which method is usually most reliable?","Closed questionnaire","Unstructured interview","Participant observation","Personal diary","Easy to repeat."],
+["Social status you are born with is","ascribed","achieved","earned","mobile","Achieved status is gained."]]],
+["rs","RS: Christianity","Beliefs: Trinity, creation, incarnation, crucifixion, resurrection, salvation. Practices: worship, sacraments, pilgrimage.","Refer to teachings, and note that Christians differ.",[
+["The belief that God became human in Jesus is","incarnation","atonement","ascension","resurrection","God made flesh."],
+["The two sacraments most Protestants keep are","baptism and Eucharist","marriage and confession","ordination and anointing","confirmation and prayer","Catholics have seven."],
+["Atonement means","restoring the relationship between humans and God","rising from the dead","the Second Coming","fasting","Linked to the crucifixion."]]],
+["rs","RS: Islam","Sunni: five roots and Five Pillars. Shi'a: five roots and Ten Obligatory Acts.","Say whether a point is Sunni, Shi'a or both.",[
+["Tawhid means","the oneness of God","prophethood","the Day of Judgement","charity","Central to Islam."],
+["Which pillar is giving to those in need?","Zakah","Salah","Sawm","Hajj","A set share of wealth."],
+["Risalah means","prophethood","predestination","fasting","pilgrimage","God communicates through prophets."]]]);
+const EVAL=["Arguments for, each explained with a teaching or evidence","Arguments against, each explained","Another view within or beyond the religion","A judgement that says which side is stronger and why"];
+const ARG=["Makes a clear point that answers the question","Uses short, accurate quotations","Zooms in on a word or method and explains the effect","Links to the writer's purpose and context","Refers to the whole text, not only the extract","Ends with a conclusion"];
+const SIX=["Two or more points","Each developed with 'this means that... so...'","Uses the business or example in the question","Gives the other side","Reaches a justified judgement"];
+const SOC=["Names a sociologist or study","Explains it with correct terms","Gives a contrasting view","Uses an example","Concludes on how far you agree"];
+// [subject, title, marks, minutes, extract, question, checklist]
+const EXAM=[
+["eng","Macbeth: Lady Macbeth (Act 1)",34,50,"Come, you spirits\nThat tend on mortal thoughts, unsex me here,\nAnd fill me from the crown to the toe top-full\nOf direst cruelty! make thick my blood;\nStop up th' access and passage to remorse,","Starting with this extract, how does Shakespeare present Lady Macbeth as a powerful woman? Write about the extract and the play as a whole.",ARG],
+["eng","Macbeth: the dagger (Act 2)",34,50,"Is this a dagger which I see before me,\nThe handle toward my hand? Come, let me clutch thee.\nI have thee not, and yet I see thee still.","Starting with this extract, how does Shakespeare present Macbeth's troubled mind? Write about the extract and the play as a whole.",ARG],
+["eng","A Christmas Carol: Scrooge (Stave 1)",30,45,"Oh! But he was a tight-fisted hand at the grindstone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner! Hard and sharp as flint, from which no steel had ever struck out generous fire; secret, and self-contained, and solitary as an oyster.","Starting with this extract, how does Dickens present Scrooge as an outsider? Write about the extract and the novel as a whole.",ARG],
+["eng","An Inspector Calls: responsibility",34,45,"","How does Priestley present ideas about responsibility in An Inspector Calls?",ARG],
+["eng","Language Paper 1, Q2: language",8,10,"The kettle screamed. Rain clawed at the window, and the single bulb above the table blinked, held its breath, and gave up. In the dark, the house began to talk: a groan from the stairs, a whisper under the door.","How does the writer use language to describe the house?",["Picks at least two precise quotations","Names the method correctly","Explains the effect of particular words","Links the effects to the mood"]],
+["eng","Language Paper 1, Q5: story opening",40,45,"","Write the opening of a story about someone arriving somewhere they were told never to go.",["Opening hooks the reader","Clear structure with a shift or turn","Ambitious, precise vocabulary","Imagery that is not cliched","Varied sentence lengths and openings","Paragraphs used for effect","Accurate full stops, commas and apostrophes"]],
+["eng","Language Paper 2, Q5: viewpoint",40,45,"","'Phones should be banned for everyone under 16.' Write an article for a newspaper giving your view.",["Sounds like an article (headline, clear voice)","A line of argument that builds","Answers the other side","Rhetorical methods used with purpose","Linked paragraphs","Varied sentences and accurate punctuation"]],
+["sci","Biology: enzymes (6 marks)",6,8,"","Explain how temperature affects the rate of an enzyme-controlled reaction.",["Higher temperature: particles have more kinetic energy","More frequent successful collisions","Rate rises up to the optimum","Above it the active site changes shape","Substrate no longer fits","Enzyme is denatured and rate falls"]],
+["sci","Chemistry: rates (6 marks)",6,8,"","Describe how to investigate the effect of acid concentration on the rate of reaction with magnesium.",["Change the concentration (several values)","Measure gas volume or time to disappear","Keep magnesium mass or length the same","Keep temperature and acid volume the same","Repeat and take a mean","Higher concentration gives more frequent collisions"]],
+["bus","Business: location (9 marks)",9,12,"Amira runs a successful cafe as a sole trader. She wants to open a second one, either in a busy shopping centre with high rent or on a quiet street near a college.","Recommend which location Amira should choose. Justify your answer.",SIX],
+["bus","Business: motivation (6 marks)",6,8,"Staff at a small bakery keep leaving. The owner is considering paying a bonus.","Analyse how a bonus could affect the bakery.",SIX.slice(0,4)],
+["soc","Sociology: education (12 marks)",12,15,"","Discuss how far sociologists would agree that the main role of education is to prepare young people for work.",SOC],
+["soc","Sociology: family (12 marks)",12,15,"","Discuss how far sociologists would agree that the nuclear family benefits all its members.",SOC],
+["rs","RS: Christianity (12 marks)",12,15,"","'The resurrection is the most important Christian belief.' Evaluate this statement.",EVAL],
+["rs","RS: Islam (12 marks)",12,15,"","'Prayer is the most important of the Five Pillars.' Evaluate this statement.",EVAL]
+];
+for(let i=BANK.length-1;i>=0;i--)if(BANK[i][0]==="sci")BANK.splice(i,1);
+const SC=(name,note,watch,rows)=>BANK.push(["sci",name,note,watch,rows.trim().split("\n").map(r=>{const p=r.split("|");if(p.length!==6)throw Error("bad row "+r);return p})]);
+SC("B1 Cell biology","Eukaryotes have a nucleus, prokaryotes do not. Mitosis makes identical cells. Diffusion, osmosis and active transport move substances.","Magnification = image size / real size, in the same units.",`
+Where does aerobic respiration mainly happen?|Mitochondria|Ribosomes|Nucleus|Chloroplasts|Ribosomes make proteins.
+Which structure is found in plant cells but not animal cells?|Cell wall|Cell membrane|Mitochondrion|Ribosome|Made of cellulose.
+Bacterial DNA is found in|a loop and plasmids|a nucleus|chloroplasts|mitochondria|Bacteria are prokaryotes.
+What is mitosis used for?|Growth and repair|Making gametes|Halving chromosomes|Creating variation|Two identical cells.
+Osmosis is the movement of|water through a partially permeable membrane|any particle up a gradient|solute using energy|gas through stomata only|Dilute to concentrated solution.
+Active transport needs|energy from respiration|no energy|a concentrated to dilute gradient|light only|It moves against the gradient.
+A stem cell can|differentiate into other cell types|only divide once|never divide|only make red blood cells|Embryonic stem cells can make most types.
+A villus is adapted for absorption by having|a thin wall and good blood supply|a thick wall|few capillaries|a small surface area|Short diffusion path and steep gradient.
+1 mm in micrometres|1000|100|10|10000|Needed for magnification.`);
+SC("B2 Organisation","Cells, tissues, organs, organ systems. Enzymes digest food. The heart is a double pump. Plants move water in xylem and sugar in phloem.","Enzymes denature; they are not killed.",`
+Which enzyme breaks down starch?|Amylase|Protease|Lipase|Bile|Makes sugars.
+Lipase turns fats into|fatty acids and glycerol|amino acids|glucose|maltose only|Learn the three enzyme pairs.
+What does bile do?|Emulsifies fat and neutralises acid|Digests protein|Makes starch|Kills all enzymes|It is not an enzyme.
+Which vessel carries oxygenated blood from the lungs?|Pulmonary vein|Pulmonary artery|Aorta|Vena cava|Veins go to the heart.
+Which vessel has thick muscular walls?|Artery|Vein|Capillary|Alveolus|High pressure.
+The natural pacemaker is in the|right atrium|left ventricle|aorta|lungs|A group of cells sets the rate.
+A stent is used to|keep a coronary artery open|replace a valve|lower cholesterol in the liver|speed the heart|Treats coronary heart disease.
+Transpiration is faster when it is|warm, windy and bright|cold and still|humid and dark|cold and humid|More evaporation and open stomata.
+Phloem transports|dissolved sugars|water only|oxygen|mineral ions only|This is translocation.`);
+SC("B3 Infection and response","Pathogens: bacteria, viruses, fungi, protists. White blood cells defend. Vaccines give memory. New drugs are tested before use.","Antibiotics do not work on viruses.",`
+Measles is caused by a|virus|bacterium|fungus|protist|Spread by droplets.
+Salmonella is caused by a|bacterium|virus|protist|fungus|Food poisoning.
+Malaria is caused by a|protist|virus|bacterium|fungus|Mosquitoes are the vector.
+Rose black spot is a|fungal disease|viral disease|bacterial disease|deficiency disease|Reduces photosynthesis.
+Which is NOT a way white blood cells defend us?|Carrying oxygen|Phagocytosis|Making antibodies|Making antitoxins|Red blood cells carry oxygen.
+A vaccine contains|a dead or inactive pathogen|antibiotics|red blood cells|live toxins only|Memory cells respond faster next time.
+MRSA is a problem because it is|resistant to antibiotics|a new virus|spread by mosquitoes|a fungus|Caused by natural selection.
+In a double-blind trial, who knows who has the placebo?|Neither patients nor doctors|Only patients|Only doctors|Everyone|Reduces bias.
+Preclinical testing uses|cells, tissues and live animals|healthy volunteers|patients|the general public|Tests toxicity first.`);
+SC("B4 Bioenergetics","Photosynthesis: carbon dioxide + water makes glucose + oxygen, using light. Respiration releases energy.","Respiration is not breathing.",`
+Photosynthesis is|endothermic|exothermic|anaerobic|a type of respiration|It takes in light energy.
+Products of photosynthesis|Glucose and oxygen|Carbon dioxide and water|Starch and nitrogen|Lactic acid|Glucose can be stored as starch.
+Which is a limiting factor?|Light intensity|Soil colour|Leaf age in days only|Oxygen in soil|Also CO2 and temperature.
+If lamp distance doubles, light intensity becomes|a quarter|a half|double|four times|Inverse square law.
+Aerobic respiration products|Carbon dioxide and water|Glucose and oxygen|Lactic acid|Ethanol only|Releases the most energy.
+Anaerobic respiration in muscles makes|lactic acid|ethanol|carbon dioxide and water|oxygen|Causes oxygen debt.
+Fermentation in yeast makes|ethanol and carbon dioxide|lactic acid|water only|glucose|Used in bread and brewing.
+Where is lactic acid taken to be broken down?|Liver|Lungs|Kidneys|Stomach|Converted back to glucose.`);
+SC("B5 Homeostasis and response","Receptor, coordinator, effector. Nerves are fast and brief. Hormones are slower and longer lasting. Negative feedback keeps conditions steady.","Glucagon and glycogen are different things.",`
+Order in a reflex arc|Sensory, relay, motor neurone|Motor, relay, sensory|Relay, motor, sensory|Sensory, motor, relay|Reflexes are automatic.
+The gap between neurones is a|synapse|axon|receptor|gland|A chemical crosses it.
+Insulin makes blood glucose|fall|rise|stay the same|turn into oxygen|Stored as glycogen.
+Glucagon turns|glycogen into glucose|glucose into glycogen|fat into protein|starch into insulin|Raises blood glucose.
+Type 1 diabetes is|the pancreas making too little insulin|cells ignoring insulin|too much insulin|a viral infection of the liver|Treated with injections.
+Which hormone causes ovulation?|LH|FSH|Oestrogen|Progesterone|FSH matures the egg.
+Which hormone maintains the uterus lining?|Progesterone|LH|FSH|Adrenaline|Oestrogen rebuilds it.
+IVF first gives the mother|FSH and LH|insulin|progesterone only|testosterone|Stimulates eggs to mature.
+Adrenaline is released by the|adrenal glands|thyroid|pancreas|pituitary|Prepares for fight or flight.`);
+SC("B6 Inheritance, variation and evolution","DNA makes genes on chromosomes. Meiosis makes gametes. Natural selection drives evolution.","Individuals do not choose to adapt.",`
+Meiosis produces|four different cells with half the chromosomes|two identical cells|one cell|four identical cells|Used for gametes.
+How many chromosomes in a human body cell?|46|23|92|44|23 pairs.
+A gene is|a section of DNA coding for a protein|a whole chromosome|a type of cell|a protein|It codes for a sequence of amino acids.
+Two heterozygous parents (Bb x Bb). Chance of bb?|25%|50%|75%|0%|BB, Bb, Bb, bb.
+Cystic fibrosis is caused by|a recessive allele|a dominant allele|a virus|a poor diet|Polydactyly is dominant.
+Male sex chromosomes|XY|XX|YY|XO|Female is XX.
+Natural selection begins with|variation from mutations|organisms choosing to change|identical individuals|human breeding|The best adapted survive and breed.
+In genetic engineering, a gene is cut out using|enzymes|antibiotics|hormones|lenses|A vector carries it into cells.
+Selective breeding can cause|inbreeding and inherited defects|more variation|new species overnight|no change|Smaller gene pool.
+The broadest classification group listed|Kingdom|Species|Genus|Family|Linnaeus: kingdom down to species.`);
+SC("B7 Ecology","Communities depend on each other. Carbon and water cycle. Human activity affects biodiversity.","Energy is lost at each level of a food chain.",`
+A community is|all the populations in a habitat|one species|only the plants|the non-living factors|Add abiotic factors to get an ecosystem.
+Which is abiotic?|Temperature|Predators|Disease|Competition|Non-living.
+Food chains always start with a|producer|primary consumer|predator|decomposer|Usually a green plant.
+Which process removes CO2 from the air?|Photosynthesis|Respiration|Combustion|Decay|The others release it.
+A quadrat is used to|estimate population size|measure temperature|catch birds|test soil pH|Place at random.
+A transect shows|how distribution changes along a line|total population exactly|the food web|carbon levels|For changes across a gradient.
+Peat should not be destroyed because it|releases CO2 and loses habitats|is a fuel we cannot burn|adds oxygen|causes acid rain only|Peat is a carbon store.
+Biodiversity means|the variety of species|the number of one species|the mass of plants|the amount of rain|High biodiversity gives stability.`);
+SC("C1 Atomic structure and periodic table","Protons = atomic number. Neutrons = mass number - atomic number. Elements are arranged by atomic number.","Mendeleev ordered by atomic weight and left gaps.",`
+Atomic number 11, mass number 23. Neutrons?|12|11|23|34|23 - 11.
+Charge of a neutron|0|+1|-1|+2|Protons +1, electrons -1.
+Isotopes have|same protons, different neutrons|same neutrons, different protons|different charges|different electrons only|Same element.
+Electron structure of sodium (11)|2,8,1|2,9|8,2,1|2,8,8,1|Group 1.
+The plum pudding model was replaced after|the alpha scattering experiment|Chadwick found electrons|chromatography|the mole was defined|It showed a small dense nucleus.
+Group 1 reactivity down the group|increases|decreases|stays the same|falls to zero|Outer electron lost more easily.
+Group 7 reactivity down the group|decreases|increases|stays the same|doubles|Harder to gain an electron.
+Group 0 elements are unreactive because they have|full outer shells|no electrons|no protons|one outer electron|Noble gases.
+Which method separates a soluble solid from water to keep the water?|Distillation|Filtration|Chromatography|Sieving|Evaporate then condense.`);
+SC("C2 Bonding and structure","Ionic: transfer of electrons. Covalent: shared pairs. Metallic: positive ions and delocalised electrons.","Melting small molecules does not break covalent bonds.",`
+Sodium chloride has|ionic bonding|covalent bonding|metallic bonding|no bonding|Metal and non-metal.
+Charge on a magnesium ion|2+|2-|1+|3+|Loses two electrons.
+Ionic compounds conduct when|molten or dissolved|solid|always|never|Ions must be free to move.
+Simple molecules have low boiling points because of|weak forces between molecules|weak covalent bonds|free electrons|strong ionic bonds|Intermolecular forces.
+Diamond is hard because each carbon forms|four strong covalent bonds|three bonds|ionic bonds|weak layers|Giant covalent.
+Graphite conducts because it has|delocalised electrons|free ions|four bonds per atom|metal atoms|Three bonds each.
+Alloys are harder than pure metals because|different sized atoms stop layers sliding|bonds become covalent|electrons are removed|layers slide more|Distorted layers.
+Graphene is|a single layer of graphite|a type of diamond|an ionic lattice|a metal alloy|Strong and conductive.`);
+SC("C3 Quantitative chemistry","Mass is conserved. Moles = mass / Mr. Concentration = mass / volume in g/dm3.","Divide cm3 by 1000 to get dm3.",`
+Mr of CO2 (C=12, O=16)|44|28|40|56|12 + 32.
+Moles in 36 g of water (Mr 18)|2|0.5|18|648|mass / Mr.
+Mass of 0.5 mol of NaOH (Mr 40)|20 g|80 g|40.5 g|0.0125 g|moles x Mr.
+The Avogadro constant is|6.02 x 10^23|6.02 x 10^-23|3 x 10^8|9.8|Particles in one mole.
+The limiting reactant is the one that|gets used up first|is left over|is a catalyst|has the biggest Mr|It decides the amount of product.
+Concentration of 10 g in 500 cm3|20 g/dm3|5 g/dm3|0.02 g/dm3|50 g/dm3|10 / 0.5.
+Mass seems to fall when a carbonate reacts in an open flask because|a gas escapes|atoms are destroyed|water freezes|mass is not conserved|CO2 leaves.
+% of O in CO2 by mass, to nearest whole|73|36|67|27|32 / 44.`);
+SC("C4 Chemical changes","Reactivity series, acids and electrolysis. OIL RIG: oxidation is loss of electrons.","Strong means fully ionised. Concentrated means a lot per volume.",`
+Most reactive of these|Potassium|Zinc|Iron|Copper|Top of the series.
+Metals below carbon are extracted by|reduction with carbon|electrolysis only|filtration|distillation|Above carbon needs electrolysis.
+Acid + metal gives|salt + hydrogen|salt + water|salt + CO2|water only|Squeaky pop test.
+Acid + carbonate gives|salt + water + carbon dioxide|salt + hydrogen|salt only|oxygen|Fizzing.
+Ions that make solutions acidic|H+|OH-|O2-|Cl-|Alkalis give OH-.
+pH falls by 1. Hydrogen ion concentration becomes|10 times greater|10 times smaller|2 times greater|1 greater|Logarithmic scale.
+In electrolysis, positive ions go to the|cathode|anode|wire|battery|Cathode is negative.
+Electrolysis of molten lead bromide gives at the anode|bromine|lead|hydrogen|oxygen|Negative ions lose electrons.
+Aluminium oxide is dissolved in cryolite to|lower the melting point|make it react with carbon|stop conduction|add colour|Saves energy.`);
+SC("C5 Energy changes","Exothermic gives out energy. Endothermic takes it in. Breaking bonds takes energy, making bonds releases it.","The sign of the overall change: energy in minus energy out.",`
+Which is exothermic?|Combustion|Thermal decomposition|Citric acid with sodium hydrogencarbonate|Melting ice|Also neutralisation.
+In an endothermic reaction the surroundings|get colder|get hotter|stay the same|catch fire|Energy is taken in.
+Activation energy is|the minimum energy to react|the energy released|the energy of products|heat lost|Peak of the profile.
+In an exothermic profile, products are|lower than reactants|higher than reactants|level with reactants|above the peak|Energy left the system.
+Bond breaking is|endothermic|exothermic|neither|a catalyst|Bond making is exothermic.
+Energy to break 700 kJ, released 900 kJ. Change?|-200 kJ|+200 kJ|1600 kJ|-1600 kJ|700 - 900, exothermic.`);
+SC("C6 Rate and equilibrium","Temperature, concentration, pressure, surface area and catalysts change rate. Reversible reactions can reach equilibrium.","At equilibrium both reactions continue at equal rates.",`
+Raising temperature speeds reactions because collisions are|more frequent and more energetic|less frequent|gentler|fewer|Give both points.
+Smaller pieces react faster because of a larger|surface area to volume ratio|mass|activation energy|volume only|More collisions.
+A catalyst works by|lowering activation energy|raising temperature|being used up|adding particles|A different pathway.
+Mean rate equals|amount changed / time|time / amount|amount x time|time - amount|Units such as g/s or cm3/s.
+At equilibrium|forward and reverse rates are equal|reactions stop|there is only product|amounts must be equal|In a closed system.
+More pressure shifts equilibrium to the side with|fewer gas molecules|more gas molecules|the catalyst|no change ever|Le Chatelier.
+Raising temperature favours the|endothermic direction|exothermic direction|neither|faster catalyst|To oppose the change.`);
+SC("C7 Organic chemistry","Crude oil is a mixture of hydrocarbons, separated by fractional distillation. Cracking makes shorter molecules.","Alkanes: CnH2n+2. Alkenes: CnH2n.",`
+The first four alkanes in order|Methane, ethane, propane, butane|Ethane, methane, butane, propane|Methane, propane, ethane, butane|Butane, propane, methane, ethane|1 to 4 carbons.
+Formula of propane|C3H8|C3H6|C2H6|C4H10|CnH2n+2.
+Longer hydrocarbons are|more viscous and less flammable|runnier|easier to ignite|lower boiling|Stronger intermolecular forces.
+Complete combustion gives|carbon dioxide and water|carbon monoxide only|soot|hydrogen|Incomplete gives CO and soot.
+Cracking produces|alkanes and alkenes|only water|polymers directly|salts|Uses catalyst or steam.
+Test for an alkene|Bromine water turns colourless|Limewater goes cloudy|Squeaky pop|Glowing splint relights|Alkanes leave it orange.`);
+SC("C8 Chemical analysis","Pure means one substance only. Rf = distance moved by substance / distance moved by solvent.","Draw the start line in pencil.",`
+A pure substance melts|at one fixed temperature|over a wide range|never|only under pressure|Impurities widen the range.
+A formulation is|a mixture designed for a purpose|a single element|a new compound|a pure metal|Paint, medicines, fuels.
+Spot moves 3 cm, solvent 6 cm. Rf?|0.5|2|3|9|3 / 6.
+Test for hydrogen|Burning splint gives a squeaky pop|Relights a glowing splint|Turns limewater cloudy|Bleaches litmus|Learn all four tests.
+Test for oxygen|Relights a glowing splint|Squeaky pop|Cloudy limewater|Turns litmus red|Gas test.
+Test for chlorine|Bleaches damp litmus paper|Relights a splint|Squeaky pop|Turns limewater cloudy|Toxic gas.
+Test for carbon dioxide|Limewater turns cloudy|Splint pops|Litmus bleaches|Splint relights|Calcium carbonate forms.`);
+SC("C9 Atmosphere","Early atmosphere was mostly CO2 from volcanoes. Algae and plants added oxygen. Greenhouse gases warm the Earth.","Climate change and ozone are different issues.",`
+Today the air is about|80% nitrogen, 20% oxygen|80% oxygen, 20% nitrogen|50% CO2|100% oxygen|Plus small amounts of others.
+Oxygen increased mainly because of|photosynthesis|volcanoes|respiration|combustion|Algae first.
+CO2 decreased because it|dissolved in oceans and formed rocks|escaped into space|became nitrogen|was burnt|Also photosynthesis and fossil fuels.
+Which is a greenhouse gas?|Methane|Nitrogen|Oxygen|Argon|Also water vapour and CO2.
+Greenhouse gases absorb|longer wavelength radiation from Earth|all sunlight|short wavelength only|sound|They trap heat.
+Carbon monoxide is dangerous because it|stops blood carrying oxygen|causes acid rain|is a greenhouse gas only|smells strongly|Colourless and odourless.
+Acid rain is caused by|sulfur dioxide and nitrogen oxides|methane|argon|water vapour|From burning fuels.`);
+SC("C10 Using resources","Finite and renewable resources, water treatment, recycling and life cycle assessments.","Potable does not mean pure.",`
+Potable water is|safe to drink|chemically pure|salt water|distilled only|It still contains dissolved substances.
+Fresh water is usually treated by|filtration then sterilising|distillation|cracking|electrolysis|Chlorine, ozone or UV.
+Desalination is costly because it needs|a lot of energy|expensive filters only|rare metals|sunlight|Distillation or reverse osmosis.
+Phytomining uses|plants to absorb metals|bacteria to make leachate|electricity only|blast furnaces|Bioleaching uses bacteria.
+A life cycle assessment studies|environmental impact from raw material to disposal|only the price|only manufacturing|advertising|Some parts need judgement.
+Sewage treatment includes|screening, sedimentation and digestion|cracking and distillation|electrolysis only|chromatography|Sludge is digested anaerobically.`);
+SC("P1 Energy","Energy moves between stores. Ek = half m v^2. Ep = mgh. Efficiency = useful out / total in.","Energy is never used up; it is dissipated.",`
+Kinetic energy of 2 kg at 3 m/s|9 J|6 J|18 J|3 J|0.5 x 2 x 9.
+Gravitational potential energy of 5 kg raised 2 m (g=9.8)|98 J|10 J|49 J|19.6 J|mgh.
+Power = |energy / time|energy x time|time / energy|force x mass|In watts.
+Device takes 200 J, gives 50 J useful. Efficiency?|25%|4%|75%|150%|50 / 200.
+Which is renewable?|Tidal|Coal|Natural gas|Nuclear fuel|Nuclear is low carbon, not renewable.
+Specific heat capacity is energy to raise|1 kg by 1 degree C|1 g to boiling|any mass by 100 degrees|1 kg to melt|E = mc x temperature change.
+To reduce unwanted energy transfer in a house|add thermal insulation|use thinner walls|open windows|paint it black|Lower thermal conductivity.`);
+SC("P2 Electricity","Q = It. V = IR. P = VI = I^2 R. E = QV. Series shares voltage; parallel shares current.","An ammeter goes in series, a voltmeter in parallel.",`
+12 V drives 3 A. Resistance?|4 ohms|36 ohms|0.25 ohms|15 ohms|V / I.
+Charge from 2 A for 30 s|60 C|15 C|32 C|0.07 C|Q = It.
+In series, the current is|the same everywhere|shared|zero|doubled|One path.
+Adding a resistor in parallel makes total resistance|decrease|increase|stay the same|double|More paths.
+As a filament lamp gets hot, resistance|increases|decreases|is zero|stays constant|Curved IV graph.
+A thermistor's resistance falls when|temperature rises|temperature falls|light falls|current stops|An LDR responds to light.
+UK mains|230 V, 50 Hz a.c.|12 V d.c.|230 V d.c.|50 V, 230 Hz|Learn both.
+Earth wire colour|Green and yellow|Blue|Brown|Red|Live brown, neutral blue.
+The national grid uses high voltage to|reduce energy lost in cables|increase current|make it safer to touch|store energy|Lower current, less heating.`);
+SC("P3 Particle model","Density = mass / volume. Internal energy is kinetic plus potential energy of particles.","Temperature stays constant during a change of state.",`
+Density of 200 g in 50 cm3|4 g/cm3|0.25 g/cm3|250 g/cm3|10000 g/cm3|m / V.
+Changes of state are|physical and reversible|chemical|permanent|nuclear|Mass is conserved.
+During melting, temperature|stays the same|rises|falls|doubles|Energy breaks bonds between particles.
+Specific latent heat is energy to|change state of 1 kg|raise 1 kg by 1 degree|heat 1 kg to 100|cool a gas|E = mL.
+Solid to gas directly is|sublimation|condensation|evaporation|freezing|Such as dry ice.
+Heating a gas at fixed volume raises|pressure|mass|density|particle size|Faster, harder collisions.`);
+SC("P4 Atomic structure","Alpha, beta, gamma and neutron radiation. Half-life. Irradiation and contamination differ.","Irradiating something does not make it radioactive.",`
+An alpha particle is|two protons and two neutrons|a fast electron|an EM wave|one neutron|A helium nucleus.
+A beta particle is|a fast electron from the nucleus|a helium nucleus|a proton|light|A neutron becomes a proton.
+Most penetrating|Gamma|Alpha|Beta|All equal|Reduced by thick lead.
+Most ionising|Alpha|Beta|Gamma|Neutral light|Short range.
+Alpha decay changes mass number by|-4|-2|+1|0|Atomic number falls by 2.
+800 counts, half-life 2 days. After 6 days?|100|200|267|400|Three half-lives.
+Contamination is|radioactive material getting on or in something|exposure to rays only|heating a sample|a type of decay|The hazard stays with you.`);
+SC("P5 Forces","Scalars have size, vectors have size and direction. F = ma. W = mg. Momentum = mv.","Terminal velocity: forces balance, so acceleration is zero.",`
+Which is a vector?|Velocity|Speed|Mass|Temperature|It has direction.
+Weight of 5 kg (g=9.8)|49 N|5 N|1.96 N|49 kg|W = mg.
+20 N on 4 kg. Acceleration?|5 m/s2|80 m/s2|0.2 m/s2|16 m/s2|F / m.
+Work done by 10 N over 3 m|30 J|13 J|3.3 J|7 J|W = Fs.
+Spring constant 100 N/m, extension 0.2 m. Force?|20 N|500 N|100.2 N|2 N|F = ke.
+Gradient of a velocity-time graph|acceleration|distance|speed|force|Area gives distance.
+Stopping distance equals|thinking plus braking distance|braking minus thinking|reaction time only|speed x mass|Speed increases both.
+Newton's third law pairs are|equal, opposite and on different objects|on the same object|unequal|only when still|Interaction pairs.
+Momentum of 1000 kg at 20 m/s|20000 kg m/s|50 kg m/s|1020 kg m/s|200000 kg m/s|p = mv.`);
+SC("P6 Waves","v = f x wavelength. Transverse and longitudinal. EM spectrum from radio to gamma.","All EM waves travel at the same speed in a vacuum.",`
+50 Hz, wavelength 4 m. Speed?|200 m/s|12.5 m/s|54 m/s|0.08 m/s|f x wavelength.
+Sound waves are|longitudinal|transverse|electromagnetic|able to cross a vacuum|Compressions and rarefactions.
+Longest wavelength EM wave|Radio|Gamma|X-ray|Visible|Lowest frequency.
+Used for satellite communications|Microwaves|Ultraviolet|Gamma|X-rays|They pass through the atmosphere.
+UV radiation can cause|skin cancer and premature ageing|no harm|broken bones|radio noise|Ionising at higher frequencies.
+Infrared is used for|thermal imaging|sterilising instruments|checking bones|tanning|Also cooking.
+Period of a 4 Hz wave|0.25 s|4 s|40 s|2 s|1 / f.
+Refraction happens because the wave|changes speed|changes frequency|stops|loses all energy|At a boundary.`);
+SC("P7 Magnetism and electromagnetism","Field lines run north to south. A current makes a magnetic field. The motor effect: F = BIl.","Fleming's left hand rule: thumb force, first finger field, second finger current.",`
+Field lines point from|north to south|south to north|east to west|negative to positive|Outside the magnet.
+An induced magnet is always|attracted|repelled|permanent|neutral forever|It loses magnetism when removed.
+A solenoid's field is made stronger by|adding an iron core|using fewer turns|lowering current|adding a plastic core|Also more turns or current.
+Force on 0.5 m wire, 2 A, field 0.3 T|0.3 N|2.8 N|1.2 N|0.03 N|BIl.
+In Fleming's left hand rule, the thumb shows|force|field|current|voltage|FBI.
+A motor spins faster with|a bigger current|a weaker magnet|fewer volts|no coil|Bigger force.`);
+SC("Required practicals","Know the independent, dependent and control variables, and why you repeat.","Say how you make it accurate, not just what you do.",`
+Test for starch|Iodine turns blue-black|Benedict's turns blue|Biuret turns purple|Limewater goes cloudy|Food tests.
+Test for protein|Biuret turns purple|Iodine turns black|Benedict's turns red|Splint pops|Food tests.
+Test for sugar (reducing)|Heat with Benedict's solution|Add iodine|Add Biuret|Add limewater|Turns towards brick red.
+The independent variable is the one you|change|measure|keep the same|ignore|Dependent is measured.
+In the potato osmosis practical, you measure|change in mass|colour|temperature|pH|Use percentage change.
+Pondweed bubbles measure the rate of|photosynthesis|respiration only|osmosis|digestion|Vary lamp distance.
+To find resistance of a wire you measure|voltage and current|mass and volume|force and length|time and temperature|R = V / I.
+Repeating and taking a mean|reduces the effect of random errors|removes all error|changes the variable|fixes a zero error|A systematic error stays.`);
+const six=["Six clear points in a logical order","Correct scientific words","Links cause to effect with 'because' or 'so'"];
+for(const [t,qn,l] of [
+["Biology: osmosis practical","Describe how to investigate the effect of sugar concentration on the mass of potato tissue.",["Range of concentrations","Same size potato pieces","Measure mass before and after","Blot dry before weighing","Same time and temperature","Percentage change, repeat, mean"]],
+["Biology: blood glucose","Explain how the body controls blood glucose concentration.",["Pancreas detects the level","Too high: insulin released","Glucose enters cells; stored as glycogen","Too low: glucagon released","Glycogen converted to glucose","This is negative feedback"]],
+["Biology: natural selection","Explain how bacteria become resistant to antibiotics.",["Mutation gives variation","Some bacteria are resistant","Antibiotic kills the non-resistant","Resistant ones survive and reproduce","Allele passed on","Resistant population spreads"]],
+["Chemistry: electrolysis","Explain how aluminium is extracted from aluminium oxide.",["Dissolved in molten cryolite to lower melting point","Molten so ions can move","Al3+ goes to cathode and gains electrons","Oxide ions go to anode and lose electrons","Oxygen forms","Carbon anode burns to CO2 and is replaced"]],
+["Chemistry: making a salt","Describe how to make pure dry copper sulfate crystals from copper oxide and sulfuric acid.",["Warm the acid","Add copper oxide until no more reacts","Filter off the excess","Heat to evaporate some water","Leave to crystallise","Pat dry"]],
+["Physics: specific heat capacity","Describe how to measure the specific heat capacity of a metal block.",["Measure mass","Electric heater and thermometer","Measure temperature change","Measure energy with a joulemeter","Insulate the block","c = E / (m x temperature change)"]],
+["Physics: stopping distances","Explain the factors that affect the stopping distance of a car.",["Stopping = thinking + braking","Speed affects both","Tiredness, alcohol, drugs, distraction affect thinking","Wet or icy road affects braking","Worn tyres or brakes affect braking","Longer reaction time means further travelled"]]
+])EXAM.push(["sci",t+" (6 marks)",6,8,"",qn,l]);
+for(let i=BANK.length-1;i>=0;i--)if(BANK[i][0]==="rs")BANK.splice(i,1);
+for(let i=EXAM.length-1;i>=0;i--)if(EXAM[i][0]==="rs")EXAM.splice(i,1);
+const RS=(name,note,watch,rows)=>BANK.push(["rs",name,note,watch,rows.trim().split("\n").map(r=>{const p=r.split("|");if(p.length!==6)throw Error("bad row "+r);return p})]);
+RS("Christianity: beliefs","God is omnipotent, loving and just, and one in three persons. Jesus is incarnate, was crucified, rose and ascended. Salvation comes through law, grace and Spirit.","Show that Christians differ.",`
+God as three in one|Trinity|Incarnation|Atonement|Omnipotence|Father, Son and Holy Spirit.
+God made flesh in Jesus|Incarnation|Resurrection|Ascension|Revelation|John 1 calls him the Word.
+Jesus returning to heaven|Ascension|Resurrection|Crucifixion|Atonement|Forty days after Easter in Acts.
+Sin inherited from the Fall|Original sin|Actual sin|Grace|Penance|From Adam and Eve.
+God's unearned love and help|Grace|Law|Sin|Judgement|A means of salvation.
+Restoring the relationship between God and humanity|Atonement|Creation|Mission|Sacrament|Through Christ's death.
+The problem of evil challenges belief that God is|loving and all-powerful|three persons|the creator only|eternal only|Why allow suffering?
+Which opens 'In the beginning was the Word'?|John's Gospel|Genesis|Mark's Gospel|Exodus|John 1:1.`);
+RS("Christianity: practices","Worship, prayer, sacraments, pilgrimage, festivals and the work of the Church.","Give a named example: Lourdes, Iona, food banks, CAFOD, Christian Aid or Tearfund.",`
+Worship following a set pattern|Liturgical|Informal|Private|Non-liturgical|For example the Eucharist.
+The prayer Jesus taught|Lord's Prayer|Hail Mary|Nicene Creed|Grace|Begins 'Our Father'.
+Baptism of adults who choose|Believers' baptism|Infant baptism|Confirmation|Ordination|Often full immersion.
+Pilgrimage site in France linked to healing|Lourdes|Iona|Walsingham|Rome|Bernadette's visions of Mary.
+Scottish island linked to St Columba|Iona|Lourdes|Lindisfarne|Skye|Quiet reflection.
+Which celebrates the resurrection?|Easter|Christmas|Pentecost|Lent|The most important festival for many.
+Volunteers helping people out at night|Street pastors|Missionaries|Deacons|Monks|Local work of the Church.
+Spreading the gospel|Evangelism|Reconciliation|Persecution|Liturgy|Part of mission.`);
+RS("Islam: beliefs","Sunni: six articles of faith. Shi'a: five roots of Usul ad-Din. Both affirm Tawhid, prophethood and the Day of Judgement.","Sunni and Shi'a are not identical: the imamate is Shi'a.",`
+The oneness of God|Tawhid|Risalah|Akhirah|Adalat|Surah 112.
+Prophethood|Risalah|Tawhid|Imamate|Zakah|Adam, Ibrahim, Muhammad.
+Life after death|Akhirah|Sawm|Ummah|Jihad|Judgement, heaven, hell.
+Divine justice in Shi'a Islam|Adalat|Khums|Salah|Hajj|One of the five roots.
+The angel who revealed the Qur'an|Jibril|Mika'il|Israfil|Adam|Mika'il is linked to provision.
+God being beyond the world|Transcendence|Immanence|Mercy|Predestination|Immanence means present in it.
+Leaders after Muhammad central to Shi'a belief|Imams|Caliphs only|Angels|Scribes|The imamate.
+Which is one of the named holy books?|Torah|Vedas|Talmud|Tripitaka|Also Psalms, Gospel, Scrolls of Abraham.`);
+RS("Islam: practices","Five Pillars: Shahadah, Salah, Zakah, Sawm, Hajj. Shi'a Ten Obligatory Acts add others such as Khums. Jihad has greater and lesser forms.","Greater jihad is the inner struggle.",`
+Declaration of faith|Shahadah|Salah|Sawm|Zakah|The first pillar.
+Washing before prayer|Wudu|Rak'ah|Jummah|Ihram|Purity before God.
+Special Friday prayer|Jummah|Fajr|Id|Tarawih|Held in the mosque.
+The month of fasting|Ramadan|Muharram|Dhul-Hijjah|Shawwal|Contains the Night of Power.
+A Shi'a tax of one fifth of surplus income|Khums|Zakah|Sadaqah|Jizya|Additional duty.
+Where pilgrims stand in prayer on Hajj|Arafat|Madinah|Jerusalem|Karbala|A high point of Hajj.
+The festival ending Ramadan|Id-ul-Fitr|Id-ul-Adha|Ashura|Hajj|Adha marks Ibrahim's sacrifice.
+Greater jihad is|the struggle to live a faithful life|holy war|pilgrimage|fasting|Lesser jihad is defence.
+Ashura for Shi'a Muslims mourns|Husayn's death|Muhammad's birth|the first revelation|the Hijrah|Battle of Karbala.`);
+RS("Theme A: Relationships and families","Sex, marriage, divorce, contraception, families and gender.","Give contrasting views, including Christian ones.",`
+Living together without marrying|Cohabitation|Adultery|Celibacy|Polygamy|Views differ.
+Sex with someone other than your spouse|Adultery|Cohabitation|Procreation|Annulment|Breaks marriage vows.
+Having children|Procreation|Contraception|Cohabitation|Annulment|A purpose of families.
+Catholic teaching opposes|artificial contraception|natural family planning|marriage|procreation|Natural methods are allowed.
+More than one spouse|Polygamy|Monogamy|Bigotry|Celibacy|The Qur'an permits up to four wives with fairness.
+Parents, children and grandparents together|Extended family|Nuclear family|Single parent family|Reconstituted family|Valued in many faiths.
+Unfair treatment based on gender|Gender discrimination|Gender equality|Stereotype only|Tolerance|Prejudice is the attitude; discrimination the action.`);
+RS("Theme B: Religion and life","The universe, the environment, animals, abortion, euthanasia and death.","Link to sanctity of life and quality of life.",`
+Life is holy and given by God|Sanctity of life|Quality of life|Dominion|Evolution|Key to abortion debates.
+Caring for the earth on God's behalf|Stewardship|Dominion|Awe|Creationism|Khalifah in Islam.
+Humans having control over nature|Dominion|Stewardship|Sanctity|Wonder|Genesis 1.
+Ending a life to relieve suffering|Euthanasia|Abortion|Murder trial|Palliative care|Hospices are an alternative.
+Scientific account of the universe's origin|Big Bang theory|Evolution|Intelligent design|Genesis|Some believers accept both.
+The judgement of how good a life is|Quality of life|Sanctity of life|Soul|Stewardship|Used in ethical arguments.
+UK law: abortion is usually permitted up to|24 weeks|12 weeks|36 weeks|any time|With two doctors, in Great Britain.`);
+RS("Theme C: God and revelation","Design, First Cause, miracles, evil and suffering, science, and revelation.","Each argument needs a strength and a weakness.",`
+Order in nature points to a designer|Design argument|First Cause argument|Problem of evil|Atheism|Paley's watch.
+Everything has a cause, so there is a first cause|First Cause argument|Design argument|Miracle argument|Humanism|Aquinas.
+An event science cannot explain, attributed to God|Miracle|Vision|Enlightenment|Scripture|For example healings at Lourdes.
+Knowing God through nature|General revelation|Special revelation|Atheism|Agnosticism|Open to anyone.
+A vision is|special revelation|general revelation|a scientific proof|a moral law|For example Saul on the road to Damascus.
+God is all-knowing|Omniscient|Omnipotent|Immanent|Impersonal|Omnipotent is all-powerful.
+Someone unsure whether God exists|Agnostic|Atheist|Theist|Humanist only|Atheists do not believe.`);
+RS("Theme D: Peace and conflict","Violence, war, terrorism, pacifism, weapons of mass destruction and peacemaking.","Christian view plus one more tradition or contrast.",`
+Refusing all violence and war|Pacifism|Just war|Holy war|Deterrence|Quakers are a common example.
+Which is a just war criterion?|Last resort|Gaining land|Revenge|Unlimited force|Also just cause and proportion.
+War fought in God's name|Holy war|Just war|Civil war|Cold war|Differs from just war.
+Restoring a friendly relationship|Reconciliation|Retaliation|Justice|Deterrence|Goes beyond a ceasefire.
+Using a threat to stop attacks|Deterrence|Pacifism|Forgiveness|Terrorism|The nuclear argument.
+Unlawful violence to frighten people for a cause|Terrorism|Self-defence|Protest|Pacifism|Condemned by mainstream faiths.
+Nuclear, chemical and biological weapons|Weapons of mass destruction|Conventional weapons|Deterrents only|Small arms|Indiscriminate.`);
+RS("Theme E: Crime and punishment","Causes of crime, aims of punishment, treatment of criminals, forgiveness and the death penalty.","Name the aim of punishment you mean.",`
+Punishment to make the offender pay|Retribution|Deterrence|Reformation|Forgiveness|'Eye for an eye'.
+Punishment to put others off|Deterrence|Retribution|Reformation|Restoration only|Discourages crime.
+Punishment to change behaviour|Reformation|Retribution|Deterrence|Revenge|Often favoured by Christians.
+Crime motivated by prejudice|Hate crime|Theft|Fraud|Trespass|Against a group.
+Physical punishment|Corporal punishment|Capital punishment|Community service|Probation|Illegal in UK courts.
+The death penalty is also called|capital punishment|corporal punishment|life sentence|retribution only|Abolished in the UK for murder.
+Greatest happiness for the greatest number|Principle of utility|Sanctity of life|Just war|Free will|Used in death penalty arguments.`);
+RS("Theme F: Rights and social justice","Human rights, prejudice, religious freedom, wealth and poverty.","Separate prejudice (attitude) from discrimination (action).",`
+Judging before knowing|Prejudice|Discrimination|Justice|Tolerance|An attitude.
+Favouring a disadvantaged group|Positive discrimination|Direct racism|Segregation|Persecution|Debated ethically.
+Fairness in society|Social justice|Charity only|Usury|Retribution|Includes equal opportunity.
+Lending at very high interest|Excessive interest|Fair pay|Zakah|Tithing|Islam forbids interest (riba).
+Moving people by force to exploit them|People-trafficking|Migration|Evangelism|Asylum|A form of modern slavery.
+Right to practise and speak about faith|Freedom of religious expression|Social justice|Dominion|Secularism|A human right.
+Giving a tenth of income|Tithing|Zakah|Khums|Usury|Some Christians do this.`);
+RS("Theme G: Mark, life of Jesus","Ministry, Caesarea Philippi, transfiguration, passion and resurrection.","Use the titles Son of Man, Son of God, Christ and Son of David.",`
+Who baptised Jesus?|John|Peter|James|Levi|Mark 1.
+Whose daughter did Jesus raise?|Jairus'|Pilate's|The Syro-Phoenician woman's|Bartimaeus'|Mark 5.
+Who said 'You are the Messiah' at Caesarea Philippi?|Peter|John|Judas|Andrew|Mark 8.
+Who asked to sit beside Jesus in glory?|James and John|Peter and Andrew|Matthew and Thomas|Mary and Martha|Mark 10.
+The blind man healed near Jericho|Bartimaeus|Jairus|Levi|Lazarus|He calls Jesus Son of David.
+Where did Jesus pray before his arrest?|Gethsemane|Nazareth|Galilee|Bethany|Mark 14.
+Who handed Jesus over to be crucified?|Pilate|Herod|Peter|Nicodemus|Mark 15.`);
+RS("Theme H: Mark, truths","The Kingdom of God, people disregarded by society, faith and discipleship.","Say what it meant then and what it means now.",`
+In the parable of the sower the seed is|the word|money|the temple|the law|Mark 4.
+The tiny seed that grows very large|Mustard seed|Wheat|Fig|Olive|The Kingdom grows.
+The tax collector Jesus called|Levi|Zacchaeus|Simon|Bartimaeus|Mark 2.
+The rich man went away sad because he|had great wealth|was ill|broke the law|lost his family|Mark 10.
+The widow at the treasury gave|all she had to live on|a tenth|nothing|a large sum|Mark 12.
+How many times did Peter deny Jesus?|Three|One|Two|Seven|Mark 14.
+Who was healed after touching Jesus' cloak?|A woman with a haemorrhage|A man with leprosy|A paralysed man|Jairus|Faith made her well.`);
+const EV=["Refers to the statement directly","Arguments for, developed with teaching or evidence","Arguments against, developed","More than one religious or non-religious view","Reasoned chains, not a list","A justified conclusion"];
+const EX=["First point","First point developed","Second point, clearly different","Second point developed","A source of wisdom or authority (needed for 5 marks)"];
+for(const [t,s,e] of [
+["Christianity: beliefs","The resurrection is the most important Christian belief.","two Christian beliefs about the afterlife"],
+["Christianity: practices","Food banks are the most important work of the Church today.","two ways Christians celebrate Holy Communion"],
+["Islam: beliefs","Tawhid is the most important Muslim belief.","two Muslim beliefs about angels"],
+["Islam: practices","Prayer is the most important of the Five Pillars.","two ways Sunni or Shi'a Muslims perform salah"],
+["Theme A: Relationships and families","Religious people should never divorce.","two religious beliefs about the purpose of families"],
+["Theme B: Religion and life","Religious believers should never accept euthanasia.","two religious beliefs about looking after the world"],
+["Theme C: God and revelation","The Design argument proves that God exists.","two religious beliefs about miracles"],
+["Theme D: Peace and conflict","Religious people should all be pacifists.","two religious beliefs about forgiveness"],
+["Theme E: Crime and punishment","The death penalty can never be right.","two religious beliefs about the aims of punishment"],
+["Theme F: Rights and social justice","Religious people should give away most of their wealth.","two religious beliefs about the status of women"],
+["Theme G: Mark, life of Jesus","The most important title for Jesus is Son of God.","two beliefs about the Last Supper"],
+["Theme H: Mark, truths","The Kingdom of God is only a future hope.","two things Mark's Gospel teaches about faith"]]){
+ EXAM.push(["rs",t+": evaluate",12,15,"",`'${s}' Evaluate this statement.`,EV,t],["rs",t+": explain",5,7,"",`Explain ${e}. Refer to sacred writings or another source of religious belief and teaching.`,EX,t])}
+function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
+ const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
+ const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();timer=setInterval(()=>{left--;tick()},1000);
+ const after=el("div"),done=btn("Finished: show mark checklist",()=>{if(ta.value.trim().length<40){after.replaceChildren(el("div",{class:"card no"},"Write your answer first."));return}clearInterval(timer);
+  const boxes=list.map(x=>el("input",{type:"checkbox"})),res=el("div",{class:"mut"});if(!S.days.includes(day()))S.days.push(day());S.xp+=50;tally("exam",0);save();
+  after.replaceChildren(el("div",{class:"card"},el("b",{},"Tick only what is really in your answer"),...list.map((x,i)=>el("label",{class:"tick"},boxes[i]," "+x))),
+   btn("Check",()=>{const miss=list.filter((x,i)=>!boxes[i].checked);res.textContent=miss.length?"Now add these: "+miss.join("; "):"All covered. Ask a teacher to mark it, because a checklist cannot judge quality."},"main"),res)},"main");
+ show(btn("← Back",()=>subject(s),"back"),el("h1",{},title),clock,ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
+
+const HER=true,REPORT_URL="",KEY=HER?"gcseArcadeHer":"gcseArcade2",app=document.getElementById("app");
+let S={xp:0,best:{},box:{},mins:{},days:[],triple:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=()=>new Date().toLocaleDateString("en-CA");
+setInterval(()=>{if(!document.hidden&&Date.now()-touched<90000){S.mins[day()]=(S.mins[day()]||0)+.25;save()}},15000);
+let touched=Date.now(),timer=null;addEventListener("pointerdown",()=>touched=Date.now());addEventListener("keydown",()=>touched=Date.now());
+function el(t,a={},...k){const e=document.createElement(t);for(const p in a)p.startsWith("on")?e[p]=a[p]:e.setAttribute(p,a[p]);e.append(...k);return e}
+const btn=(t,f,c="")=>el("button",{class:c,onclick:f},t);
+const shuffle=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.floor(Math.random()*i);[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
+const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
+const SUBJ={maths:"Maths (Edexcel Foundation)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
+const allow=f=>!(f==="T"&&!S.triple);
+function topics(s){if(s==="maths")return MATHS.filter(m=>!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
+ return BANK.filter(b=>b[0]===s&&!(S.off||{})[b[1]]).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
+const all=()=>Object.keys(SUBJ).flatMap(topics);
+function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
+ const x=t.qs[i??Math.floor(Math.random()*t.qs.length)];return{id:t.id+"|"+x[0],t,text:x[0],a:x[1],opts:shuffle(x.slice(1,5)),why:x[5]}}
+const GAP=[0,1,3,7,14,30];
+function mark(id,ok){const b=S.box[id]||{n:0};b.n=ok?Math.min(b.n+1,5):0;const d=new Date();d.setDate(d.getDate()+GAP[b.n]);b.due=d.toLocaleDateString("en-CA");S.box[id]=b;if(!S.days.includes(day()))S.days.push(day());if(ok)S.xp+=10;tally(id.startsWith("m:")?"maths":id.split(":")[0],ok?1:0);save()}
+function tally(k,right){S.log=S.log||{};const d=S.log[day()]=S.log[day()]||{},v=d[k]=d[k]||[0,0];v[0]++;v[1]+=right}
+function report(){if(!HER||!REPORT_URL)return;const out={};for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("en-CA");if(S.log?.[k]||S.mins[k])out[k]={m:Math.round(S.mins[k]||0),s:S.log?.[k]||{}}}if(Object.keys(out).length)fetch(REPORT_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(out)}).catch(()=>{})}
+addEventListener("visibilitychange",()=>document.hidden&&report());
+function streak(){let n=0;const d=new Date();if(!S.days.includes(day()))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString("en-CA"))){n++;d.setDate(d.getDate()-1)}return n}
+function due(){return all().flatMap(t=>t.gen?(S.box[t.id]?.due<=day()?[make(t)]:[]):t.qs.map((x,i)=>S.box[t.id+"|"+x[0]]?.due<=day()?make(t,i):null).filter(Boolean))}
+const META={maths:["Maths","Edexcel Foundation","#3b82f6"],eng:["English","AQA Language and Literature","#e11d48"],sci:["Science","AQA Combined Higher","#059669"],bus:["Business","AQA","#d97706"],soc:["Sociology","AQA","#7c3aed"],rs:["Religious Studies","AQA","#0891b2"]};
+const has=(n,...l)=>l.some(x=>n.startsWith(x));
+const GROUPS={
+maths:[["Number",n=>has(n,"Negatives","Decimals","Factors","Rounding","Bounds","Fractions","Percentages","Indices")],["Algebra",n=>has(n,"Simplify","Factorising","Substitution","Linear equations","Inequalities","Simultaneous","Quadratics","Sequences","Straight-line","Curved")],["Ratio and rates",n=>has(n,"Ratio","Direct","Speed","Unit","Best","Compound")],["Geometry and measures",n=>has(n,"Angles","Polygons","Perimeter","Area","Volume","Pythagoras","Trigonometry","Transformations","Similar","Bearings","Vectors","Constructions")],["Probability and statistics",n=>has(n,"Probability","Venn","Averages","Charts","Sampling")]],
+eng:[["Language",n=>has(n,"Language")],["Literature",n=>!has(n,"Language")]],
+sci:[["Biology Paper 1",n=>/^B[1-4] /.test(n)||has(n,"Biology: osmosis")],["Biology Paper 2",n=>/^B[5-7] /.test(n)||has(n,"Biology: blood","Biology: natural")],["Chemistry Paper 1",n=>/^C[1-5] /.test(n)||has(n,"Chemistry: electrolysis","Chemistry: making")],["Chemistry Paper 2",n=>/^C([6-9]|10) /.test(n)||has(n,"Chemistry: rates")],["Physics Paper 1",n=>/^P[1-4] /.test(n)||has(n,"Physics: specific")],["Physics Paper 2",n=>/^P[5-7] /.test(n)||has(n,"Physics: stopping")],["Practicals and more",n=>true]],
+rs:[["Christianity",n=>has(n,"Christianity")],["Islam",n=>has(n,"Islam")],["Themes",n=>has(n,"Theme")]]};
+function grouped(s,list,name){const g=[...(GROUPS[s]||[]),["All topics",()=>true]],used=new Set;return g.map(([t,f])=>{const m=list.filter(x=>!used.has(x)&&f(name(x)));m.forEach(x=>used.add(x));return[t,m]}).filter(x=>x[1].length)}
+const OPEN={};
+function folds(s,tab,list,name,row){const gs=grouped(s,list,name);return gs.map(([title,items])=>{const key=s+tab+title,d=el("details",{},el("summary",{},title,el("span",{},`${items.length} ${(tab==="exam"?"question":"topic")+(items.length===1?"":"s")}`)),...items.map(row));d.open=OPEN[key]??gs.length===1;d.ontoggle=()=>OPEN[key]=d.open;return d})}
+const seen=t=>t.gen?(S.box[t.id]?"✓ tried":""):(n=>n?`${n}/${t.qs.length} right`:"")(t.qs.filter(x=>S.box[t.id+"|"+x[0]]?.n>0).length);
+const item=(label,side,f)=>el("button",{class:"item",onclick:f},el("span",{},label),el("span",{},side));
+function home(){clearInterval(timer);report();const d=due(),stat=(n,l)=>el("div",{},el("b",{},String(n)),l);
+ show(el("h1",{},"GCSE Arcade"),el("div",{class:"stats"},stat(streak(),"day streak"),stat(S.xp,"XP"),stat(Math.round(S.mins[day()]||0),"min today")),
+ el("h2",{},"Today"),el("div",{class:"card"},el("b",{},d.length?`${d.length} questions to bring back`:"Nothing to review yet"),el("div",{class:"mut"},d.length?"Do these first.":"Pick a subject below. Anything you get wrong comes back here."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
+ el("h2",{},"Subjects"),el("div",{class:"subs"},...Object.keys(SUBJ).map(k=>el("button",{class:"sub",style:`--c:${META[k][2]}`,onclick:()=>subject(k,"topics")},el("b",{},META[k][0]),el("span",{},META[k][1])))),
+ el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))),HER&&REPORT_URL?el("p",{class:"mut"},"A weekly summary of your practice (minutes and scores) is emailed to your brother."):"")}
+let TAB="topics";
+function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]);if(!EXAM.some(q=>q[0]===s))TAB="topics";
+ const themes=BANK.filter(b=>b[0]==="rs"&&b[1].startsWith("Theme")).map(b=>b[1]);let pick="";
+ if(s==="rs"){pick=el("details",{},el("summary",{},"Choose her themes",el("span",{},`${themes.filter(n=>!(S.off||{})[n]).length} on`)),...themes.map(n=>item(n,(S.off||{})[n]?"Off":"On ✓",()=>{S.off=S.off||{};S.off[n]=!S.off[n];OPEN.pick=true;save();subject(s)})));pick.open=!!OPEN.pick;pick.ontoggle=()=>OPEN.pick=pick.open}
+ show(btn("← Home",home,"back"),el("h1",{},META[s][0]),el("div",{class:"mut"},META[s][1]),
+ EXAM.some(q=>q[0]===s)?el("div",{class:"tabs"},btn("Quizzes",()=>subject(s,"topics"),TAB==="topics"?"on":""),btn("Exam questions",()=>subject(s,"exam"),TAB==="exam"?"on":"")):el("div",{class:"tabs"}),
+ ...(TAB==="topics"?folds(s,"topics",topics(s),t=>t.name,t=>item(t.name.replace(/^(Language|Literature|Biology|Chemistry|Physics): /,""),seen(t),()=>lesson(t,s))):folds(s,"exam",qs,q=>q[1],q=>item(q[1].replace(/ \(\d+ marks\)$/,""),`${q[2]} marks`,()=>exam(q,s)))),pick)}
+function lesson(t,s){const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
+ show(btn("← Back",()=>subject(s),"back"),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}
+function run(list,title,typed){let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),btn("Home",home,"main"));return}
+ const c=list[i++],fb=el("div"),box=el("div",{class:"grid"});let done=false;
+ const answer=(v,node)=>{if(done)return;done=true;const norm=x=>x.replace(/\s/g,"").replace(/^(x=|£)/,""),num=x=>/^-?\d+(\.\d+)?$/.test(x)?String(+x):x;const ok=num(norm(v))===num(norm(c.a));if(ok)right++;mark(c.id,ok);node&&node.classList.add(ok?"ok":"no");
+  fb.replaceChildren(el("div",{class:"card "+(ok?"ok":"no")},el("b",{},ok?"Correct. ":`Not yet. Answer: ${c.a}. `),c.why),btn("Next",next,"main"))};
+ if(typed&&/^-?[\d./]+$/.test(c.a)){const inp=el("input",{inputmode:"text",placeholder:"Type your answer",autocomplete:"off"});inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.stopPropagation();answer(inp.value,inp)}};box.append(inp,btn("Check",()=>inp.value.trim()&&answer(inp.value,inp)))}
+ else c.opts.forEach(o=>{const b=btn(o,()=>answer(o,b));box.append(b)});
+ show(btn("← Quit",home,"back"),el("div",{class:"mut"},`${title} · ${i} of ${list.length}`),el("h2",{},c.text),box,fb);box.querySelector("input")?.focus()};next()}
+function blitz(k){const pool=k==="mix"?all():topics(k);let score=0,combo=0,left=60;
+ const head=el("div",{class:"mut"}),body=el("div");const draw=()=>head.textContent=`${left}s · score ${score} · combo x${1+Math.floor(combo/3)}`;
+ const next=()=>{const c=make(pool[Math.floor(Math.random()*pool.length)]),g=el("div",{class:"grid"});let done=false;
+  c.opts.forEach(o=>{const b=btn(o,()=>{if(done||left<=0)return;done=true;const ok=o===c.a;mark(c.id,ok);if(ok){score+=1+Math.floor(combo/3);combo++}else combo=0;b.classList.add(ok?"ok":"no");draw();
+   if(!ok)g.append(el("div",{class:"card"},`${c.a}. ${c.why}`));setTimeout(()=>left>0&&next(),ok?350:1800)});g.append(b)});body.replaceChildren(el("h2",{},c.text),g)};
+ clearInterval(timer);timer=setInterval(()=>{left--;draw();if(left<=0){clearInterval(timer);const nb=score>(S.best[k]||0);if(nb){S.best[k]=score;save()}show(el("h1",{},`Score ${score}`),el("div",{class:"card"},nb?"New best!":`Best: ${S.best[k]||0}`),btn("Play again",()=>blitz(k),"main"),btn("Home",home))}},1000);
+ show(btn("← Quit",home,"back"),head,body);draw();next()}
+home();
+</script></body></html>

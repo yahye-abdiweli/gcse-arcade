@@ -639,12 +639,12 @@ function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,li
  const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
  const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();timer=setInterval(()=>{left--;tick()},1000);
  const after=el("div"),done=btn("Finished: show mark checklist",()=>{if(ta.value.trim().length<40){after.replaceChildren(el("div",{class:"card no"},"Write your answer first."));return}clearInterval(timer);
-  const boxes=list.map(x=>el("input",{type:"checkbox"})),res=el("div",{class:"mut"});if(!S.days.includes(day()))S.days.push(day());S.xp+=50;save();
+  const boxes=list.map(x=>el("input",{type:"checkbox"})),res=el("div",{class:"mut"});if(!S.days.includes(day()))S.days.push(day());S.xp+=50;tally("exam",0);save();
   after.replaceChildren(el("div",{class:"card"},el("b",{},"Tick only what is really in your answer"),...list.map((x,i)=>el("label",{class:"tick"},boxes[i]," "+x))),
    btn("Check",()=>{const miss=list.filter((x,i)=>!boxes[i].checked);res.textContent=miss.length?"Now add these: "+miss.join("; "):"All covered. Ask a teacher to mark it, because a checklist cannot judge quality."},"main"),res)},"main");
  show(btn("← Back",()=>subject(s),"back"),el("h1",{},title),clock,ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
 
-const KEY="gcseArcade",app=document.getElementById("app");
+const HER=false,REPORT_URL="",KEY=HER?"gcseArcadeHer":"gcseArcade2",app=document.getElementById("app");
 let S={xp:0,best:{},box:{},mins:{},days:[],triple:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -663,7 +663,10 @@ const all=()=>Object.keys(SUBJ).flatMap(topics);
 function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
  const x=t.qs[i??Math.floor(Math.random()*t.qs.length)];return{id:t.id+"|"+x[0],t,text:x[0],a:x[1],opts:shuffle(x.slice(1,5)),why:x[5]}}
 const GAP=[0,1,3,7,14,30];
-function mark(id,ok){const b=S.box[id]||{n:0};b.n=ok?Math.min(b.n+1,5):0;const d=new Date();d.setDate(d.getDate()+GAP[b.n]);b.due=d.toLocaleDateString("en-CA");S.box[id]=b;if(!S.days.includes(day()))S.days.push(day());if(ok)S.xp+=10;save()}
+function mark(id,ok){const b=S.box[id]||{n:0};b.n=ok?Math.min(b.n+1,5):0;const d=new Date();d.setDate(d.getDate()+GAP[b.n]);b.due=d.toLocaleDateString("en-CA");S.box[id]=b;if(!S.days.includes(day()))S.days.push(day());if(ok)S.xp+=10;tally(id.startsWith("m:")?"maths":id.split(":")[0],ok?1:0);save()}
+function tally(k,right){S.log=S.log||{};const d=S.log[day()]=S.log[day()]||{},v=d[k]=d[k]||[0,0];v[0]++;v[1]+=right}
+function report(){if(!HER||!REPORT_URL)return;const out={};for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("en-CA");if(S.log?.[k]||S.mins[k])out[k]={m:Math.round(S.mins[k]||0),s:S.log?.[k]||{}}}if(Object.keys(out).length)fetch(REPORT_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(out)}).catch(()=>{})}
+addEventListener("visibilitychange",()=>document.hidden&&report());
 function streak(){let n=0;const d=new Date();if(!S.days.includes(day()))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString("en-CA"))){n++;d.setDate(d.getDate()-1)}return n}
 function due(){return all().flatMap(t=>t.gen?(S.box[t.id]?.due<=day()?[make(t)]:[]):t.qs.map((x,i)=>S.box[t.id+"|"+x[0]]?.due<=day()?make(t,i):null).filter(Boolean))}
 const META={maths:["Maths","Edexcel Foundation","#3b82f6"],eng:["English","AQA Language and Literature","#e11d48"],sci:["Science","AQA Combined Higher","#059669"],bus:["Business","AQA","#d97706"],soc:["Sociology","AQA","#7c3aed"],rs:["Religious Studies","AQA","#0891b2"]};
@@ -678,11 +681,11 @@ const OPEN={};
 function folds(s,tab,list,name,row){const gs=grouped(s,list,name);return gs.map(([title,items])=>{const key=s+tab+title,d=el("details",{},el("summary",{},title,el("span",{},`${items.length} ${(tab==="exam"?"question":"topic")+(items.length===1?"":"s")}`)),...items.map(row));d.open=OPEN[key]??gs.length===1;d.ontoggle=()=>OPEN[key]=d.open;return d})}
 const seen=t=>t.gen?(S.box[t.id]?"✓ tried":""):(n=>n?`${n}/${t.qs.length} right`:"")(t.qs.filter(x=>S.box[t.id+"|"+x[0]]?.n>0).length);
 const item=(label,side,f)=>el("button",{class:"item",onclick:f},el("span",{},label),el("span",{},side));
-function home(){clearInterval(timer);const d=due(),stat=(n,l)=>el("div",{},el("b",{},String(n)),l);
+function home(){clearInterval(timer);report();const d=due(),stat=(n,l)=>el("div",{},el("b",{},String(n)),l);
  show(el("h1",{},"GCSE Arcade"),el("div",{class:"stats"},stat(streak(),"day streak"),stat(S.xp,"XP"),stat(Math.round(S.mins[day()]||0),"min today")),
  el("h2",{},"Today"),el("div",{class:"card"},el("b",{},d.length?`${d.length} questions to bring back`:"Nothing to review yet"),el("div",{class:"mut"},d.length?"Do these first.":"Pick a subject below. Anything you get wrong comes back here."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
  el("h2",{},"Subjects"),el("div",{class:"subs"},...Object.keys(SUBJ).map(k=>el("button",{class:"sub",style:`--c:${META[k][2]}`,onclick:()=>subject(k,"topics")},el("b",{},META[k][0]),el("span",{},META[k][1])))),
- el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))))}
+ el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))),HER&&REPORT_URL?el("p",{class:"mut"},"A weekly summary of your practice (minutes and scores) is emailed to your brother."):"")}
 let TAB="topics";
 function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]);if(!EXAM.some(q=>q[0]===s))TAB="topics";
  const themes=BANK.filter(b=>b[0]==="rs"&&b[1].startsWith("Theme")).map(b=>b[1]);let pick="";

@@ -16,7 +16,15 @@ button:hover{border-color:var(--acc)}button:focus-visible,summary:focus-visible{
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}summary{padding:14px 16px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:12px}summary span{font-weight:400;color:var(--mut);font-size:14px;white-space:nowrap}
 .item{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.item span:last-child{color:var(--mut);font-size:14px;white-space:nowrap}
 input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.extract{white-space:pre-line;font-family:Georgia,serif}.tick{display:block;margin:8px 0}.tick input{width:auto}
-</style></head><body><main id="app"></main><script>
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar div{max-width:820px;margin:auto;padding:0 16px;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}.bar a{color:var(--mut);text-decoration:none;padding:14px 10px;white-space:nowrap;font-size:15px;border-bottom:2px solid transparent}
+.bar a:hover{color:var(--ink)}.bar a[aria-current]{color:var(--ink);border-color:var(--acc);font-weight:600}.bar a.logo{color:var(--ink);font-weight:800;font-size:17px;padding-left:0;border:0}.bar a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+footer{max-width:820px;margin:auto;padding:16px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(min-width:760px){main{max-width:820px}.subs{grid-template-columns:repeat(3,1fr)}}
+</style>
+<meta name="description" content="GCSE revision quizzes, calculations and exam-style questions for maths, English, science, business, sociology and RS.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#4f46e5"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="site.webmanifest"></head><body>
+<header class="bar"><div id="nav"></div></header><main id="app"></main><footer>GCSE Arcade. Progress is saved in this browser, so use the same device each time.</footer><script>
 // Each topic: [subject, name, note, watchOut, questions]. Question: [q, right, wrong, wrong, wrong, why, flag]  flag: H=Higher only, T=triple only
 const BANK=[
 ["sci","Biology: cells","Animal cells have a nucleus, cytoplasm, membrane, mitochondria and ribosomes. Plant cells add a cell wall, chloroplasts and a permanent vacuole.","Diffusion and osmosis need no energy. Active transport does.",[
@@ -986,7 +994,7 @@ for(const [t,qn,l] of [
 ["P4 Radiation","Compare alpha, beta and gamma radiation, and explain which is best for use as a medical tracer.",["Alpha: helium nucleus, stopped by paper","Beta: electron, stopped by thin aluminium","Gamma: EM wave, reduced by thick lead or concrete","Alpha is the most ionising, gamma the least","Gamma passes out of the body to be detected","Short half-life so the dose is small"]],
 ["P5 Terminal velocity","Explain the motion of a skydiver from jumping to reaching terminal velocity.",["At first weight is the only large force","So they accelerate downwards","Air resistance increases with speed","Resultant force and acceleration decrease","Air resistance becomes equal to weight","Resultant force is zero so speed is constant"]]
 ])EXAM.push(["sci",t+" (6 marks)",6,8,"",qn,l]);
-function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
+function exam(q,s){clearInterval(timer);nav("#/"+s+"/question/"+enc(q[1]),q[1]);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
  const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
  const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();let off=false;timer=setInterval(()=>{if(off)return;left--;tick()},1000);
  const more=btn("+5 minutes",()=>{left=Math.max(left,0)+300;tick()}),none=btn("No timer",()=>{off=!off;none.textContent=off?"Use timer":"No timer";off?clock.textContent=`${marks} marks · no timer`:tick()});
@@ -1008,6 +1016,13 @@ function el(t,a={},...k){const e=document.createElement(t);for(const p in a)p.st
 const btn=(t,f,c="")=>el("button",{class:c,onclick:f},t);
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.floor(Math.random()*i);[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
 const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
+const nav=(h,title)=>{if(!routing&&location.hash!==h)try{history.pushState(null,"",h)}catch(e){}document.title=title?title+" | GCSE Arcade":"GCSE Arcade";const cur=h.split("/")[1];
+ document.getElementById("nav").replaceChildren(el("a",{href:"#/",class:"logo"},"GCSE Arcade"),...Object.keys(SUBJ).map(k=>{const a=el("a",{href:"#/"+k},k==="rs"?"RS":META[k][0]);if(k===cur)a.setAttribute("aria-current","page");return a}));const on=document.querySelector("[aria-current]");if(on)on.parentNode.scrollLeft=on.offsetLeft-120};
+let routing=false;const enc=encodeURIComponent;
+function route(){clearInterval(timer);let p=["","",""];try{p=location.hash.slice(2).split("/").map(decodeURIComponent)}catch(e){}const [s,kind,...rest]=p,name=rest.join("/");routing=true;
+ const t=kind==="topic"&&SUBJ[s]&&topics(s).find(t=>t.name===name),q=kind==="question"&&EXAM.find(q=>q[0]===s&&q[1]===name);
+ if(t)lesson(t,s);else if(q)exam(q,s);else if(SUBJ[s])subject(s,kind==="exam"?"exam":"topics");else home();routing=false}
+addEventListener("popstate",route);
 const SUBJ={maths:"Maths (Edexcel Foundation)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
 const allow=f=>!(f==="T"&&!S.triple);
 function topics(s){if(s==="maths")return MATHS.filter(m=>!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
@@ -1034,33 +1049,33 @@ const OPEN={};
 function folds(s,tab,list,name,row){const gs=grouped(s,list,name);return gs.map(([title,items])=>{const key=s+tab+title,d=el("details",{},el("summary",{},title,el("span",{},`${items.length} ${(tab==="exam"?"question":"topic")+(items.length===1?"":"s")}`)),...items.map(row));d.open=OPEN[key]??gs.length===1;d.ontoggle=()=>OPEN[key]=d.open;return d})}
 const seen=t=>t.gen?(S.box[t.id]?"✓ tried":""):(n=>n?`${n}/${t.qs.length} right`:"")(t.qs.filter(x=>S.box[t.id+"|"+x[0]]?.n>0).length);
 const item=(label,side,f)=>el("button",{class:"item",onclick:f},el("span",{},label),el("span",{},side));
-function home(){clearInterval(timer);report();const d=due(),stat=(n,l)=>el("div",{},el("b",{},String(n)),l);
- show(el("h1",{},"GCSE Arcade"),el("div",{class:"stats"},stat(streak(),"day streak"),stat(S.xp,"XP"),stat(Math.round(S.mins[day()]||0),"min today")),
+function home(){clearInterval(timer);nav("#/");report();const d=due(),stat=(n,l)=>el("div",{},el("b",{},String(n)),l);
+ show(el("h1",{},"What are you revising today?"),el("div",{class:"stats"},stat(streak(),"day streak"),stat(S.xp,"XP"),stat(Math.round(S.mins[day()]||0),"min today")),
  el("h2",{},"Today"),el("div",{class:"card"},el("b",{},d.length?`${d.length} questions to bring back`:"Nothing to review yet"),el("div",{class:"mut"},d.length?"Do these first.":"Pick a subject below. Anything you get wrong comes back here."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
  el("h2",{},"Subjects"),el("div",{class:"subs"},...Object.keys(SUBJ).map(k=>el("button",{class:"sub",style:`--c:${META[k][2]}`,onclick:()=>subject(k,"topics")},el("b",{},META[k][0]),el("span",{},META[k][1])))),
  el("h2",{},"2 minute blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))),HER&&REPORT_URL?el("p",{class:"mut"},"A weekly summary of your practice (minutes and scores) is emailed to your brother."):"")}
 let TAB="topics";
-function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]);if(!EXAM.some(q=>q[0]===s))TAB="topics";
+function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]);if(!EXAM.some(q=>q[0]===s))TAB="topics";nav("#/"+s+(TAB==="exam"?"/exam":""),META[s][0]);
  const themes=BANK.filter(b=>b[0]==="rs"&&b[1].startsWith("Theme")).map(b=>b[1]);let pick="";
  if(s==="rs"){pick=el("details",{},el("summary",{},"Choose her themes",el("span",{},`${themes.filter(n=>!(S.off||{})[n]).length} on`)),...themes.map(n=>item(n,(S.off||{})[n]?"Off":"On ✓",()=>{S.off=S.off||{};S.off[n]=!S.off[n];OPEN.pick=true;save();subject(s)})));pick.open=!!OPEN.pick;pick.ontoggle=()=>OPEN.pick=pick.open}
  show(btn("← Home",home,"back"),el("h1",{},META[s][0]),el("div",{class:"mut"},META[s][1]),
  EXAM.some(q=>q[0]===s)?el("div",{class:"tabs"},btn("Quizzes",()=>subject(s,"topics"),TAB==="topics"?"on":""),btn("Exam questions",()=>subject(s,"exam"),TAB==="exam"?"on":"")):el("div",{class:"tabs"}),
  ...(TAB==="topics"?folds(s,"topics",topics(s),t=>t.name,t=>item(t.name.replace(/^(Language|Literature|Biology|Chemistry|Physics): /,""),seen(t),()=>lesson(t,s))):folds(s,"exam",qs,q=>q[1],q=>item(q[1].replace(/ \(\d+ marks\)$/,""),`${q[2]} marks`,()=>exam(q,s)))),pick)}
-function lesson(t,s){const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
+function lesson(t,s){nav("#/"+s+"/topic/"+enc(t.name),t.name);const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
  show(btn("← Back",()=>subject(s),"back"),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}
-function run(list,title,typed){let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),btn("Home",home,"main"));return}
+function run(list,title,typed){nav("#/play",title);let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),btn("Home",home,"main"));return}
  const c=list[i++],fb=el("div"),box=el("div",{class:"grid"});let done=false;
  const answer=(v,node)=>{if(done)return;done=true;const norm=x=>x.replace(/\s/g,"").replace(/^(x=|£)/,""),num=x=>/^-?\d+(\.\d+)?$/.test(x)?String(+x):x;const ok=num(norm(v))===num(norm(c.a));if(ok)right++;mark(c.id,ok);node&&node.classList.add(ok?"ok":"no");
   fb.replaceChildren(el("div",{class:"card "+(ok?"ok":"no")},el("b",{},ok?"Correct. ":`Not yet. Answer: ${c.a}. `),c.why),btn("Next",next,"main"))};
  if(typed&&/^-?[\d./]+$/.test(c.a)){const inp=el("input",{inputmode:"text",placeholder:"Type your answer",autocomplete:"off"});inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.stopPropagation();answer(inp.value,inp)}};box.append(inp,btn("Check",()=>inp.value.trim()&&answer(inp.value,inp)))}
  else c.opts.forEach(o=>{const b=btn(o,()=>answer(o,b));box.append(b)});
  show(btn("← Quit",home,"back"),el("div",{class:"mut"},`${title} · ${i} of ${list.length}`),el("h3",{class:"q"},c.text),box,fb);box.querySelector("input")?.focus()};next()}
-function blitz(k){const pool=k==="mix"?all():topics(k);let score=0,combo=0,left=120,hold=false;
+function blitz(k){nav("#/play","Blitz");const pool=k==="mix"?all():topics(k);let score=0,combo=0,left=120,hold=false;
  const head=el("div",{class:"mut"}),body=el("div");const draw=()=>head.textContent=`${left}s · score ${score} · combo x${1+Math.floor(combo/3)}`;
  const next=()=>{const c=make(pool[Math.floor(Math.random()*pool.length)]),g=el("div",{class:"grid"});let done=false;
   c.opts.forEach(o=>{const b=btn(o,()=>{if(done||left<=0)return;done=true;const ok=o===c.a;mark(c.id,ok);if(ok){score+=1+Math.floor(combo/3);combo++}else combo=0;b.classList.add(ok?"ok":"no");draw();
    if(ok)setTimeout(()=>left>0&&next(),350);else{hold=true;g.append(el("div",{class:"card"},el("b",{},`${c.a}. `),c.why,el("div",{class:"mut"},"Clock stopped. Take your time.")),btn("Next",()=>{hold=false;next()},"main"))}});g.append(b)});body.replaceChildren(el("h3",{class:"q"},c.text),g)};
  clearInterval(timer);timer=setInterval(()=>{if(hold)return;left--;draw();if(left<=0){clearInterval(timer);const nb=score>(S.best[k]||0);if(nb){S.best[k]=score;save()}show(el("h1",{},`Score ${score}`),el("div",{class:"card"},nb?"New best!":`Best: ${S.best[k]||0}`),btn("Play again",()=>blitz(k),"main"),btn("Home",home))}},1000);
  show(btn("← Quit",home,"back"),head,body);draw();next()}
-home();
+route();
 </script></body></html>

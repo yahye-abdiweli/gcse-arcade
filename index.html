@@ -12,7 +12,7 @@ button:hover{border-color:var(--acc)}button:focus-visible,summary:focus-visible{
 .q{font-size:20px;line-height:1.35;margin:16px 0}.mut+.row{margin:10px 0}.mut{color:var(--mut);font-size:14px}.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}.stats b{display:block;font-size:22px;color:var(--ink)}
 .subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sub{border-top:5px solid var(--c);padding:14px}.sub b{display:block;font-size:17px}.sub span{font-size:13px;color:var(--mut)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}.tabs button{text-align:center;font-weight:600}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:14px 0}.tabs button{padding:12px 6px}.wt{display:flex;justify-content:space-between;gap:12px;width:100%;margin-top:8px;align-items:center}.wt .mut{white-space:nowrap}.lnk{border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--acc);text-decoration:none;font-weight:600}.tabs button{text-align:center;font-weight:600}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}summary{padding:14px 16px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:12px}summary span{font-weight:400;color:var(--mut);font-size:14px;white-space:nowrap}
 .item{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.item span:last-child{color:var(--mut);font-size:14px;white-space:nowrap}
 input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.extract{white-space:pre-line;font-family:Georgia,serif}.tick{display:block;margin:8px 0}.tick input{width:auto}
@@ -2489,6 +2489,243 @@ Sabbath = the Jewish day of rest
 Gentile = someone who is not Jewish
 Commission = Jesus sending followers to spread the gospel
 Leprosy = a skin disease that made people outcasts`);
+// Written "why" questions. Row: question | marking points (;) one per mark | an answer that loses marks
+const WHY=[];
+const ASK=(s,topic,rows,theme)=>rows.trim().split("\n").forEach(r=>{const [q,p,w]=r.split("|").map(x=>x.trim());if(!w)throw Error("why row "+r);WHY.push({s,topic,q,pts:p.split(";").map(x=>x.trim()),weak:w,id:s+"|"+q,theme})});
+const SCI=(t,rows)=>ASK("sci",t,rows);
+SCI("B1 Cell biology",`
+Explain why a potato chip placed in concentrated salt solution becomes soft and loses mass.|The solution outside is more concentrated than the cell contents;so water leaves the cells by osmosis;through the partially permeable membrane|Water moves from high to low concentration.
+Explain why sperm cells contain many mitochondria.|Mitochondria carry out aerobic respiration;which releases the energy needed;for the tail to move so the sperm can swim to the egg|They need energy.
+Large animals need lungs but a bacterium does not. Explain why.|A bacterium has a large surface area to volume ratio;so it gets enough oxygen by diffusion across its surface;A large animal has a small ratio and long diffusion distances, so it needs an exchange surface|The animal is bigger so it needs more oxygen.`);
+SCI("B2 Organisation",`
+Explain why amylase stops working at 80 °C.|The high temperature changes the shape of the active site;so the enzyme is denatured;and starch no longer fits into it|The heat kills the enzyme.
+Explain why a blocked coronary artery can cause a heart attack.|Less blood flows to the heart muscle;so it receives less oxygen;and cannot respire enough to release energy to contract|The heart does not get enough blood.
+Explain why a plant wilts on a hot, windy day.|Transpiration is faster because water evaporates and is blown away;so more water is lost than the roots take up;Cells lose water and are no longer firm|It is too hot so the plant dries out.
+Explain why the left ventricle has a thicker wall than the right.|The left ventricle pumps blood all round the body;so it must pump at higher pressure;More muscle gives a stronger contraction|It has to work harder.`);
+SCI("B3 Infection and response",`
+Explain why someone vaccinated against measles does not become ill when they meet the virus.|Memory cells were made after the vaccination;so white blood cells make the right antibodies quickly and in large amounts;The virus is destroyed before it causes symptoms|The vaccine fights off the disease.
+Explain why a new drug is tested on healthy volunteers before patients.|To check that it is safe;starting with a very low dose;because ill people could be harmed more by side effects|To see if it works.
+Explain why antibiotic resistance is spreading.|Mutation makes some bacteria resistant;Antibiotics kill the others so the resistant ones survive;They reproduce and pass on the resistance|Bacteria get used to antibiotics.`);
+SCI("B4 Bioenergetics",`
+Explain why adding carbon dioxide to a greenhouse stops increasing growth after a point.|At first carbon dioxide is the limiting factor;Once there is plenty, another factor such as light or temperature limits the rate;so photosynthesis cannot go any faster|There is too much carbon dioxide.
+Explain why a sprinter's muscles hurt near the end of a race.|Not enough oxygen reaches the muscles;so they respire anaerobically;which makes lactic acid that builds up|They have run out of energy.
+Explain why a plant kept in the dark for two days has no starch in its leaves.|There is no light so it cannot photosynthesise;so no new glucose is made to store;and its starch is broken down and used in respiration|It has not made any food.`);
+SCI("B5 Homeostasis",`
+Explain why a person with Type 1 diabetes injects insulin after a meal.|Their pancreas does not make enough insulin;Digestion raises blood glucose;Insulin makes cells take in glucose so the level falls|To control their sugar.
+Explain why a reflex is faster than a decision.|The impulse passes through the spinal cord;and does not go through the conscious part of the brain;so it has a shorter route and protects you from harm|It is automatic.
+Explain why the contraceptive pill prevents pregnancy.|It contains hormones that inhibit FSH;so no eggs mature;and there is no egg to be fertilised|It stops you getting pregnant.`);
+SCI("B6 Inheritance and evolution",`
+Two parents without cystic fibrosis have a child with it. Explain why this can happen.|The allele for cystic fibrosis is recessive;Both parents are carriers with one copy;The child inherited the recessive allele from each parent|It skipped a generation.
+Explain why giraffes with longer necks became more common.|There was variation in neck length because of mutation;Those with longer necks reached more food, so survived and bred;They passed the alleles to their offspring|They stretched their necks to reach the leaves.
+Explain why selective breeding can make a breed less healthy.|Breeding closely related animals reduces the variety of alleles;so inherited defects are more likely;and a new disease could affect them all|Inbreeding is bad for them.`);
+SCI("B7 Ecology",`
+Hares decrease in number. Explain why the lynx that eat them decrease later.|The lynx have less food;so fewer survive and breed;It takes time for starvation and fewer births to affect numbers|They have nothing to eat.
+Explain why destroying peat bogs adds to global warming.|Peat stores carbon;When it is burned or decays, carbon dioxide is released;Carbon dioxide is a greenhouse gas that traps energy|It is bad for the environment.
+Explain why quadrats should be placed at random.|So the sample is not biased;because you might choose places with more plants;so the estimate represents the whole area|To make it a fair test.`);
+SCI("C1 Atomic structure",`
+Explain why sodium reacts more vigorously than lithium.|The outer electron in sodium is further from the nucleus with more shielding;so the attraction to it is weaker;and it is lost more easily|Sodium is lower in the group.
+Explain why neon is unreactive.|It has a full outer shell of electrons;so it does not need to gain, lose or share electrons|It is a noble gas.
+Explain why most alpha particles went straight through gold foil.|Atoms are mostly empty space;because the positive charge and mass are in a tiny nucleus|The foil was very thin.`);
+SCI("C2 Bonding",`
+Explain why magnesium oxide has a very high melting point.|It has a giant ionic lattice;with strong electrostatic forces between oppositely charged ions;so a lot of energy is needed to overcome them|It has strong bonds.
+Explain why water has a low boiling point even though its covalent bonds are strong.|Water is made of small molecules;Only the weak forces between molecules are overcome;The covalent bonds are not broken when it boils|The covalent bonds are weak.
+Explain why an alloy is harder than the pure metal.|The atoms are different sizes;so the layers are distorted;and cannot slide over each other easily|It is a mixture so it is stronger.
+Explain why graphite conducts electricity but diamond does not.|Each carbon in graphite forms three bonds;so one electron per atom is delocalised and can carry charge;In diamond all four outer electrons are used in bonds|Graphite has free electrons.`);
+SCI("C3 Quantitative chemistry",`
+Magnesium gains mass when it burns. Explain why.|Magnesium reacts with oxygen from the air;Oxygen atoms are added to form magnesium oxide;so the mass of the oxygen is added|Burning makes it heavier.
+Calcium carbonate loses mass when heated in an open tube. Explain why.|It decomposes to make carbon dioxide;which is a gas and escapes from the tube;so its mass is no longer measured|Some of it gets burned away.
+Explain why one reactant is often used in excess.|So that all of the other reactant is used up;which means the amount of product depends on the limiting reactant|To make it react more.`);
+SCI("C4 Chemical changes",`
+Explain why aluminium is extracted by electrolysis and not by heating with carbon.|Aluminium is more reactive than carbon;so carbon cannot take the oxygen from aluminium oxide|Electrolysis is a better method.
+Explain why ionic compounds must be molten or dissolved for electrolysis.|In a solid the ions are held in fixed positions;When molten or dissolved the ions are free to move;so they can carry charge to the electrodes|So the electricity can go through.
+Explain why hydrochloric acid has a lower pH than ethanoic acid of the same concentration. (Higher)|Hydrochloric acid is strong so it fully ionises;Ethanoic acid only partly ionises;so hydrochloric acid has a higher concentration of H+ ions|It is more concentrated.`);
+SCI("C5 Energy changes",`
+Explain why burning methane is exothermic, in terms of bonds. (Higher)|Energy is taken in to break bonds in the reactants;Energy is released when bonds form in the products;More is released than is taken in|Because it gives out heat.
+Explain why the temperature rise measured in a school experiment is lower than expected.|Some energy is transferred to the surroundings;and to the cup or container;so less energy heats the solution|The experiment went wrong.`);
+SCI("C6 Rates and equilibrium",`
+Explain why powdered marble reacts faster than lumps.|Powder has a larger surface area to volume ratio;so more particles are exposed;and collisions happen more frequently|There is more of it to react.
+Explain why warming increases the rate of a reaction.|Particles move faster so they collide more often;Particles have more energy;so more collisions have at least the activation energy|The particles move more.
+Explain why a catalyst speeds up a reaction.|It provides a different reaction pathway;with a lower activation energy;so more collisions are successful|It makes the particles move faster.
+The forward reaction is exothermic. Explain why heating lowers the yield. (Higher)|The equilibrium moves to oppose the rise in temperature;so it shifts in the endothermic direction;which is the reverse reaction, so there is less product|Heat destroys the product.`);
+SCI("C7 Organic chemistry",`
+Explain why large hydrocarbons are cracked.|Short-chain molecules are in higher demand as fuels;because they burn more easily;Cracking also makes alkenes used to make polymers|To make them smaller.
+Explain why short-chain hydrocarbons leave near the top of the column.|They have low boiling points;because forces between their molecules are weak;The column is cooler at the top, so they condense there|They are lighter so they float up.`);
+SCI("C8 Chemical analysis",`
+Explain why the start line in chromatography is drawn in pencil.|Pencil does not dissolve in the solvent;so it does not move up the paper and mix with the spots|Pencil can be rubbed out.
+Explain how a melting point shows whether a sample is pure.|A pure substance melts at one exact temperature;An impure one melts over a range and usually lower|A pure one melts faster.`);
+SCI("C9 Atmosphere",`
+Explain why the amount of carbon dioxide has risen in the last 200 years.|People burn fossil fuels, which releases carbon dioxide;More trees are cut down;so less is removed by photosynthesis|Because of pollution.
+Explain why carbon monoxide is dangerous in a house.|It has no colour or smell, so it is not noticed;It binds to haemoglobin in red blood cells;so blood carries less oxygen|It is poisonous.
+Explain why some people are unsure about predictions of climate change.|The climate is a very complex system;so models have to be simplified;and reports in the media may be biased or incomplete|Scientists do not know.`);
+SCI("C10 Using resources",`
+Explain why recycling metals is better for the environment than extracting them.|Less energy is needed so less fossil fuel is burned;Less quarrying damages habitats;and ores are conserved for the future|It saves waste.
+Explain why desalination is mostly used in countries with little fresh water.|It needs a large amount of energy;so it is expensive;It is only worth it if there is no cheaper source|It takes salt out of the water.`);
+SCI("P1 Energy",`
+Explain why a bouncing ball does not return to its starting height.|Energy is transferred to thermal stores of the ball, ground and air;so less is left in the kinetic store;and less is transferred to the gravitational store|It loses energy.
+Explain why doubling a car's speed has such a large effect on its kinetic energy.|Kinetic energy depends on speed squared;so doubling the speed makes it four times bigger|It is going twice as fast so it has twice the energy.
+Explain why wind turbines cannot be the only source of electricity.|The wind does not always blow at the needed speed;so output is unreliable;and may not meet demand|They are expensive.`);
+SCI("P2 Electricity",`
+Explain why the resistance of a filament lamp increases as the current increases.|The filament gets hotter;so its ions vibrate more;and electrons collide with them more often|The current is bigger so there is more resistance.
+Explain why adding a resistor in parallel lowers the total resistance.|There is another path for current;so more current flows for the same potential difference|The current is shared.
+Explain why a metal kettle has an earth wire.|If the live wire touches the case, the case would become live;The earth wire gives a low resistance path to the ground;so a large current flows and melts the fuse|To stop shocks.`);
+SCI("P3 Particle model",`
+Explain why the temperature stays at 0 °C while ice melts.|The energy supplied is used to weaken the forces between particles;so the potential energy increases;but the kinetic energy, and so the temperature, does not change|It is the melting point.
+Explain why heating a sealed can raises the pressure inside.|The gas particles move faster;so they hit the walls more often;and with more force|The gas expands.`);
+SCI("P4 Atomic structure",`
+Explain why an alpha source is more dangerous inside the body than outside.|Alpha cannot pass through skin;Inside, it is highly ionising;so it damages cells and can cause cancer|It is radioactive.
+Explain why a medical tracer should have a short half-life.|So its activity falls quickly;so the patient receives a smaller dose;but it lasts long enough to be detected|So it does not last long.
+Explain why gamma is used as a tracer and not alpha.|Gamma passes out of the body so it can be detected;Alpha would be absorbed by tissue;and is strongly ionising so it would damage cells|Gamma is stronger.`);
+SCI("P5 Forces",`
+Explain why a skydiver reaches a steady speed.|As speed increases, air resistance increases;until it equals the weight;The resultant force is zero, so there is no acceleration|Gravity stops pulling them.
+Explain why seat belts are needed in a crash.|The car stops suddenly;The passenger carries on at the same velocity;because no force acts on them until something stops them|To stop you getting hurt.
+Explain why a driver using a phone has a longer stopping distance.|They are distracted so reaction time is longer;so the car travels further before braking;which increases thinking distance|They are not looking at the road.`);
+SCI("P6 Waves",`
+Explain why light bends when it enters glass.|Light travels more slowly in glass;so the part of the wave that enters first slows first;and the wave changes direction|Glass bends the light.
+Explain why people working with X-rays stand behind a screen.|X-rays are ionising;so they can damage cells and cause cancer;The screen absorbs them and lowers the dose|X-rays are harmful.`);
+SCI("P7 Magnetism",`
+Explain why an electromagnet is used to move scrap iron instead of a permanent magnet.|It is magnetic only when a current flows;so it can be switched off to drop the iron;and its strength can be changed|It is stronger.
+Explain why a wire carrying a current moves when placed between magnets. (Higher)|The current creates a magnetic field around the wire;which interacts with the field of the magnets;so a force acts on the wire|The magnets attract the wire.`);
+const SO=(t,rows)=>ASK("soc",t,rows);
+SO("1 The sociological approach",`
+Identify and explain one reason why Marxists believe society is unequal.|The bourgeoisie own the means of production;and the proletariat must sell their labour to them;Owners pay less than the work is worth;so wealth builds up with the ruling class|Because the rich have more money.
+Identify and explain one way schools act as agents of socialisation.|Schools teach shared norms and values;through rules such as being on time;Pupils are rewarded or punished for how they behave;so they learn what is expected at work and in society|They teach you subjects.`);
+SO("2 Families",`
+Identify and explain one reason why divorce has increased since the 1960s.|The Divorce Reform Act made divorce easier;It allowed couples to divorce because the marriage had broken down;so people no longer had to prove one partner was at fault;so more unhappy couples could end their marriage|People do not love each other any more.
+Identify and explain one reason why more people live alone today.|People live longer;and women on average live longer than men;so many older people are widowed;which increases the number of one-person households|People like being alone.
+Identify and explain one reason why feminists criticise the nuclear family.|They say it is patriarchal;Women often do most of the housework and childcare;even when they also have paid work;so men benefit from women's unpaid labour|They do not like men.
+Identify and explain one reason why couples have fewer children today.|Many women now have careers;so they may marry and start a family later;Contraception makes planning possible;so there are fewer years in which to have children|Children are annoying and cost money.`);
+SO("3 Education",`
+Identify and explain one reason why working-class pupils may do less well at school.|They may face material deprivation;so they may lack a quiet place to study, or equipment;which makes homework and revision harder;so their results can suffer|They are not as clever.
+Identify and explain one way teacher labelling can affect achievement.|A teacher may label a pupil as low ability;and give them less challenging work;The pupil may accept the label;so it becomes a self-fulfilling prophecy|The teacher does not like them.
+Identify and explain one reason why girls now often do better than boys at GCSE.|Changes such as equal opportunities laws raised girls' ambitions;More women have careers, giving role models;so girls see qualifications as important;and work harder to gain them|Girls are smarter.
+Identify and explain one reason why Marxists say meritocracy is a myth.|Wealthy families can pay for private schools or tutors;so their children have an advantage;Results then depend on class as well as effort;but schools make failure look like the pupil's own fault|Because it is not true.`);
+SO("4 Crime and deviance",`
+Identify and explain one reason why some crimes are not reported to the police.|Victims may feel ashamed or fear revenge;for example in cases of domestic abuse;so they do not tell the police;and official statistics are lower than the real figure|They cannot be bothered.
+Identify and explain one reason why women commit less recorded crime than men.|Heidensohn argues women are controlled more;at home they are expected to do childcare and housework;and in public they may fear going out at night;so they have fewer chances to commit crime|Women are nicer.
+Identify and explain one reason why labelling can lead to more crime.|Someone labelled a criminal may be rejected by others;so it is harder to get a job;They may join others with the same label;and accept a deviant identity|They get called names.
+Identify and explain one way strain can lead to crime.|Society tells everyone to aim for money and success;but not everyone has the legal means, such as good jobs;This creates strain;so some people use illegal ways to reach the goal|People are stressed.`);
+SO("5 Social stratification",`
+Identify and explain one reason why women on average earn less than men.|Women are more likely to do most childcare;so many work part time or take career breaks;which can mean fewer promotions;so average pay is lower|Bosses are sexist.
+Identify and explain one reason why it can be hard to escape poverty.|A person may be caught in the poverty trap;If they earn more, they may lose benefits;so they are little better off;which makes it hard to save or improve their life|They do not try.
+Identify and explain one reason why functionalists think inequality is useful.|Some jobs are more important and need long training;High pay and status act as a reward;so the most able people compete for them;and society runs well|Rich people deserve it.`);
+SO("6 Research methods",`
+Identify and explain one advantage of a questionnaire for studying pupils' views on homework.|It can be given to a large number of pupils;quickly and cheaply;so the sample can represent the school;and the results can be generalised|It is easy.
+Identify and explain one disadvantage of interviews for studying crime.|People may not tell the truth;because they fear getting into trouble;or want to make a good impression;so the data lacks validity|They take a long time.
+Identify and explain one reason why a researcher might use covert observation.|People do not know they are being studied;so they act naturally;for example in a gang that would refuse a researcher;which makes the data more valid|So they can spy on them.`);
+const BU=(t,rows)=>ASK("bus",t,rows);
+BU("1 Business in the real world",`
+A baker trades as a sole trader. Explain why she might become a private limited company.|She would have limited liability;so she could only lose what she put into the business;which protects her house and savings if it fails|She would make more money.
+A phone company doubles in size. Explain why its cost per phone might fall.|It buys parts in larger amounts;so suppliers give a lower price per part;This is a purchasing economy of scale|It is bigger.
+Explain why a new cafe may choose survival as its first aim.|It has few regular customers at first;and must pay start-up costs;so it needs enough cash to keep trading before it can aim for profit|It wants to stay open.`);
+BU("2 Influences on business",`
+Interest rates rise. Explain why a furniture shop's sales might fall.|Loans and credit cards cost more;and mortgage payments may rise;so customers have less to spend on expensive items|People stop buying things.
+The pound falls in value. Explain why a UK firm importing coffee is worse off.|Each pound buys less foreign currency;so the coffee costs more in pounds;Costs rise, so profit falls unless prices go up|The coffee is more expensive.
+Explain why a clothing brand might pay workers overseas more than it has to.|It is seen as ethical;which improves its image;so some customers choose it and may pay a higher price|To be nice.`);
+BU("3 Operations",`
+Explain why a hospital would avoid using just in time for medicines.|There is no spare stock;so a late delivery could mean running out;which would put patients at risk|It is a bad method.
+Explain why a car maker uses flow production.|It makes large numbers of similar cars;Machines work quickly and all the time;so the cost of each car is low|It is faster.
+Explain why poor customer service can reduce profit.|Unhappy customers do not come back;and leave bad reviews that put others off;so sales revenue falls|Customers get angry.`);
+BU("4 Human resources",`
+Explain why training staff can increase a shop's profit.|Staff know more and make fewer mistakes;so customers get better service;and return, which increases sales|Staff get better at their job.
+Explain why high labour turnover is a problem for a restaurant.|It must keep recruiting and training new staff, which costs money;New staff are slower and less skilled;so service gets worse|Staff keep leaving.
+Explain why a business might delayer.|Removing a level of managers cuts wage costs;Messages pass through fewer people;so decisions are made faster|To get rid of managers.
+Explain why offering more responsibility can motivate staff.|They feel trusted and valued;so they enjoy the work more;and work harder, which raises productivity|They like it.`);
+BU("5 Marketing",`
+Explain why a new streaming service might launch with a very low price.|A low price attracts customers from rivals;so it gains market share quickly;It can raise the price once customers are loyal|So people buy it.
+Explain why a business does market research before launching a product.|It finds out what customers want;so the product can be changed to suit them;which lowers the risk of it failing|To get information.
+Explain why a product in decline might be given new packaging.|It is an extension strategy;It makes the product look fresh to customers;so sales are kept up for longer|To make it look nice.`);
+BU("6 Finance",`
+Explain why a profitable business can run out of cash.|It may sell on credit, so customers have not paid yet;but it must still pay wages and suppliers now;so outflows are greater than inflows|It spends too much.
+Fixed costs rise. Explain why the break-even output rises.|Total costs are now higher;The contribution from each sale is the same;so more sales are needed to cover the fixed costs|Because it costs more.
+Explain why a bank might refuse a loan to a new business.|It has no trading record;so the bank cannot be sure it will repay;and it may have few assets to offer as security|It is risky.
+Explain why an owner might use retained profit instead of a loan.|There is no interest to pay;and it does not have to be repaid;so costs do not rise|It is their own money.`);
+const RE=(t,rows)=>ASK("rs",t,rows,t);
+RE("Christianity: beliefs",`
+Explain two ways in which belief in the resurrection influences Christians today.|It gives them hope of life after death;so they may be less afraid of dying;It shows that Jesus is the Son of God;so they worship on Sundays and celebrate Easter|They believe Jesus came back to life.
+Explain two Christian teachings about judgement. Refer to sacred writings.|God will judge people after death;and decide whether they go to heaven or hell;People are judged on how they treated others;such as feeding the hungry and visiting the sick;The parable of the Sheep and the Goats in Matthew 25;teaches this, with Jesus saying that helping others is helping him|God judges people if they are good or bad.`);
+RE("Christianity: practices",`
+Explain two ways in which prayer is important to Christians.|It helps them talk to God;so their relationship with him grows closer;They can ask for help or forgiveness;which gives comfort in hard times|They pray because it is important.
+Explain two reasons why Christians support food banks. Refer to sacred writings.|Christians believe they should love their neighbour;so they should help people in need;Helping the poor follows the example of Jesus;so it is a way to show faith in action;In the Sheep and the Goats, Jesus says 'I was hungry and you gave me something to eat';which shows that serving the poor is serving him|Because people are hungry.`);
+RE("Islam: beliefs",`
+Explain two ways in which belief in akhirah influences Muslims today.|Muslims believe they will be judged after death;so they try to do good and avoid sin;They believe this life is a test;so they stay patient in suffering|They believe in life after death.
+Explain two Muslim teachings about the Qur'an. Refer to sacred writings.|It is the word of God;so it is completely true and cannot be changed;It was revealed to Muhammad through Jibril;so it is God's final message;The Qur'an calls itself guidance for those who are mindful of God (Surah 2);so Muslims use it to decide how to live|It is their holy book.`);
+RE("Islam: practices",`
+Explain two reasons why salah is important to Muslims.|It is one of the Five Pillars;so it is obeying God's command;Praying together at set times unites Muslims;so it strengthens the community, or ummah|They have to pray five times a day.
+Explain two reasons why Muslims fast in Ramadan. Refer to sacred writings.|The Qur'an commands it;so it is an act of obedience;Going without food helps Muslims understand the poor;so they give more to charity;Surah 2:183 says fasting is prescribed;so that believers may become mindful of God|Because it is Ramadan.`);
+RE("Theme A: Relationships and families",`
+Explain two different beliefs about divorce in Britain today. Include a Christian view.|Catholics teach that marriage is for life;because vows are made before God;The Church of England accepts that some marriages fail;so divorce can be the lesser evil|Some people agree and some do not.
+Explain two religious beliefs about the purpose of families. Refer to sacred writings.|Families should bring children up in the faith;so they learn to pray and worship;Families should care for all their members;including parents who are old;'Honour your father and your mother' (Exodus 20);shows that respect in the family is a command from God|To have children.`);
+RE("Theme B: Religion and life",`
+Explain two different beliefs about euthanasia. Include a Christian view.|Many Christians oppose it;because life is sacred and only God should end it;Some people support it;because it could end great suffering and respects a person's choice|It is killing so it is wrong.
+Explain two religious beliefs about looking after the world. Refer to sacred writings.|God made the world, so it is precious;so it should not be damaged;Humans are stewards;so they must protect it for future generations;Genesis 2:15 says the man was put in the garden to work it and take care of it;which shows that caring for the earth is a duty|We should recycle.`);
+RE("Theme C: God and revelation",`
+Explain two different beliefs about miracles. Include a Christian view.|Many Christians believe miracles are acts of God;which show his power and care;Atheists do not accept them;because there may be a scientific explanation|Some people believe in them.
+Explain two religious beliefs about how God can be known. Refer to sacred writings.|God can be seen in nature;because its beauty and order point to a creator;God can speak directly to people;for example in a vision;Saul saw a light and heard Jesus on the road to Damascus (Acts 9);which changed him into a follower|By praying.`);
+RE("Theme D: Peace and conflict",`
+Explain two different beliefs about fighting in war. Include a Christian view.|Quakers are pacifists;because Jesus taught people to love their enemies;Other Christians accept a just war;because sometimes force is needed to protect the innocent|War is bad.
+Explain two religious beliefs about forgiveness. Refer to sacred writings.|God forgives people who are sorry;so believers should forgive others;Forgiving can bring peace;because it ends the wish for revenge;In the Lord's Prayer Christians ask God to forgive them as they forgive others;which links being forgiven with forgiving|You should forgive people.`);
+RE("Theme E: Crime and punishment",`
+Explain two different beliefs about the death penalty. Include a Christian view.|Many Christians oppose it;because life is sacred and people can change;Some people support it;because they believe a murderer deserves the same in return|An eye for an eye.
+Explain two religious beliefs about helping criminals. Refer to sacred writings.|Offenders should be given a chance to change;because God offers forgiveness to all;Prisoners should be treated with kindness;because everyone is made by God;In Matthew 25 Jesus praises those who visited him in prison;so some Christians work as prison chaplains|Criminals should be punished.`);
+RE("Theme F: Rights and social justice",`
+Explain two different beliefs about the role of women in worship. Include a Christian view.|The Church of England ordains women;because all are equal before God;The Catholic Church has only male priests;because Jesus chose men as his apostles|Men and women should be equal.
+Explain two religious beliefs about wealth. Refer to sacred writings.|Wealth is a gift from God;so it should be shared with the poor;Loving money can lead people away from God;because they may become greedy;1 Timothy 6:10 says the love of money is a root of all kinds of evil;so believers should not put wealth first|You should give to charity.`);
+RE("Theme G: Mark, life of Jesus",`
+Explain two reasons why the baptism of Jesus is important to Christians.|A voice from heaven called him 'my Son';so it shows he is the Son of God;The Spirit came down on him;so it marks the start of his ministry|He got baptised in a river.`);
+RE("Theme H: Mark, truths",`
+Explain two ways the parable of the sower influences Christians today.|The good soil is people who hear and act on the word;so Christians try to live by the teachings of Jesus;Some seed fails;so they do not give up when others reject their message|It is about a farmer.`);
+const EN=(t,rows)=>ASK("eng",t,rows);
+EN("Macbeth",`
+Why does Shakespeare have Macbeth see a dagger before the murder?|It shows his mind is already disturbed;The dagger 'marshals' him towards Duncan, as if ambition is leading him;A Jacobean audience might think evil forces were at work, which raises the question of blame|It shows he wants to kill Duncan.
+Why does Lady Macbeth try to wash her hands in Act 5?|The 'spot' of blood stands for guilt that she cannot remove;It contrasts with Act 2, when she said a little water would clear them;so Shakespeare shows that guilt has destroyed her earlier control|She has blood on her hands.
+Why does Shakespeare make Banquo react differently to the witches?|Banquo is suspicious and warns that they may trick people;so he is a contrast, or foil, to Macbeth;This suggests that Macbeth had a choice and is responsible|Because he is a different person.
+Why does Shakespeare end the play with Malcolm as king?|Malcolm is the rightful heir;so natural order returns after the chaos of a tyrant;which would please King James I and warn against killing a king|Because Macbeth is dead.`);
+EN("A Christmas Carol",`
+Why does Dickens describe Scrooge as 'solitary as an oyster'?|The simile suggests he has shut himself off in a hard shell;but an oyster can hold a pearl, hinting at good inside;so Dickens prepares us for his change|It shows he is lonely.
+Why does Dickens include Tiny Tim?|He is innocent and thankful even though he is ill and poor;so readers feel sympathy;and his possible death shows what the greed of the rich can cost|To make it sad.
+Why does Dickens show Ignorance and Want as children?|Children are not to blame for their poverty;Their 'yellow, meagre, ragged' look is meant to shock wealthy readers;It is a warning that society will suffer if it ignores them|To show there were poor children.
+Why does Dickens show Scrooge's lonely school days?|It makes readers understand how he became cold;so they feel some pity for him;and it suggests that people are shaped by experience and can change|To tell us about his past.`);
+EN("An Inspector Calls",`
+Why does Priestley set the play in 1912 but write it in 1945?|The audience knows the wars will happen, so Birling's confidence looks foolish;This dramatic irony makes us doubt his capitalist views;Priestley wants people in 1945 to build a fairer society, not go back|Because it was a long time ago.
+Why does Priestley make Sheila change?|She accepts blame and questions her parents;so she represents a younger generation that can learn;Priestley uses her to give hope that society can change|She feels bad about Eva.
+Why does Priestley never let the audience meet Eva Smith?|She is only talked about, which shows how little voice the working class had;She can stand for millions of people;so the audience thinks about society and not one person|Because she is dead.
+Why does Priestley end the play with a phone call?|It breaks the older Birlings' relief;It shows that people who refuse to learn must face the lesson again;The sudden end leaves the audience to judge themselves|To make a cliffhanger.`);
+EN("Language",`
+'The house crouched at the end of the lane.' Why might a writer use 'crouched'?|It is personification, giving the house a human or animal action;It suggests something waiting to attack;so the reader feels the place is threatening|It is a powerful verb that makes the reader want to read on.
+A story begins with a crowded party and ends with one person alone in the same room. Why might a writer do this?|The contrast between crowd and silence stresses the loneliness;Returning to the same place shows clearly what has changed;so the reader feels the loss|To make it interesting.
+A writer suddenly uses a one-word paragraph: 'Silence.' Why?|It stands alone on the page, so the reader stops;The break copies the sudden quiet;and it builds tension about what will happen next|It is a short sentence for effect.`);
+const MA=(t,rows)=>ASK("maths",t,rows);
+MA("Number and ratio",`
+Sam says 0.35 is bigger than 0.4 because 35 is bigger than 4. Explain why Sam is wrong.|0.4 is the same as 0.40;and 40 hundredths is more than 35 hundredths|Because 0.4 is bigger.
+A price goes up 10% and then down 10%. Explain why it is not back to the start.|The second 10% is taken from a bigger amount;so more is taken off than was added: £100 goes to £110, then £99|The percentages are different.
+Shop A sells 6 eggs for £1.50. Shop B sells 10 for £2.40. Explain which is better value.|A costs 25p an egg and B costs 24p an egg;so B is better because each egg costs less|B, because you get more.
+Explain why 91 is not a prime number.|91 = 7 x 13;so it has more than two factors|It is odd.`);
+MA("Algebra and geometry",`
+Explain why 3(x + 4) is not the same as 3x + 4.|Both terms in the bracket are multiplied by 3;so it is 3x + 12|You did not do it right.
+A triangle has angles 50° and 65°. Explain why it is isosceles.|The third angle is 180 - 50 - 65 = 65°;Two angles are equal, so two sides are equal|It looks like one.
+Explain why a triangle with sides 5, 6 and 8 is not right-angled.|25 + 36 = 61 and 8 squared is 64;These are not equal, so Pythagoras' theorem does not work|The sides are different.
+Explain why 50 is not in the sequence with nth term 4n + 1.|4n + 1 = 50 gives n = 12.25;n must be a whole number|50 is even.`);
+MA("Statistics and probability",`
+Five wages are £300, £310, £320, £330 and £1500. Explain why the median is a better average than the mean.|£1500 is an extreme value that pulls the mean up to £552;The median, £320, is closer to what most people earn|The median is in the middle.
+A dice is rolled 20 times and lands on 6 eight times. Zara says it must be biased. Explain why she may be wrong.|20 rolls is a small number, so results vary by chance;She should roll it many more times to be more certain|It was just lucky.
+A survey about sport is done outside a gym. Explain why the results may be unreliable.|People near a gym are more likely to do sport;so the sample is biased and does not represent everyone|They did not ask enough people.
+Explain why P(rain) = 1.2 must be wrong.|A probability cannot be greater than 1;because 1 means the event is certain|It is not a percentage.`);
+// Bring the longer questions in line with the current papers
+for(const e of EXAM){
+ if(e[0]==="rs"&&e[2]===5){e[2]=6;e[3]=8;e[6]=["First point made clearly","First point developed: 'this means...'","Second, different point","Second point developed","Names a source, such as a Bible or Qur'an passage","Says how that source supports the point"]}
+ if(e[1]==="1 Real world: ownership (6 marks)")e[5]="Analyse one benefit to Dev of becoming a private limited company.";
+ if(e[0]==="bus"&&e[2]===6&&!e[1].includes("break-even"))e[6]=["Picks one point and stays with it","Explains how it affects the business","Chain of reasons: 'this means... which leads to...'","Uses facts from the case all the way through"];
+ if(e[1].startsWith("6 Finance: evaluate growth")){e[5]="Analyse the effect of each source of finance on the bakery. Recommend which it should use. Give reasons for your answer.";e[6]=["Effect of the loan on the bakery, developed","Effect of a partner on the bakery, developed","Uses the figures (£18,000, £6,000, £50,000, 40%)","Links finance to other parts of the business, such as staff or control","Compares short term with long term","A justified recommendation, not just a choice","Says what it depends on"]}}
+EXAM.push(["eng","Language Paper 1, Q3: structure (2026 style)",8,10,"The first bell rang at six, and nobody moved.\n\nMara counted the beds. Eleven sleepers, eleven grey blankets, eleven pairs of boots lined up beneath the window. The same as every morning.\n\nOutside, snow was falling on the yard, on the wall, and on the long white road that led away from both.\n\nThe second bell rang. Mara counted again.\n\nTen.","This text is the opening of a story. How has the writer structured the text to create tension?",["Says what the reader is shown first and why","Tracks a shift: room, then outside, then back","Explains the repeated counting","Explains the effect of 'Ten.' alone at the end","Links each choice to tension, not to word choice","Uses short references to the text"]]);
+const PAPERS=[
+["Science","AQA Combined Science: Trilogy 8464, Higher","https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification","https://www.aqa.org.uk/subjects/science/gcse/science-8464/assessment-resources","Six papers of 70 marks each. Short answers, calculations, practical questions and longer explanations. Examiners say many students describe when the question asks them to explain.","sci"],
+["Maths","Edexcel 1MA1, Foundation","https://qualifications.pearson.com/en/qualifications/edexcel-gcses/mathematics-2015.html","https://qualifications.pearson.com/en/qualifications/edexcel-gcses/mathematics-2015.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials","Papers 1F, 2F and 3F. Paper 1 is non-calculator. Choose the papers ending in F. Some questions ask for a reason in words.","maths"],
+["English Language","AQA 8700","https://www.aqa.org.uk/subjects/english/gcse/english-8700/specification","https://www.aqa.org.uk/subjects/english/gcse/english-8700/assessment-resources","Two papers of 80 marks. Paper 1 changed in 2026: Question 1 is multiple choice and Question 3 names one effect, such as tension. Use the 2026 sample papers for those questions.","eng"],
+["English Literature","AQA 8702","https://www.aqa.org.uk/subjects/english/gcse/english-8702/specification","https://www.aqa.org.uk/subjects/english/gcse/english-8702/assessment-resources","Essay questions on the set texts and poems. Do only the questions on the texts you study.","eng"],
+["Business","AQA 8132","https://www.aqa.org.uk/subjects/business/gcse/business-8132/specification","https://www.aqa.org.uk/subjects/business/gcse/business-8132/assessment-resources","6 marks: analyse one point in depth. 9 marks: recommend and give reasons. 12 marks: analyse two options, then recommend. Generic answers lose marks, so use the case study.","bus"],
+["Sociology","AQA 8192","https://www.aqa.org.uk/subjects/sociology/gcse/sociology-8192/specification","https://www.aqa.org.uk/subjects/sociology/gcse/sociology-8192/assessment-resources","3 marks: describe. 4 marks: identify and explain. 12 marks: discuss how far sociologists would agree.","soc"],
+["Religious Studies","AQA 8062","https://www.aqa.org.uk/subjects/religious-studies/gcse/religious-studies-8062/specification","https://www.aqa.org.uk/subjects/religious-studies/gcse/religious-studies-8062/assessment-resources","Changed in 2026: each question now has parts worth 1, 1, 4, 6 and 12 marks. Older papers use 1, 2, 4, 5 and 12, so use the 2026 sample papers for the format.","rs"],
+["History","Edexcel 1HI0","https://qualifications.pearson.com/en/qualifications/edexcel-gcses/history-2016.html","https://qualifications.pearson.com/en/qualifications/edexcel-gcses/history-2016.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials","'Explain why' is worth 12 marks in all three papers. Some topics were removed for 2026, so check with your teacher before using older papers.",""]];
 function exam(q,s){clearInterval(timer);nav("#/"+s+"/question/"+enc(q[1]),q[1]);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
  const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
  const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();let off=false;timer=setInterval(()=>{if(off)return;left--;tick()},1000);
@@ -2497,7 +2734,22 @@ function exam(q,s){clearInterval(timer);nav("#/"+s+"/question/"+enc(q[1]),q[1]);
   const boxes=list.map(x=>el("input",{type:"checkbox"})),res=el("div",{class:"mut"});if(!S.days.includes(day()))S.days.push(day());S.xp+=50;tally("exam",0);save();
   after.replaceChildren(el("div",{class:"card"},el("b",{},"Tick only what is really in your answer"),...list.map((x,i)=>el("label",{class:"tick"},boxes[i]," "+x))),
    btn("Check",()=>{const miss=list.filter((x,i)=>!boxes[i].checked);res.textContent=miss.length?"Now add these: "+miss.join("; "):"All covered. Ask a teacher to mark it, because a checklist cannot judge quality."},"main"),res)},"main");
- show(btn("← Back",()=>subject(s),"back"),el("h1",{},title),clock,el("div",{class:"row"},more,none),ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
+ show(btn("← Back",()=>subject(s,"exam"),"back"),el("h1",{},title),clock,el("div",{class:"row"},more,none),ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
+const whys=(s,topic)=>WHY.filter(w=>(!s||w.s===s)&&(!topic||w.topic===topic)&&!(S.off||{})[w.theme]);
+const whyGot=w=>(S.why||{})[w.id];
+function whyDeal(l,n){const k=w=>{const g=whyGot(w);return g?1+g.got/w.pts.length+g.n/10:0};return shuffle(l).map(w=>[k(w),w]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
+function whyRun(list,title,back,again){nav("#/play",title);let i=0,got=0,max=0;const next=()=>{
+ if(i>=list.length){show(el("h1",{},`${got} / ${max} marks`),el("div",{class:"card"},got===max?"Full marks. Try a longer exam question next.":"Questions where you missed points come back sooner."),again?btn("5 more",again,"main"):"",btn("Finish",back));return}
+ const w=list[i++],m=w.pts.length,key="w:"+w.id;S.draft=S.draft||{};const ta=el("textarea",{rows:String(Math.min(10,m+3)),placeholder:"Write it as you would in the exam"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
+ const after=el("div"),check=btn("Check my answer",()=>{if(ta.value.trim().length<15){after.replaceChildren(el("div",{class:"card no"},"Have a go first, even if you are unsure."));return}
+  ta.readOnly=true;check.remove();const boxes=w.pts.map(()=>el("input",{type:"checkbox"}));
+  after.replaceChildren(el("div",{class:"card"},el("b",{},"Tick each point that is in your answer"),...w.pts.map((p,j)=>el("label",{class:"tick"},boxes[j]," "+p[0].toUpperCase()+p.slice(1)+"."))),
+   el("div",{class:"card"},el("b",{},"This would lose marks: "),`"${w.weak}"`,el("div",{class:"mut"},"It is too vague, or gives no full reason.")),
+   btn("Save my marks",()=>{const g=boxes.filter(b=>b.checked).length;got+=g;max+=m;S.why=S.why||{};const o=S.why[w.id];S.why[w.id]={got:g,n:(o?.n||0)+1};delete S.draft[key];S.xp+=5+g*5;if(!S.days.includes(day()))S.days.push(day());tally("exam",0);save();next()},"main"))},"main");
+ show(btn("← Stop",back,"back"),el("div",{class:"mut"},`${w.topic} · ${i} of ${list.length}`),el("h3",{class:"q"},w.q),el("div",{class:"mut"},`${m} marks: aim for ${m} linked points. Use "because", "so" and "this means".`),ta,check,after)};next()}
+function papers(){clearInterval(timer);nav("#/papers","Past papers");const link=(h,t)=>el("a",{href:h,target:"_blank",rel:"noopener",class:"lnk"},t);
+ show(btn("← Home",home,"back"),el("h1",{},"Past papers and specifications"),el("div",{class:"card"},"These go to the exam boards' own free pages. Do a question on paper, then mark it with the real mark scheme."),
+ ...PAPERS.map(p=>el("div",{class:"card"},el("b",{},p[0]),el("div",{class:"mut"},p[1]),el("p",{},p[4]),el("div",{class:"row"},link(p[3],"Past papers and mark schemes"),link(p[2],"Specification")))))}
 
 const HER=false,REPORT_URL="https://script.google.com/macros/s/AKfycbzJTm9Rj3pqsJtd-OAflbZF0fGduNpzyC2HaRC_gjesbl4Xntiyw9xW-aoxUb_ZVQ/exec",KEY=HER?"gcseArcadeHer":"gcseArcade2",app=document.getElementById("app");
 let S={xp:0,best:{},box:{},mins:{},days:[],triple:false};
@@ -2512,11 +2764,11 @@ const btn=(t,f,c="")=>el("button",{class:c,onclick:f},t);
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.floor(Math.random()*i);[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
 const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
 const nav=(h,title)=>{if(!routing&&location.hash!==h)try{history.pushState(null,"",h)}catch(e){}document.title=title?title+" | GCSE Arcade":"GCSE Arcade";const cur=h.split("/")[1];
- document.getElementById("nav").replaceChildren(el("a",{href:"#/",class:"logo"},"GCSE Arcade"),...Object.keys(SUBJ).map(k=>{const a=el("a",{href:"#/"+k},k==="rs"?"RS":META[k][0]);if(k===cur)a.setAttribute("aria-current","page");return a}));const on=document.querySelector("[aria-current]");if(on)on.parentNode.scrollLeft=on.offsetLeft-120};
+ document.getElementById("nav").replaceChildren(el("a",{href:"#/",class:"logo"},"GCSE Arcade"),...Object.keys(SUBJ).map(k=>{const a=el("a",{href:"#/"+k},k==="rs"?"RS":META[k][0]);if(k===cur)a.setAttribute("aria-current","page");return a}),(()=>{const a=el("a",{href:"#/papers"},"Past papers");if(cur==="papers")a.setAttribute("aria-current","page");return a})());const on=document.querySelector("[aria-current]");if(on)on.parentNode.scrollLeft=on.offsetLeft-120};
 let routing=false;const enc=encodeURIComponent;
 function route(){clearInterval(timer);let p=["","",""];try{p=location.hash.slice(2).split("/").map(decodeURIComponent)}catch(e){}const [s,kind,...rest]=p,name=rest.join("/");routing=true;
  const t=kind==="topic"&&SUBJ[s]&&topics(s).find(t=>t.name===name),q=kind==="question"&&EXAM.find(q=>q[0]===s&&q[1]===name);
- if(t)lesson(t,s);else if(q)exam(q,s);else if(SUBJ[s])subject(s,kind==="exam"?"exam":"topics");else home();routing=false}
+ if(t)lesson(t,s);else if(q)exam(q,s);else if(SUBJ[s])subject(s,kind==="exam"?"exam":kind==="quiz"?"topics":"why");else if(s==="papers")papers();else home();routing=false}
 addEventListener("popstate",route);
 const SUBJ={maths:"Maths (Edexcel Foundation)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
 const allow=f=>!(f==="T"&&!S.triple);
@@ -2547,20 +2799,20 @@ const item=(label,side,f)=>el("button",{class:"item",onclick:f},el("span",{},lab
 function home(){clearInterval(timer);nav("#/");report();const d=due(),stat=(n,l)=>el("div",{},el("b",{},String(n)),l);
  show(el("h1",{},"What are you revising today?"),el("div",{class:"stats"},stat(streak(),"day streak"),stat(S.xp,"XP"),stat(Math.round(S.mins[day()]||0),"min today")),
  el("h2",{},"Today"),el("div",{class:"card"},el("b",{},d.length?`${d.length} questions to bring back`:"Nothing to review yet"),el("div",{class:"mut"},d.length?"Do these first.":"Pick a subject below. Anything you get wrong comes back here."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
- el("h2",{},"Subjects"),el("div",{class:"subs"},...Object.keys(SUBJ).map(k=>el("button",{class:"sub",style:`--c:${META[k][2]}`,onclick:()=>subject(k,"topics")},el("b",{},META[k][0]),el("span",{},META[k][1])))),
- el("h2",{},"2 minute blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))),HER&&REPORT_URL?el("p",{class:"mut"},"A weekly summary of your practice (minutes and scores) is emailed to your brother."):"")}
-let TAB="topics";
-function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]);if(!EXAM.some(q=>q[0]===s))TAB="topics";nav("#/"+s+(TAB==="exam"?"/exam":""),META[s][0]);
+ el("div",{class:"card"},el("b",{},"5 why questions"),el("div",{class:"mut"},"Written answers from all your subjects, like the real exams."),btn("Start",function go(){whyRun(whyDeal(whys(),5),"Mixed why questions",home,go)},"main")),el("h2",{},"Subjects"),el("div",{class:"subs"},...Object.keys(SUBJ).map(k=>el("button",{class:"sub",style:`--c:${META[k][2]}`,onclick:()=>subject(k,"why")},el("b",{},META[k][0]),el("span",{},META[k][1])))),
+ el("h2",{},"2 minute blitz (quick facts)"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))),HER&&REPORT_URL?el("p",{class:"mut"},"A weekly summary of your practice (minutes and scores) is emailed to your brother."):"")}
+let TAB="why";
+function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]);if(TAB==="exam"&&!EXAM.some(q=>q[0]===s))TAB="why";nav("#/"+s+(TAB==="topics"?"/quiz":TAB==="exam"?"/exam":""),META[s][0]);
  const themes=BANK.filter(b=>b[0]==="rs"&&b[1].startsWith("Theme")).map(b=>b[1]);let pick="";
  if(s==="rs"){pick=el("details",{},el("summary",{},"Choose her themes",el("span",{},`${themes.filter(n=>!(S.off||{})[n]).length} on`)),...themes.map(n=>item(n,(S.off||{})[n]?"Off":"On ✓",()=>{S.off=S.off||{};S.off[n]=!S.off[n];OPEN.pick=true;save();subject(s)})));pick.open=!!OPEN.pick;pick.ontoggle=()=>OPEN.pick=pick.open}
  show(btn("← Home",home,"back"),el("h1",{},META[s][0]),el("div",{class:"mut"},META[s][1]),
- EXAM.some(q=>q[0]===s)?el("div",{class:"tabs"},btn("Quizzes",()=>subject(s,"topics"),TAB==="topics"?"on":""),btn("Exam questions",()=>subject(s,"exam"),TAB==="exam"?"on":"")):el("div",{class:"tabs"}),
- TAB==="topics"?btn("Mixed test: 20 questions from every topic",function go(){run(deal(topics(s),20),META[s][0]+" mixed test",false,go)},"main"):"",...(TAB==="topics"?folds(s,"topics",topics(s),t=>t.name,t=>item(t.name.replace(/^(Language|Literature|Biology|Chemistry|Physics): /,""),seen(t),()=>lesson(t,s))):folds(s,"exam",qs,q=>q[1],q=>item(q[1].replace(/ \(\d+ marks\)$/,""),`${q[2]} marks`,()=>exam(q,s)))),pick)}
+ el("div",{class:"tabs"},btn("Why questions",()=>subject(s,"why"),TAB==="why"?"on":""),EXAM.some(q=>q[0]===s)?btn("Long answers",()=>subject(s,"exam"),TAB==="exam"?"on":""):"",btn("Quick quiz",()=>subject(s,"topics"),TAB==="topics"?"on":"")),
+ TAB==="why"?btn("Start: 5 why questions",function go(){whyRun(whyDeal(whys(s),5),META[s][0]+" why questions",()=>subject(s,"why"),go)},"main"):"",TAB==="topics"?btn("Mixed test: 20 questions from every topic",function go(){run(deal(topics(s),20),META[s][0]+" mixed test",false,go)},"main"):"",...(TAB==="topics"?folds(s,"topics",topics(s),t=>t.name,t=>item(t.name.replace(/^(Language|Literature|Biology|Chemistry|Physics): /,""),seen(t),()=>lesson(t,s))):TAB==="why"?[...new Set(whys(s).map(w=>w.topic))].map(t=>{const l=whys(s,t),d=l.filter(whyGot);return el("button",{class:"wt",onclick:()=>whyRun(whyDeal(l,5),t,()=>subject(s,"why"))},el("span",{},t),el("span",{class:"mut"},d.length?`${d.reduce((a,w)=>a+whyGot(w).got,0)}/${d.reduce((a,w)=>a+w.pts.length,0)} marks`:`${l.length} question${l.length===1?"":"s"}`))}):folds(s,"exam",qs,q=>q[1],q=>item(q[1].replace(/ \(\d+ marks\)$/,""),`${q[2]} marks`,()=>exam(q,s)))),pick)}
 // new questions first, then the ones she knows least
 function deal(ts,n){const r=ts.flatMap(t=>t.gen?Array.from({length:ts.length>1?1:n},()=>make(t)):t.qs.map((x,i)=>make(t,i)));if(ts.length===1&&ts[0].gen)return r;
  const k=c=>{const b=S.box[c.id];return ts.length>1?(b?.n>2?2:0)+Math.random():b?b.n+1:0};return shuffle(shuffle(r).map(c=>[k(c),c]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]))}
 function lesson(t,s){nav("#/"+s+"/topic/"+enc(t.name),t.name);const go=()=>run(deal([t],10),t.name,t.gen,go);
- show(btn("← Back",()=>subject(s),"back"),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"),el("p",{class:"mut"},t.gen?"New numbers every time, so it never runs out.":`${t.qs.length} questions, 10 at a time. New ones come first.`))}
+ show(btn("← Back",()=>subject(s,"topics"),"back"),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"),el("p",{class:"mut"},t.gen?"New numbers every time, so it never runs out.":`${t.qs.length} questions, 10 at a time. New ones come first.`))}
 function run(list,title,typed,again){nav("#/play",title);let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),again?btn(list.length>10?"Another mixed test":"10 more",again,"main"):"",btn("Home",home,again?"":"main"));return}
  const c=list[i++],fb=el("div"),box=el("div",{class:"grid"});let done=false;
  const answer=(v,node)=>{if(done)return;done=true;const norm=x=>x.replace(/\s/g,"").replace(/^(x=|£)/,""),num=x=>/^-?\d+(\.\d+)?$/.test(x)?String(+x):x;const ok=num(norm(v))===num(norm(c.a));if(ok)right++;mark(c.id,ok);node&&node.classList.add(ok?"ok":"no");

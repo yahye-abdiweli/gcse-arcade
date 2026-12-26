@@ -994,6 +994,600 @@ for(const [t,qn,l] of [
 ["P4 Radiation","Compare alpha, beta and gamma radiation, and explain which is best for use as a medical tracer.",["Alpha: helium nucleus, stopped by paper","Beta: electron, stopped by thin aluminium","Gamma: EM wave, reduced by thick lead or concrete","Alpha is the most ionising, gamma the least","Gamma passes out of the body to be detected","Short half-life so the dose is small"]],
 ["P5 Terminal velocity","Explain the motion of a skydiver from jumping to reaching terminal velocity.",["At first weight is the only large force","So they accelerate downwards","Air resistance increases with speed","Resultant force and acceleration decrease","Air resistance becomes equal to weight","Resultant force is zero so speed is constant"]]
 ])EXAM.push(["sci",t+" (6 marks)",6,8,"",qn,l]);
+const EXTRA=(s,start,rows)=>{const b=BANK.find(b=>b[0]===s&&b[1].startsWith(start)&&!b[5]);if(!b)throw Error("no topic "+start);b[4].push(...rows.trim().split("\n").map(r=>r.split("|")))};
+EXTRA("sci","B1 ",`
+Why does a muscle cell contain many mitochondria?|It needs a lot of energy to contract|It needs to make a lot of glucose|It has to store a lot of water|It divides more than other cells|Respiration in mitochondria releases energy.
+How is a red blood cell adapted to carry oxygen?|It has no nucleus, leaving more room for haemoglobin|It has a large nucleus to control oxygen levels|It has a tail so that it can swim to the lungs|It has a cell wall to stop it from bursting|Its biconcave shape also gives a large surface area.
+A root hair cell has a large surface area so it can|absorb more water and mineral ions|carry out more photosynthesis|make more chloroplasts|divide more quickly|Roots have no light, so no photosynthesis.
+Potato in a very concentrated sugar solution will|lose mass|gain mass|stay the same mass|dissolve completely|Water leaves the cells by osmosis.
+A potato piece goes from 5.0 g to 5.5 g. Percentage change?|10% increase|0.5% increase|9.1% increase|5% increase|0.5 / 5.0 x 100.
+Diffusion is faster when there is|a steeper concentration gradient|a lower temperature|a smaller surface area|a thicker membrane|Temperature and surface area also matter.
+What is one advantage of an electron microscope?|Higher magnification and resolution|It can be used to watch living cells|It is cheap and easy to carry|It shows cells in natural colour|You can see structures inside organelles.
+Chromosomes line up at the centre of the cell during|mitosis|diffusion|osmosis|respiration|They are then pulled to opposite ends.
+Before a cell divides, its DNA is|copied|halved|destroyed|turned into protein|So each new cell gets a full set.
+Which is a concern about using embryonic stem cells?|The embryo is destroyed|They cannot differentiate|They only make plant tissue|They never divide|Some people object for ethical or religious reasons.
+Meristem tissue in plants is useful because it can|make clones quickly and cheaply|absorb carbon dioxide at night|kill disease in the soil|store glucose as fat|It differentiates throughout the plant's life.`);
+EXTRA("sci","B2 ",`
+What happens to an enzyme well above its optimum temperature?|Its active site changes shape|It is used up by the reaction|It becomes a different substrate|Its active site gets faster|It is denatured, so the substrate no longer fits.
+Proteases turn proteins into|amino acids|fatty acids|simple sugars|glycerol|They work in the stomach and small intestine.
+Where is bile made?|Liver|Gall bladder|Pancreas|Stomach|It is stored in the gall bladder.
+Why do veins have valves?|To stop blood flowing backwards|To increase the blood pressure|To let oxygen pass into tissues|To pump blood to the lungs|Blood in veins is at low pressure.
+Capillary walls are one cell thick so that|substances diffuse across quickly|blood pressure stays very high|blood cannot leak backwards|they can pump blood along|A short diffusion distance.
+Which chamber pumps blood to the body?|Left ventricle|Right ventricle|Left atrium|Right atrium|It has the thickest wall.
+Coronary heart disease happens when|fatty material narrows the coronary arteries|the lungs fill up with too much air|the heart's valves are made of plastic|red blood cells become too large|Less oxygen reaches the heart muscle.
+Statins are drugs that|lower blood cholesterol|widen arteries with a wire mesh|replace damaged valves|raise blood pressure|This slows the build-up of fatty material.
+Which part of blood helps it to clot?|Platelets|Plasma|Red blood cells|White blood cells|They are fragments of cells.
+A tumour that spreads to other parts of the body is|malignant|benign|dormant|infectious|Benign tumours stay in one place.
+Guard cells control|the opening of stomata|the flow of sugar in phloem|the growth of roots|the making of chlorophyll|This controls gas exchange and water loss.
+Xylem is made of|hollow dead tubes strengthened by lignin|living cells joined by end plates with pores|guard cells found around the stomata|loosely packed cells with air spaces|It carries water and mineral ions upwards.`);
+EXTRA("sci","B3 ",`
+How do bacteria make us feel ill?|By producing toxins|By living inside our cell nuclei|By using up our chromosomes|By turning into viruses|Toxins damage tissues.
+Why don't antibiotics cure a cold?|Colds are caused by viruses|Colds are caused by fungi|The dose is always too small|Colds only last for an hour|Antibiotics only kill bacteria.
+How is malaria spread between people?|By mosquitoes|By dirty water|By coughing|By touching surfaces|Mosquitoes are vectors.
+Which would help reduce the spread of malaria?|Sleeping under mosquito nets|Washing raw chicken well|Taking antibiotics every day|Wearing gloves when gardening|Stopping mosquitoes breeding also helps.
+HIV attacks|the body's immune cells|red blood cells only|the lining of the stomach|muscle fibres in the heart|Untreated, it can lead to AIDS.
+Tobacco mosaic virus slows plant growth because|less photosynthesis takes place|the roots grow far too quickly|the plant takes in too much light|it eats the flowers of the plant|Discoloured patches have less chlorophyll.
+Stomach acid protects us by|killing pathogens in food|trapping pathogens in mucus|making antibodies|sealing cuts in the skin|Mucus and cilia work in the airways.
+Antibodies are|specific to one antigen|the same for every pathogen|made by red blood cells|used to digest food|That is why immunity is to one disease.
+Herd immunity means|unvaccinated people are less likely to catch the disease|every person in the group must have had the vaccine|animals pass their immunity on to humans|only farm animals need to be vaccinated|The pathogen cannot spread easily.
+Aspirin was developed from|willow|foxgloves|mould|seaweed|Digitalis comes from foxgloves.
+Penicillin was discovered by|Alexander Fleming|Charles Darwin|Gregor Mendel|Louis Pasteur|It came from Penicillium mould.
+Why finish a full course of antibiotics?|To kill all the bacteria so none survive|To help the body to make more bacteria|To stop viruses from becoming resistant|To make the next infection much milder|Survivors could be resistant and reproduce.`);
+EXTRA("sci","B4 ",`
+Which is the word equation for photosynthesis?|Carbon dioxide + water -> glucose + oxygen|Glucose + oxygen -> carbon dioxide + water|Carbon dioxide + oxygen -> glucose + water|Glucose + water -> carbon dioxide + oxygen|Light energy is transferred to chloroplasts.
+A plant stores glucose as|starch|cellulose|protein|nitrate|Starch is insoluble, so it does not affect osmosis.
+Plants use glucose and nitrate ions to make|amino acids|fats|starch|cellulose|Amino acids build proteins.
+Glucose is turned into cellulose to|strengthen cell walls|store energy in seeds|absorb light energy|carry oxygen in cells|Seeds store fats and oils.
+A graph of photosynthesis against light levels off because|another factor is now limiting the rate|all of the plant's cells have died|the light has become far too dim|the plant has run out of chlorophyll|For example, carbon dioxide or temperature.
+Lamp distance changes from 10 cm to 30 cm. Light intensity becomes|one ninth|one third|three times bigger|one sixth|Inverse square law: 3 squared is 9.
+Why does breathing rate rise in exercise?|Muscles need more oxygen for respiration|Muscles need less oxygen for respiration|The lungs need more carbon dioxide|The blood needs to be cooled down|More carbon dioxide must also be removed.
+Compared with aerobic, anaerobic respiration releases|much less energy|much more energy|the same energy|no energy|Glucose is not fully broken down.
+Oxygen debt is|the oxygen needed to react with lactic acid after exercise|the oxygen that is missing from air at the top of mountains|the oxygen given out by plants during a night|the oxygen left in the lungs after breathing out|That is why you keep breathing hard.
+Metabolism is|the sum of all reactions in a cell or body|the movement of water into a cell|the breakdown of food in the mouth only|the rate at which the heart beats|It includes making and breaking molecules.
+Why does very high temperature slow photosynthesis?|Enzymes denature|Light becomes weaker|Chlorophyll is made faster|Carbon dioxide freezes|Photosynthesis is controlled by enzymes.`);
+EXTRA("sci","B5 ",`
+Homeostasis means|keeping internal conditions constant|making the body as warm as possible|moving towards light or water|passing genes to offspring|Conditions stay near the optimum for enzymes.
+Why are reflex actions fast?|They do not involve the conscious part of the brain|They use hormones instead of nerves to act|They miss out every one of the synapses|They only ever happen when you are asleep|This protects the body from harm.
+At a synapse, the signal crosses the gap as|a chemical|an electric spark|a sound wave|a red blood cell|It diffuses across and starts a new impulse.
+Compared with nerves, hormones act|more slowly but for longer|more quickly but for less time|more quickly and for longer|at the same speed|They travel in the blood.
+Which gland is called the master gland?|Pituitary|Thyroid|Adrenal|Pancreas|Its hormones act on other glands.
+Type 2 diabetes is often first treated with|diet and exercise changes|a full kidney transplant|a course of antibiotics|daily doses of adrenaline|Body cells no longer respond well to insulin.
+Which is a risk factor for Type 2 diabetes?|Obesity|Eating plenty of fibre|Playing sport|Being vaccinated|It is a strong link shown by data.
+Which gland releases insulin?|Pancreas|Thyroid|Pituitary|Ovary|It also releases glucagon.
+FSH causes|an egg to mature in the ovary|the uterus lining to break down|sperm to be made in the uterus|the egg to be released on day 28|It also stimulates oestrogen.
+How do pills with oestrogen and progesterone prevent pregnancy?|They inhibit FSH so no eggs mature|They kill all of the sperm cells|They raise LH so eggs come early|They block the tube to the uterus|No egg matures.
+Which method also protects against STIs?|Condom|Contraceptive pill|Implant|Vasectomy|It is a barrier method.
+Thyroxine affects|metabolic rate|blood clotting|egg release|bile production|Controlled by negative feedback.
+A ruler drop falls 20 cm for one person and 12 cm for another. Who reacted faster?|The one at 12 cm|The one at 20 cm|They were the same|It cannot be known|A shorter drop means a shorter time.`);
+EXTRA("sci","B6 ",`
+Which shows asexual reproduction?|One parent and identical offspring|Two parents and identical offspring|Two parents and varied offspring|Gametes joining at fertilisation|It uses mitosis only.
+A human egg cell has how many chromosomes?|23|46|92|22|Half the number in body cells.
+Genotype means|the alleles an organism has|how an organism looks|the number of cells|the group it belongs to|Phenotype is what you see.
+Heterozygous means having|two different alleles|two identical alleles|only one chromosome|no recessive alleles|For example, Bb.
+A person is Bb and the other parent is bb. Chance of a bb child?|50%|25%|75%|100%|Half the offspring get b from each parent.
+Two carriers of cystic fibrosis have a child. Chance the child has it?|25%|50%|75%|0%|Ff x Ff gives 1 in 4 ff.
+Polydactyly is caused by a dominant allele. This means|one copy is enough to have it|two copies are needed to have it|only boys are able to have it|it always skips a generation|Extra fingers or toes.
+The genome is|all the genetic material of an organism|one gene that controls eye colour|a pair of matching chromosomes|the proteins found in a cell|Studying it helps find disease-linked genes.
+Which is an example of variation caused only by the environment?|A scar|Blood group|Natural eye colour|Sex|Many features are caused by both.
+Fossils can form when|parts of an organism do not decay|an organism is eaten straight away|rocks melt and cool very quickly|an animal moves to a new habitat|For example, no oxygen or too cold.
+Why is the fossil record incomplete?|Many early organisms were soft-bodied|All fossils are the same age|Fossils only ever form in cold ice|Nobody has ever looked for them|Others were destroyed by geological activity.
+Which name is written in the binomial system?|Homo sapiens|Mammalia Primate|Animal Kingdom|Human being|Genus then species.
+The three-domain system was developed by|Carl Woese|Carl Linnaeus|Charles Darwin|Gregor Mendel|Archaea, Bacteria, Eukaryota.
+One concern about GM crops is|possible effects on wild flowers and insects|that they always give a smaller yield|that they cannot ever be grown outdoors|that they need no water or light to grow|Benefits include bigger yields and pest resistance.`);
+EXTRA("sci","B7 ",`
+An ecosystem is|living organisms interacting with non-living parts|all the animals of one species in one place|a chain showing what eats what|the number of species on Earth|Community plus abiotic factors.
+Plants compete for|light, water, space and mineral ions|food, mates and territory|oxygen, meat and shelter|glucose, starch and mates|Animals compete for food, mates and territory.
+If a disease kills most rabbits, the fox population will probably|fall, as there is less food|rise, as there is more space|stay the same, as foxes adapt|become producers instead|Interdependence.
+Which is a biotic factor?|A new predator|Soil pH|Light intensity|Wind speed|Biotic means living.
+A cactus has spines instead of leaves to|reduce water loss|absorb more light|attract insects|store more starch|This is a structural adaptation.
+Organisms living in extreme conditions are|extremophiles|producers|decomposers|parasites|For example, bacteria in deep sea vents.
+10 quadrats of 1 m2 hold 50 daisies in total. The field is 200 m2. Estimated daisies?|1000|500|10000|250|Mean 5 per m2 x 200.
+Why are quadrats placed at random?|To avoid bias|To save time|To find the most plants|To avoid counting insects|Random coordinates are best.
+How does carbon in dead organisms return to the air?|Microorganisms respire as they decay them|Plants photosynthesise as they grow|The dead bodies turn into oxygen gas|Rain washes the carbon up to the sky|Respiration releases carbon dioxide.
+Evaporation from the sea is followed by|condensation into clouds|percolation into rocks|transpiration by plants|run-off into rivers|Then precipitation.
+Which would increase biodiversity?|Replanting hedgerows|Growing only one crop|Clearing a forest|Draining a peat bog|Hedgerows provide habitats.
+Deforestation raises carbon dioxide levels because|there are fewer trees to absorb it|trees only release it at night|soil takes in far more of it|animals stop respiring|Burning the trees also releases it.`);
+EXTRA("sci","C1 ",`
+An atom has 17 protons, 18 neutrons and 17 electrons. Mass number?|35|17|34|52|Protons plus neutrons.
+Which particles are in the nucleus?|Protons and neutrons|Protons and electrons|Neutrons and electrons|Electrons only|Electrons are in shells.
+Magnesium has electron structure 2,8,2. Which group is it in?|Group 2|Group 8|Group 3|Group 1|Outer electrons give the group.
+Chlorine is 75% Cl-35 and 25% Cl-37. Relative atomic mass?|35.5|36|35|72|(75 x 35 + 25 x 37) / 100.
+In the alpha scattering experiment, most particles passed through because|atoms are mostly empty space|atoms have no nucleus at all|the gold foil was full of holes|alpha particles have no mass|A few bounced back from the dense nucleus.
+Who suggested electrons orbit at set distances?|Bohr|Chadwick|Mendeleev|Rutherford|Chadwick found the neutron.
+Mendeleev left gaps in his table for|undiscovered elements|gases only|elements that were too rare|heavier isotopes|His predictions were later proved right.
+Potassium reacts more violently than sodium because|its outer electron is further from the nucleus|its outer electron is closer to the nucleus|it has more electrons in its outer shell|it has fewer electron shells|The outer electron is lost more easily.
+Lithium reacts with water to make|lithium hydroxide and hydrogen|lithium oxide and oxygen|lithium chloride and water|lithium hydroxide and oxygen|The solution is alkaline.
+Chlorine is added to potassium bromide solution. What happens?|Bromine is displaced and it turns orange|Nothing, as chlorine is less reactive|Potassium metal falls to the bottom|Hydrogen gas bubbles off quickly|Chlorine is more reactive than bromine.
+Going down Group 0, boiling point|increases|decreases|stays the same|falls to zero|Stronger forces between larger atoms.
+Which separates two liquids with different boiling points?|Fractional distillation|Filtration|Crystallisation|Chromatography|Filtration separates an insoluble solid.`);
+EXTRA("sci","C2 ",`
+Ionic bonds form when|electrons are transferred|electrons are shared|protons are transferred|neutrons are shared|Metal to non-metal.
+Sodium oxide contains Na+ and O2-. Its formula is|Na2O|NaO|NaO2|Na2O2|Two + charges balance one 2-.
+How many covalent bonds are in a nitrogen molecule, N2?|Three|Two|One|Four|Each atom shares three electrons.
+Ionic compounds have high melting points because|strong attraction between ions takes a lot of energy to break|weak forces between molecules take little energy to break|free electrons carry heat through the solid very quickly|layers of atoms can slide over each other when heated|Giant ionic lattice.
+Metals conduct electricity because of|delocalised electrons|moving metal ions|shared pairs of electrons|gaps between atoms|They carry charge through the structure.
+Pure metals can be bent because|layers of atoms can slide|the atoms are joined by covalent bonds|there are no forces in them|the electrons are fixed|Alloys distort the layers.
+Graphite is used as a lubricant because|its layers slide over each other|its atoms each form four bonds|it has a low melting point|it is a liquid at room temperature|Weak forces between layers.
+Which substance has a giant covalent structure?|Silicon dioxide|Water|Carbon dioxide|Sodium chloride|It has a very high melting point.
+Buckminsterfullerene has the formula|C60|C70H|CO60|C6|It is a hollow sphere.
+Carbon nanotubes are useful because they|have a high tensile strength|dissolve easily in water|melt at a low temperature|cannot conduct electricity|They also conduct.
+Polymers are solids at room temperature because|forces between the large molecules are fairly strong|they are made of ions in a regular lattice|they contain only two atoms per molecule|the bonds between atoms are weak|Long chains attract more.
+A substance melts at -7 °C and boils at 59 °C. At 20 °C it is|a liquid|a solid|a gas|a plasma|20 is between the two.`);
+EXTRA("sci","C3 ",`
+Balance: Mg + O2 -> MgO|2Mg + O2 -> 2MgO|Mg + O2 -> MgO2|Mg + 2O2 -> 2MgO|2Mg + 2O2 -> MgO|Count atoms on each side.
+Balance: CH4 + O2 -> CO2 + H2O|CH4 + 2O2 -> CO2 + 2H2O|CH4 + O2 -> CO2 + 2H2O|2CH4 + O2 -> CO2 + H2O|CH4 + 3O2 -> CO2 + 2H2O|Four oxygen atoms each side.
+Mr of Ca(OH)2? (Ca 40, O 16, H 1)|74|57|58|73|40 + 2 x 17.
+Mr of Al2(SO4)3? (Al 27, S 32, O 16)|342|150|294|123|54 + 3 x 96.
+10 g of A reacts fully with 6 g of B. Mass of product?|16 g|4 g|60 g|10 g|Conservation of mass.
+A metal gains mass when heated in air because|oxygen atoms are added to it|the heat itself has mass|the metal atoms get larger|a gas is given off|It forms a metal oxide.
+Which has the most moles?|4 g of He (Ar 4)|16 g of O2 (Mr 32)|22 g of CO2 (Mr 44)|9 g of H2O (Mr 18)|1 mol against 0.5 mol each.
+How many atoms are in one molecule of H2SO4?|7|3|6|8|2 + 1 + 4.
+Which gives a more concentrated solution?|Same mass in less water|Same mass in more water|Less mass in the same water|Less mass in more water|Concentration = mass / volume.
+0.2 mol of Mg reacts with 0.2 mol of O2 (2Mg + O2 -> 2MgO). Which is limiting?|Magnesium|Oxygen|Magnesium oxide|Neither|0.2 mol of Mg only needs 0.1 mol of O2.
+Percentage by mass of nitrogen in NH3? (N 14, H 1)|82%|14%|25%|18%|14 / 17 x 100.`);
+EXTRA("sci","C4 ",`
+Oxidation can mean|gain of oxygen|loss of oxygen|gain of electrons|loss of protons|It is also loss of electrons.
+Zinc is added to copper sulfate solution. You would see|a brown solid and the blue colour fading|bubbles of oxygen and a blue solid|no change, as zinc is less reactive|a white solid and the liquid turning red|Zinc displaces copper.
+Which metal can be found as the metal itself in the Earth?|Gold|Sodium|Iron|Aluminium|It is unreactive.
+Why isn't aluminium extracted with carbon?|It is more reactive than carbon|It is less reactive than carbon|It has no ore|It melts too easily|So electrolysis is used.
+Hydrochloric acid and sodium hydroxide make|sodium chloride and water|sodium chloride and hydrogen|sodium oxide and chlorine|sodium sulfate and water|Neutralisation.
+To make zinc sulfate you could react zinc oxide with|sulfuric acid|hydrochloric acid|nitric acid|sodium sulfate|Sulfuric acid makes sulfates.
+When making a salt from an insoluble base, why add excess base?|To use up all of the acid|To make the acid stronger|To speed up the filtering|To make the crystals larger|The extra is filtered off.
+A solution of pH 2 is|acidic|neutral|alkaline|a pure salt|Below 7 is acidic.
+Alkalis contain which ions?|OH-|H+|Cl-|Na-|Hydroxide ions.
+Electrolysis of copper chloride solution gives at the cathode|copper|chlorine|hydrogen|oxygen|Copper is less reactive than hydrogen.
+At the anode, sulfate solutions give|oxygen|sulfur|hydrogen|sulfur dioxide|Halide ions would give the halogen instead.
+Why must the carbon anode be replaced when making aluminium?|It reacts with oxygen to form carbon dioxide|It dissolves in the cryolite over time|It turns into aluminium metal|It melts at the cell temperature|It burns away.`);
+EXTRA("sci","C5 ",`
+A reaction goes from 21 °C to 34 °C. It is|exothermic|endothermic|neither|at equilibrium|Energy goes to the surroundings.
+Which uses an endothermic reaction?|Some sports injury cold packs|Hand warmers|Self-heating cans|Burning fuel|They take in heat.
+Making bonds|releases energy|takes in energy|needs a catalyst|has no energy change|Breaking takes in energy.
+On a reaction profile, activation energy is measured from|reactants up to the peak|products up to the peak|reactants to products|zero up to the products|The overall change is reactants to products.
+In an endothermic profile, the products are|higher than the reactants|lower than the reactants|level with the reactants|at the very top of the peak|They have taken in energy.
+Bonds broken take 1200 kJ, bonds made release 1000 kJ. The reaction is|endothermic, +200 kJ|exothermic, -200 kJ|endothermic, +2200 kJ|exothermic, -2200 kJ|More energy in than out.
+H-H 436, Cl-Cl 243, H-Cl 432 kJ/mol. Energy change for H2 + Cl2 -> 2HCl?|-185 kJ/mol|+185 kJ/mol|+247 kJ/mol|-1543 kJ/mol|679 in, 864 out.
+Why use a polystyrene cup when measuring temperature change?|It is a good insulator|It is a good conductor|It speeds up the reaction|It reacts with acid|It reduces heat loss.
+Adding a lid to the cup makes the result|more accurate, less heat escapes|less accurate, more heat escapes|exactly correct every time|more random|Some heat is still lost.
+Which is endothermic?|Thermal decomposition|Neutralisation|Oxidation of iron|Combustion|It needs continuous heating.`);
+EXTRA("sci","C6 Rate",`
+Doubling the concentration usually speeds up a reaction because|there are more particles in the same volume|each particle has twice as much energy|the activation energy becomes half as big|the particles become much smaller|So collisions are more frequent.
+Raising the pressure of reacting gases|makes collisions more frequent|makes collisions less frequent|lowers the activation energy|has no effect on the rate|Particles are closer together.
+On a graph of gas volume against time, a steeper line means|a faster rate|a slower rate|less gas in total|the reaction has ended|A flat line means it has stopped.
+The line on a rate graph goes flat because|a reactant has been used up|the catalyst has been used up|the temperature has reached zero|the product has disappeared|No more product forms.
+Same amounts, but powder instead of lumps. The final volume of gas is|the same|larger|smaller|zero|Only the rate changes.
+48 cm3 of gas in 60 s. Mean rate?|0.8 cm3/s|1.25 cm3/s|2880 cm3/s|12 cm3/s|48 / 60.
+In the disappearing cross practical, sodium thiosulfate and acid make|a cloudy yellow precipitate|a clear blue solution|a loud popping gas|a brown metal coating|Solid sulfur hides the cross.
+Which is a catalyst in living things?|An enzyme|A hormone|Glucose|Oxygen|Biological catalyst.
+At the start of a reaction the rate is highest because|the concentration of reactants is highest|the products slow the particles down|the activation energy is at its lowest|the temperature is always highest then|It falls as reactants are used.
+The symbol for a reversible reaction shows|arrows in both directions|a single thick arrow|an equals sign|a plus sign in a circle|Products can react to make reactants again.
+If the forward reaction is exothermic, the reverse is|endothermic by the same amount|exothermic by the same amount|endothermic by half as much|neither one nor the other|Energy is conserved.`);
+EXTRA("sci","C7 ",`
+General formula of alkanes|CnH2n+2|CnH2n|CnHn|CnH2n-2|Alkenes are CnH2n.
+Formula of butane|C4H10|C4H8|C3H8|C5H12|2 x 4 + 2 = 10.
+Crude oil is|a mixture of mostly hydrocarbons|a single pure compound|a mixture of metals and salts|an element found in rocks|Formed from ancient plankton.
+A hydrocarbon contains|hydrogen and carbon only|hydrogen, carbon and oxygen|carbon and oxygen only|hydrogen and water only|'Only' earns the mark.
+In a fractionating column, the bottom is|the hottest part|the coldest part|the same as the top|always at 0 °C|Long chains condense lower down.
+Short-chain hydrocarbons leave the column|near the top|at the bottom|only as solids|before heating|They have low boiling points.
+Why is cracking useful?|Short-chain fuels are in higher demand|Long-chain fuels are in higher demand|It removes the need for crude oil|It makes carbon dioxide for plants|It also makes alkenes for polymers.
+Catalytic cracking uses|high temperature and a catalyst|low temperature and high light|water and an electric current|steam at room temperature|Steam cracking uses steam and high temperature.
+C10H22 -> C8H18 + ?|C2H4|C2H6|C2H2|CH4|Atoms must balance.
+Alkenes are more reactive than alkanes because they have|a double carbon bond|more hydrogen atoms|no carbon atoms|an extra metal atom|They decolourise bromine water.
+Incomplete combustion can produce|carbon monoxide and soot|oxygen and hydrogen|only carbon dioxide|sulfur and nitrogen|Not enough oxygen.
+Balance: C3H8 + ?O2 -> 3CO2 + 4H2O|5|7|10|3|6 + 4 = 10 oxygen atoms.`);
+EXTRA("sci","C8 ",`
+In chemistry, a pure substance is|a single element or compound|anything with nothing harmful added|any natural liquid|a mixture that is clean|Not the everyday meaning of pure.
+A sample melts between 48 °C and 53 °C. It is|impure|pure|an element|a gas|Pure substances have a sharp melting point.
+Which is a formulation?|Paint|Pure gold|Distilled water|Oxygen|Medicines and alloys are others.
+In paper chromatography, the start line is drawn in|pencil|ink|felt tip|food dye|Pencil does not dissolve.
+Why must the solvent start below the spots?|So the spots do not dissolve into the solvent|So the paper stays completely dry|So the spots move down and not up|So the solvent evaporates at once|They would wash off the paper.
+A food colouring gives three spots. It contains|at least three dyes|exactly one dye|no dyes|only pure water|Two dyes could overlap.
+Rf is 0.4 and the solvent moved 10 cm. How far did the spot move?|4 cm|25 cm|0.04 cm|6 cm|0.4 x 10.
+A substance with a higher Rf|is more attracted to the solvent|is more attracted to the paper|is always heavier|never leaves the start line|It travels further.
+The mobile phase in paper chromatography is|the solvent|the paper|the pencil line|the beaker|The paper is the stationary phase.
+An Rf value can never be|greater than 1|less than 1|a decimal|used to identify a dye|A spot cannot pass the solvent front.`);
+EXTRA("sci","C9 ",`
+The early atmosphere was probably mostly|carbon dioxide|oxygen|argon|helium|Released by volcanoes.
+Oceans formed when|water vapour cooled and condensed|ice from space melted on the Moon|oxygen turned directly into water|plants released all their water|As the Earth cooled.
+How long has the atmosphere been much like today's?|About 200 million years|About 2000 years|About 4.6 billion years|About 200 years|Proportions have been fairly stable.
+Which activity adds most methane?|Farming cattle|Driving electric cars|Planting trees|Using solar panels|Landfill also adds it.
+A carbon footprint is|the total greenhouse gases released over a full life cycle|the area of land needed to grow enough trees|the amount of carbon in the human body|the weight of coal burnt in one power station|Measured as carbon dioxide equivalent.
+Which would reduce someone's carbon footprint?|Using public transport more|Flying more often|Leaving lights on|Eating more beef|Less fossil fuel burnt per person.
+Why is climate hard to model?|It is a very complex system|Nobody has recorded temperatures|Carbon dioxide cannot be measured|The climate never changes|This can lead to simplified or biased reports.
+Possible effect of climate change|Rising sea levels|Fewer extreme storms|Growth of polar ice|A thicker ozone layer|From melting ice and warming water.
+Particulates (soot) can cause|breathing problems and global dimming|acid rain and brighter skies|stronger bones and teeth|a rise in oxygen levels|They reflect sunlight.
+Sulfur dioxide comes from|sulfur impurities in fuels burning|nitrogen in air reacting with water|plants respiring at night|the breakdown of ozone|Nitrogen oxides form at high engine temperatures.`);
+EXTRA("sci","C10 ",`
+A finite resource is one that|is used faster than it can be replaced|can be replaced as fast as it is used|will always be free to use|only comes from living things|For example, crude oil.
+Which is a renewable resource?|Wood|Copper ore|Natural gas|Limestone|Trees can be regrown.
+Sustainable development means|meeting today's needs without harming future generations' needs|using all resources now to grow the economy quickly|stopping the use of all technology and energy|only using materials that were made by hand|A key definition.
+Ways to sterilise water include|chlorine, ozone and ultraviolet light|filtering, boiling and freezing dye|sand, gravel and salt|cracking, burning and heating|These kill microbes.
+Desalination can use|distillation or reverse osmosis|filtration through sand|chlorine gas only|crude oil|It removes salt from sea water.
+To test if water is pure, you could|check it boils at exactly 100 °C|see if it looks clear|add salt to it|smell it|Pure water also has pH 7 and leaves no solid.
+Bioleaching uses|bacteria to produce solutions of metal compounds|plants that take in metals through their roots|carbon to reduce metal oxides|large magnets to lift out ores|Copper is then displaced or electrolysed.
+An advantage of phytomining is|it works with low-grade ores|it takes only a few minutes|it needs no plants|it needs a large deep quarry|But it is slow.
+Recycling aluminium is better than extracting it because it|uses far less energy|makes a purer ore|needs more electricity|uses more cryolite|It also saves ore and reduces quarrying.
+Waste sludge from sewage is broken down by|anaerobic digestion|electrolysis|fractional distillation|chlorination|It gives biogas that can be used as fuel.
+A company's life cycle assessment might be misleading if|it leaves out some negative data|it includes every stage|it is checked by others|it uses clear units|Selective data can support advertising.`);
+EXTRA("sci","P1 ",`
+A falling ball: the main energy transfer is|gravitational potential to kinetic|kinetic to chemical|elastic to nuclear|thermal to gravitational potential|Some goes to thermal by air resistance.
+Speed doubles. Kinetic energy becomes|four times bigger|twice as big|half as big|eight times bigger|Speed is squared.
+A spring (k = 200 N/m) stretches 0.1 m. Energy stored?|1 J|20 J|2 J|10 J|0.5 x 200 x 0.1^2.
+A 2000 W heater runs for 60 s. Energy transferred?|120,000 J|33 J|2060 J|12,000 J|E = P x t.
+Which has greater power?|Doing the same work in less time|Doing the same work in more time|Doing less work in the same time|Doing no work|Power is the rate of energy transfer.
+Material with a high specific heat capacity|warms up slowly|warms up very quickly|cannot store energy|always melts early|It needs more energy per degree.
+Lubricating a machine|reduces energy wasted by friction|creates extra energy|increases the friction|stops all energy transfers|It improves efficiency.
+A wall loses heat more slowly if it is|thick with low thermal conductivity|thin with low thermal conductivity|thick with high thermal conductivity|thin with high thermal conductivity|Both thickness and material matter.
+A problem with wind power is|output depends on the weather|it releases lots of carbon dioxide|the fuel is expensive to buy|it will soon run out|It is unreliable, not non-renewable.
+Nuclear power|makes no carbon dioxide when generating|is a renewable resource|can be switched on in seconds|leaves no dangerous waste|But the waste is radioactive for a long time.
+Total input 500 J, wasted 150 J. Efficiency?|70%|30%|350%|77%|350 / 500.
+Energy cannot be|created or destroyed|stored or transferred|dissipated|measured|Conservation of energy.`);
+EXTRA("sci","P2 ",`
+An ammeter is connected|in series|in parallel|across the battery only|to the earth wire|A voltmeter goes in parallel.
+Two resistors of 4 ohms and 6 ohms in series. Total?|10 ohms|2.4 ohms|24 ohms|5 ohms|Add them in series.
+12 V across two identical lamps in series. Voltage across each?|6 V|12 V|24 V|0 V|It is shared.
+In a parallel circuit, each branch has|the same potential difference|the same current always|no resistance|half the potential difference|The current splits between branches.
+The I-V graph of a resistor at constant temperature is|a straight line through the origin|an S-shaped curve|a flat line|a circle|Ohmic conductor.
+A diode|lets current flow in one direction only|has the same resistance both ways|stores electrical charge|makes light brighter|Very high resistance in reverse.
+An LDR's resistance falls when|light gets brighter|light gets dimmer|it gets colder|the voltage is zero|Used in automatic lights.
+The live wire is|brown|blue|green and yellow|black|It is at about 230 V.
+The earth wire is there to|stop the case becoming live|complete the normal circuit|carry current all the time|increase the voltage|It only carries current in a fault.
+2 A flows through a 12 V lamp. Power?|24 W|6 W|14 W|48 W|P = IV.
+A step-up transformer|raises potential difference and lowers current|lowers potential difference and raises current|raises both of them|lowers both of them|Less current means less heating in cables.
+Moving 5 C through 12 V transfers|60 J|2.4 J|17 J|600 J|E = QV.
+Direct current (d.c.)|flows in one direction|changes direction 50 times a second|only flows in the mains|has no potential difference|Batteries supply d.c.`);
+EXTRA("sci","P3 ",`
+Which state has particles close together but able to move past each other?|Liquid|Solid|Gas|Crystal|Gas particles are far apart.
+Density equals|mass / volume|volume / mass|mass x volume|weight / area|kg/m3 or g/cm3.
+A block is 2 cm x 3 cm x 5 cm with mass 60 g. Density?|2 g/cm3|0.5 g/cm3|6 g/cm3|1800 g/cm3|60 / 30.
+How do you find the volume of a stone?|Displacement of water in a eureka can|Weighing it on a balance|Measuring its length with a ruler|Heating it until it melts|Collect and measure the water.
+Internal energy is|the total kinetic and potential energy of the particles|only the kinetic energy of the whole object|the energy used to lift the object|the energy lost by the object|Heating raises it.
+While water boils, the energy supplied|increases the particles' potential energy|increases the temperature|destroys some particles|makes the particles heavier|So temperature stays the same.
+Energy to melt 2 kg of ice (L = 334,000 J/kg)?|668,000 J|167,000 J|334,000 J|334,002 J|E = mL.
+Latent heat of vaporisation is for|liquid to gas|solid to liquid|solid to solid|liquid to solid|Fusion is for solid and liquid.
+Gas pressure is caused by|particles hitting the container walls|particles sticking together|the weight of the lid|particles standing still|More frequent, harder hits mean more pressure.
+On a heating curve, flat sections show|a change of state|no energy being supplied|the substance cooling|a mistake in the results|Melting or boiling.
+Mass during a change of state is|conserved|increased|decreased|zero|The number of particles does not change.
+Temperature of a gas is linked to particles' average|kinetic energy|size|mass|number|Hotter means faster.`);
+EXTRA("sci","P4 ",`
+Which is stopped by a few mm of aluminium?|Beta|Alpha|Gamma|Neutrons|Alpha is stopped by paper.
+In beta decay, the atomic number|goes up by 1|goes down by 2|stays the same|goes down by 4|A neutron turns into a proton.
+Alpha decay of radium (atomic number 88) gives atomic number|86|84|88|89|It loses two protons.
+Gamma emission changes the nucleus's mass by|nothing|4|1|2|It is an electromagnetic wave.
+Half-life is the time for|half the unstable nuclei to decay|all the nuclei to decay|the mass to become zero|half of the sample to be used|Also the time for count rate to halve.
+Count falls from 640 to 80 in 12 hours. Half-life?|4 hours|3 hours|6 hours|1.5 hours|Three halvings.
+Radioactive decay is|random|caused by heating|faster under pressure|easy to predict for one nucleus|You cannot say which nucleus is next.
+Activity is measured in|becquerels|sieverts|joules|coulombs|Decays per second.
+Irradiation means|being exposed to radiation from a source|having radioactive dust on your skin|becoming a source of radiation yourself|swallowing a radioactive isotope|The object does not become radioactive.
+To reduce irradiation risk you could|keep away and use shielding|stay longer near the source|take off your gloves|open the lead box|Distance, time and shielding.
+Outside the body, the least dangerous is|alpha|beta|gamma|X-rays|It cannot pass through skin. Inside it is the worst.
+An atom that loses an electron becomes|a positive ion|a negative ion|an isotope|a neutron|Fewer negatives than positives.
+The radius of a nucleus compared with an atom is about|1/10,000|1/10|1/2|10,000 times bigger|Mostly empty space.`);
+EXTRA("sci","P5 ",`
+Which is a scalar?|Mass|Force|Displacement|Acceleration|It has size but no direction.
+Which is a contact force?|Friction|Gravity|Magnetism|Electrostatic force|The others act at a distance.
+8 N right and 3 N left. Resultant?|5 N right|11 N right|5 N left|11 N left|Opposite forces subtract.
+If forces on a moving car are balanced, it|moves at constant speed|slows down to a stop|speeds up|turns around|Newton's first law.
+A distance-time graph with a flat line means|stationary|constant speed|accelerating|slowing down|Distance is not changing.
+Area under a velocity-time graph gives|distance travelled|acceleration|force|speed|Count squares if it is curved.
+100 m in 12.5 s. Average speed?|8 m/s|1250 m/s|0.125 m/s|87.5 m/s|100 / 12.5.
+Typical walking speed|1.5 m/s|6 m/s|15 m/s|0.1 m/s|Running about 3, cycling about 6.
+A car slows from 20 m/s to 5 m/s in 5 s. Acceleration?|-3 m/s2|3 m/s2|-5 m/s2|-15 m/s2|Negative means slowing down.
+Inertia is the tendency to|stay at the same velocity|always speed up|fall downwards|lose mass|Inertial mass = force / acceleration.
+Being tired increases|thinking distance|braking distance|the car's mass|tyre grip|Reaction time is longer.
+Icy roads increase|braking distance|thinking distance|reaction time|engine power|Less friction.
+At terminal velocity, a skydiver's|weight equals air resistance|weight is greater than air resistance|weight becomes zero|speed is still increasing|Resultant force is zero.
+Beyond the limit of proportionality a spring's|extension is no longer proportional to force|length can no longer change at all|mass begins to increase with force|extension becomes negative|The graph curves.
+Two trolleys at rest push apart. Total momentum after is|zero|doubled|equal to the heavier trolley's|always positive|It was zero before.`);
+EXTRA("sci","P6 ",`
+In a transverse wave, vibrations are|at right angles to the direction of travel|parallel to the direction of travel|only found in solids|always circular|Light and water ripples.
+Amplitude is|the maximum displacement from rest|the distance from one peak to the next|the number of waves each second|the height from trough to peak|Trough to peak is twice the amplitude.
+Waves transfer|energy, not matter|matter, not energy|both energy and matter|neither|A floating duck bobs up and down.
+10 waves pass in 5 s. Frequency?|2 Hz|50 Hz|0.5 Hz|15 Hz|10 / 5.
+EM waves all travel in a vacuum at|the same speed|different speeds|the speed of sound|zero speed|3 x 10^8 m/s.
+Order from long to short wavelength|Radio, infrared, visible, X-ray|X-ray, visible, infrared, radio|Visible, radio, X-ray, infrared|Infrared, radio, X-ray, visible|Frequency increases as wavelength falls.
+Which has the highest frequency?|Gamma|Ultraviolet|Red light|Microwaves|Shortest wavelength.
+X-rays show bones because|they are absorbed by bone but pass through soft tissue|they are absorbed by soft tissue but pass through bone|bones give out their own X-rays when warm|they bounce off skin and into the camera|Dense material absorbs more.
+Gamma rays are used to|sterilise medical equipment|send TV signals|cook toast|heat homes|They kill microbes.
+Which EM waves are ionising?|UV, X-rays and gamma|Radio, microwaves and infrared|Only visible light|Only infrared|Ionisation can cause mutations.
+Light entering glass from air at an angle bends|towards the normal|away from the normal|back into the air|not at all|It slows down.
+Which surface is the best emitter of infrared?|Matt black|Shiny silver|Shiny white|Polished metal|It is also the best absorber.
+In a ripple tank, wavelength is best measured by|measuring across many waves and dividing|guessing from one single wave|timing one wave with a watch|counting the drops of water|This reduces the error.`);
+EXTRA("sci","P7 ",`
+Two north poles placed together will|repel|attract|do nothing|lose magnetism|Like poles repel.
+Which is a magnetic material?|Nickel|Copper|Aluminium|Plastic|Iron, steel, cobalt and nickel.
+A magnet's field is strongest|at its poles|at its centre|far away from it|on its long sides|Field lines are closest there.
+A compass points north because|the Earth has a magnetic field|the needle is heavier at one end|the Sun attracts the needle|the needle is made of copper|The needle is a small magnet.
+A permanent magnet differs from an induced magnet because it|makes its own magnetic field|only works near another magnet|is always repelled|cannot attract iron|Induced magnets lose it when moved away.
+The field around a straight wire is|circular around the wire|straight along the wire|only at the ends|square shaped|Concentric circles, stronger near the wire.
+Reversing the current in a wire|reverses the field direction|doubles the field strength|removes the field|has no effect|Use the right-hand grip rule.
+An electromagnet is useful in a scrapyard because it|can be switched off|never needs a current|attracts all metals|has no poles|So it can drop the metal.
+The force on a wire in a field is greatest when the wire is|at right angles to the field|parallel to the field|outside the field|not carrying current|Parallel gives zero force.
+Force 0.6 N, current 3 A, length 0.4 m. Magnetic flux density?|0.5 T|0.72 T|2 T|0.08 T|B = F / (I l).
+Reversing both the current and the field makes the force|stay in the same direction|reverse|double|zero|Two reversals cancel.
+In a motor, the split-ring commutator|swaps the current direction every half turn|keeps the magnet cool|makes the field stronger|stops the coil from turning|So the coil keeps turning the same way.`);
+EXTRA("sci","Required",`
+A control variable is|kept the same|changed on purpose|measured as the result|ignored|This makes it a fair test.
+Results are repeatable if|the same person gets similar results again|one result is very close to the true value|a different variable is changed each time|the graph is drawn with a ruler|Reproducible means someone else gets similar results.
+An anomalous result should be|checked, and left out of the mean|always included in the mean|changed to fit the pattern|used as the final answer|Try to find the cause.
+In the enzyme practical, a buffer solution|keeps the pH constant|speeds up the enzyme|stains the starch|heats the mixture|Each buffer sets one pH.
+In the specific heat capacity practical, insulation is used to|reduce energy lost to the surroundings|increase the current|make the block heavier|cool the block faster|Otherwise the value comes out too high.
+To measure reaction time you might use|a ruler drop test|a quadrat|a potometer|a newton meter|Repeat and take a mean.
+When reading a measuring cylinder, look|level with the bottom of the meniscus|from above|from below|at the top edge of the glass|This avoids parallax error.
+To make a salt pure and dry you should|crystallise it, then pat it dry|boil it until nothing is left|leave it in the filter funnel|add more acid at the end|Boiling dry can spoil the crystals.
+In the force and extension practical, plot|force against extension|mass against time|length against temperature|speed against force|The straight part shows proportionality.
+Resolution of a balance reading 12.34 g|0.01 g|0.1 g|1 g|12 g|The smallest change it can show.
+Values 21, 22, 35, 23. Mean ignoring the anomaly?|22|25.25|35|28.5|(21 + 22 + 23) / 3.`);
+EXTRA("eng","Language: techniques",`
+'He was as quiet as snowfall' is|a simile|a metaphor|personification|hyperbole|It compares using 'as'.
+'The snake slid silently' shows|sibilance|onomatopoeia|assonance|rhyme|Repeated s sounds.
+'Crash' and 'fizz' are|onomatopoeia|metaphors|similes|adverbs|They sound like what they describe.
+'I've told you a million times' is|hyperbole|a simile|a statistic|an oxymoron|Deliberate exaggeration.
+'Fast, fierce and fearless' uses|a triplet with alliteration|a simile with rhyme|a rhetorical question|a contrast|Three items sharing an f sound.
+'She glided' instead of 'she walked' suggests|smooth, graceful movement|slow, heavy movement|fear and panic|tiredness|Comment on the exact verb.
+A recurring image or idea is|a motif|a moral|a stanza|a dialogue|For example, blood in Macbeth.
+Foreshadowing is|a hint about what will happen later|a flashback to an earlier time|a description of the weather|the last line of a chapter|It builds suspense.
+Which word has the most negative connotations?|Stench|Scent|Aroma|Smell|Same basic meaning, different feeling.
+'We all know this has to stop' uses|inclusive pronouns|a fact|an expert opinion|direct speech|It makes the reader feel involved.
+A semantic field is|a group of words linked by topic|the meaning of one sentence|the setting of a story|a list of full stops|For example, words of war.
+An anecdote is|a short personal story|a list of numbers|an exaggerated claim|a strong command|Makes an argument feel human.
+Which sentence uses the passive voice?|The window was broken|He broke the window|Break the window|Who broke the window?|It hides who did it.
+Describing a storm as 'angry' is|personification|a simile|sibilance|a statistic|A human emotion for weather.`);
+EXTRA("eng","Language: exam craft",`
+Which is an inference?|She keeps checking the door, so she may be expecting someone|She checks the door three times in the first paragraph|The writer uses the word 'door' several times|The door is at the front of the house|It works out something not stated.
+Which shows zooming in on a word?|The verb 'crept' suggests he does not want to be heard|The writer uses good verbs to describe the man|This quotation shows that he was walking|The text is about a man who crept|Name it, then explain its suggestion.
+Which word means the writer's attitude or feeling?|Tone|Plot|Setting|Font|For example bitter or playful.
+The best evidence is usually|a few well-chosen words|a full paragraph|a line you half remember|a page number|Easier to analyse closely.
+Which connective shows contrast?|However|Furthermore|Therefore|Similarly|Useful for comparing.
+Correct spelling|necessary|neccessary|necesary|neccesary|One collar, two sleeves: one c, two s.
+Correct spelling|definitely|definately|definatly|defiantly|It contains 'finite'.
+Which is correct?|They're putting their coats over there|Their putting there coats over they're|There putting they're coats over their|They're putting there coats over their|They are, belonging to them, place.
+Which uses a colon correctly?|He had one fear: the dark.|He had: one fear the dark.|He: had one fear, the dark.|He had one: fear the dark.|A full clause comes before it.
+Which is a complex sentence?|Although it was late, she kept walking.|It was late.|It was late and she was tired.|Late. So late.|It has a dependent clause.
+Best way to begin a new paragraph in a story|When time, place, person or topic changes|After every two sentences|Only when the page ends|When you change pen|A one-line paragraph can add impact.
+A strong final sentence for an article might|return to the opening image with a new meaning|say 'and that is the end of my article'|introduce a brand new topic|apologise for the length|It leaves the reader thinking.
+Speech is punctuated correctly in|"Stop," she said.|"Stop", she said.|"Stop" she said.|"Stop." She said.|Comma inside the speech marks.`);
+EXTRA("eng","Literature: Macbeth",`
+Before the murder, Macbeth sees a vision of|a dagger|a crown|a raven|a mirror|It leads him towards Duncan.
+Why does Macbeth hesitate to kill Duncan?|Duncan is his king, relative and guest|He has promised Banquo the crown|He does not believe in the prophecy|Lady Macbeth begs him not to|See his speech in Act 1 Scene 7.
+How does Lady Macbeth push him to act?|She questions his manhood|She offers him money|She threatens to tell Duncan|She says the witches lied|She attacks his courage.
+After the murder, Macbeth says all of Neptune's ocean could not|wash the blood from his hand|carry him to England|drown the witches|wake Duncan again|Blood as guilt.
+What does Lady Macbeth say will clear them?|A little water|A long prayer|A new crown|More wine|Ironic, as she later cannot get clean.
+Who does Macbeth have killed because of the prophecy about descendants?|Banquo|Malcolm|Ross|Lennox|Fleance escapes.
+Whose wife and children are murdered?|Macduff's|Banquo's|Duncan's|Malcolm's|It shows Macbeth's growing cruelty.
+Why is Macduff able to kill Macbeth?|He was not 'of woman born'|He has a magic sword|He is the rightful king|He tricks the witches|He was born by an early caesarean.
+Macbeth's 'Life's but a walking shadow' suggests he feels|life is meaningless|life has just begun|he will live for ever|proud of his crown|After Lady Macbeth's death.
+Who becomes king at the end?|Malcolm|Macduff|Fleance|Donalbain|Order is restored.
+The Great Chain of Being meant that killing a king was|a crime against God's order|normal in wartime|allowed for a thane|a private family matter|Hence the unnatural events after it.
+A tragic hero's fatal flaw is his|hamartia|soliloquy|stanza|catharsis|Macbeth's is ambition.
+A soliloquy lets the audience|hear a character's private thoughts|see two characters argue|learn the stage directions|hear the chorus sing|The character is alone or thinks so.
+'Look like the innocent flower, but be the serpent under't' is about|deception|gardening|kindness|loyalty|Appearance against reality.`);
+EXTRA("eng","Literature: A Christmas",`
+In what year was A Christmas Carol published?|1843|1912|1606|1945|During the 'Hungry Forties'.
+Marley's chain is made of|cash-boxes, keys and ledgers|ropes and old ship anchors|gold rings and necklaces|holly and ivy|He forged it by his greed in life.
+What is Bob Cratchit's job?|Scrooge's clerk|A schoolteacher|A baker|Fred's servant|He is poorly paid.
+Which phrase does Scrooge use for the poor who would rather die?|'decrease the surplus population'|'a merry Christmas to all'|'mankind was my business'|'an antique scabbard'|It is later turned back on him.
+Who says 'Mankind was my business'?|Marley's ghost|Fred|Tiny Tim|Bob Cratchit|He regrets caring only for money.
+Which ghost shows Scrooge his school days?|Christmas Past|Christmas Present|Christmas Yet to Come|Jacob Marley|He sees his lonely childhood.
+Who says 'God bless us, every one!'?|Tiny Tim|Fezziwig|Belle|Scrooge|It also closes the story.
+In the possible future, people steal Scrooge's|bed curtains and shirt|carriage and horses|shop and house|letters and will|No one mourns him.
+What does Scrooge see at the end of Stave 4?|His own name on a gravestone|Belle's wedding|Marley in chains|Fred's empty house|He then promises to change.
+How does Scrooge feel in Stave 5?|'as light as a feather'|as cold as stone|as poor as the Cratchits|as angry as before|Joyful similes show the change.
+What is Bob given after Christmas?|A raise in salary|A new house|His own business|A holiday abroad|Scrooge shows the change in actions.
+Dickens uses the Cratchits mainly to|make readers care about the poor|show that poverty is deserved|make fun of large families|explain how banks work|A sympathetic view of poverty.
+The New Poor Law of 1834 led to|harsher workhouses|free schooling for all|the end of poverty|higher wages|Dickens criticised it.
+The novella can be called an allegory because|characters stand for moral ideas|it is written in verse|it is based on a real miser|it has no message|It teaches about charity and change.`);
+EXTRA("eng","Literature: An Inspector",`
+When was the play first performed?|1945|1912|1843|1964|Audiences had lived through two world wars.
+Why set it in 1912?|The audience knows what Birling gets wrong|It was the year Priestley was born|There was no poverty in 1912|The stage sets were cheaper|Dramatic irony.
+Birling tells the young men that a man must|look after himself and his own|share his wealth with everyone|always vote for change|listen to his children|A capitalist view.
+What happens to the lighting when the Inspector arrives?|It becomes brighter and harder|It turns pink and warm|It goes out completely|It becomes dim and blue|He exposes the truth.
+Who had an affair with Daisy Renton?|Gerald|Birling|Edna|The Inspector|He kept her in a friend's rooms.
+What does Eric steal?|Money from his father's office|Jewellery from Sheila|A photograph|The Inspector's notebook|He gave it to Eva.
+Mrs Birling refuses Eva help through|a charity committee|the police|a hospital|her husband's factory|The Brumley Women's Charity Organisation.
+'We are members of one body' expresses|shared responsibility|the class system|family pride|fear of strangers|Priestley's socialist message.
+The Inspector warns that if people do not learn, they will be taught in|'fire and blood and anguish'|'peace and prosperity'|'silence and shame'|'courts and prisons'|It hints at the world wars.
+Who returns the engagement ring?|Sheila|Gerald|Mrs Birling|Eva|She shows independence.
+Who is most relieved to hear it might be a hoax?|Mr and Mrs Birling|Sheila and Eric|Eva and Edna|The Inspector|They care about reputation.
+Eva Smith represents|the working class|the police|the aristocracy|the government|'Millions of Eva Smiths and John Smiths.'
+The play's three acts take place|in one room with no time gap|over several weeks|in three different cities|in the past and future|This keeps the tension high.
+The Inspector's name sounds like|spectre, a ghost|gold|police|king|Goole suggests ghoul.`);
+EXTRA("eng","Literature: comparing",`
+Which word compares two similar poems?|Likewise|However|Whereas|Although|The others show contrast.
+A poem with no regular rhyme or rhythm is in|free verse|a sonnet form|blank verse|couplets|Blank verse has rhythm but no rhyme.
+A sonnet has|14 lines|10 lines|20 lines|8 lines|Often linked with love.
+Two rhyming lines together are|a couplet|a quatrain|a refrain|a volta|A quatrain has four lines.
+Speaker and poet are|not always the same person|always the same person|both characters in a play|never in the same poem|Write 'the speaker'.
+Enjambment can suggest|something spilling out of control|a full and sudden stop|a perfect rhyme|a list of facts|Always link form to meaning.
+A caesura can create|a pause that stresses a thought|a faster rhythm|an extra syllable|a new stanza|Punctuation in the middle of a line.
+A repeated line or phrase in a poem is|a refrain|a caesura|an ode|a simile|It can stress an idea.
+In the unseen poetry question, start by|working out what the poem is about and its feeling|listing every technique you can name|writing about the poet's life|copying out the first stanza|Meaning first, then methods.
+Which paragraph structure compares best?|Discuss both poems on one idea|All of one poem, then all of the other|Only the poem printed on the paper|One technique with no quotation|It keeps the comparison going.
+Iambic pentameter has|ten syllables per line|five syllables per line|fourteen syllables per line|no pattern|Five unstressed-stressed pairs.`);
+EXTRA("rs","Christianity: beliefs",`
+Christians believe God is omnipotent, which means|all-powerful|all-loving|all-knowing|present everywhere|Benevolent means all-loving.
+The crucifixion is important because Christians believe Jesus|died for the sins of humanity|escaped from the Romans|became a king on Earth|was a prophet only|It makes salvation possible.
+The resurrection shows Christians that|there is life after death|sin does not matter|prayer is not needed|the world will never end|Jesus overcame death.
+Salvation means|being saved from sin and its results|being baptised as an adult|going on pilgrimage|giving to charity|Through law, grace and Spirit.
+In the parable of the Sheep and the Goats, people are judged on|how they treated those in need|how much money they gave|how often they went to church|which country they came from|Matthew 25.
+Many Catholics believe in a place of cleansing after death called|purgatory|paradise|Bethlehem|Eden|Before entering heaven.
+The Holy Spirit is believed to|guide and support Christians today|be a human prophet|have written the Torah|replace Jesus as the Son|The third person of the Trinity.
+Hell is often understood as|separation from God|a second chance|a place on Earth|the same as purgatory|Views differ among Christians.
+Genesis 1 describes God creating the world in|six days, then resting|one hour|forty days|twelve years|Some take it literally, others do not.
+Nicene Creed is|a statement of Christian belief|a pilgrimage site|a type of baptism|a Christmas hymn|It sets out the Trinity.`);
+EXTRA("rs","Christianity: practices",`
+Worship with no set order, often silent, is typical of|Quakers|Catholics|Orthodox Christians|Anglicans|People speak when moved by the Spirit.
+Bread and wine in the Eucharist recall|the Last Supper|the baptism of Jesus|the Ascension|the wedding at Cana|'Do this in memory of me.'
+Catholics believe the bread and wine|become the body and blood of Christ|are only a reminder of Jesus|must be made by the family|are eaten only at Easter|Transubstantiation.
+Infant baptism is supported because it|welcomes the child and removes original sin|lets the child choose for themselves|must be done in a river|replaces confirmation|Baptists prefer believers' baptism.
+Christmas celebrates|the incarnation|the resurrection|the Ascension|Pentecost|God becoming human.
+Good Friday remembers|the crucifixion|the Last Supper|the empty tomb|the birth of Jesus|Two days before Easter Sunday.
+Food banks are often run by churches because|Jesus taught people to help those in need|they are a legal duty for churches|they make a profit for the church|only Christians can use them|Love your neighbour.
+Which charity is Christian?|Tearfund|Islamic Relief|Muslim Aid|Oxfam|CAFOD and Christian Aid too.
+Reconciliation between Christian groups is worked for by|the Corrymeela Community|the Bank of England|the Red Crescent|the Olympic Committee|Based in Northern Ireland.
+Private prayer helps Christians|build a personal relationship with God|avoid going to church|earn money|become a priest|It can be set or informal.`);
+EXTRA("rs","Islam: beliefs",`
+How many articles of faith are there in Sunni Islam?|Six|Five|Ten|Seven|Shi'a Islam has five roots.
+Al-Qadr means|predestination|charity|fasting|pilgrimage|God knows or decides everything.
+Which prophet is the 'seal of the prophets'?|Muhammad|Ibrahim|Isa|Musa|The last prophet.
+Ibrahim is respected because he|was willing to sacrifice his son|wrote the Qur'an|built the first mosque in Britain|was the first caliph|Remembered at Id-ul-Adha.
+Which angel is linked to provision such as rain?|Mika'il|Jibril|Israfil|Izra'il|Jibril brought revelation.
+The Qur'an is believed to be|the direct word of God|a history book by Muhammad|a set of poems by followers|a translation of the Bible|So it is treated with great respect.
+On the Day of Judgement, Muslims believe people are judged on|their beliefs and actions|their wealth|their nationality|their age at death|Leads to paradise or hell.
+The split between Sunni and Shi'a began over|who should lead after Muhammad|the language of prayer|the number of daily prayers|the date of Ramadan|Shi'a Muslims support Ali.
+The Psalms revealed to Dawud are called|Zabur|Injil|Tawrat|Sahifah|Injil is the Gospel.
+Twelver Shi'a Muslims believe the twelfth Imam|is hidden and will return|wrote the Qur'an|was the first caliph|is alive in Makkah as king|The Mahdi.
+Believing in life after death encourages Muslims to|live responsibly now|ignore other people|avoid all work|stop praying|Actions are recorded.`);
+EXTRA("rs","Islam: practices",`
+Sunni Muslims pray how many times a day?|Five|Three|Seven|Two|Many Shi'a combine prayers into three times.
+Muslims face which place to pray?|Makkah|Madinah|Jerusalem|Karbala|The direction is the qiblah.
+A mosque's niche showing the direction of Makkah is|the mihrab|the minaret|the minbar|the dome|The minbar is the pulpit.
+Zakah is usually what share of savings?|2.5%|10%|20%|5%|Khums is one fifth.
+Who may be excused from fasting?|People who are ill|People who are busy|People who live alone|People who work indoors|Also travellers, children and pregnant women.
+Sadaqah is|voluntary giving|compulsory fasting|a prayer mat|the pilgrimage|Extra to Zakah.
+Pilgrims circle the Ka'aba|seven times|once|three times|forty times|Called tawaf.
+Stoning the pillars at Mina represents|rejecting the devil|building the Ka'aba|cleansing before prayer|the search for water|Remembering Ibrahim.
+Id-ul-Adha remembers|Ibrahim's willingness to sacrifice|the end of Ramadan|Muhammad's birth|the battle of Badr|Meat is shared with the poor.
+The Night of Power marks|the first revelation of the Qur'an|the birth of Ali|the end of Hajj|the building of the mosque|In the last ten nights of Ramadan.
+Lesser jihad has strict rules, such as|it must be in defence|it can target civilians|anyone can declare it|it is for gaining land|A last resort, under proper authority.
+The Ten Obligatory Acts are followed by|Shi'a Muslims|all Christians|only Sunni Muslims|only converts|They include prayer, fasting and Hajj.`);
+EXTRA("rs","Theme A",`
+Many Christians say marriage should be|a lifelong union|a short agreement|arranged by the state|avoided by everyone|Some accept divorce as a last resort.
+A nuclear family is|parents and their children|grandparents, aunts and cousins|one person living alone|two families together|Extended includes more relatives.
+The Catholic Church teaches that divorce|does not end a valid marriage|is required after ten years|is always encouraged|is only for the rich|Annulment is different.
+In Islam, divorce is|permitted but disliked|completely forbidden|required by law|encouraged after a year|A waiting period, iddah, allows for reconciliation.
+Same-sex marriage became legal in England and Wales in|2014|1967|2005|1990|Civil partnerships came in 2005.
+Contraception may be accepted by some Christians because it|allows responsible family planning|prevents all illness|is commanded in Genesis|ends the need for marriage|Church of England view.
+Remarriage means|marrying again after divorce or a spouse's death|renewing your wedding vows each year|having two spouses at one time|a couple living apart|Views vary between Christian groups.
+Gender equality means|men and women having the same rights|men and women always doing the same job|women having more rights than men|only men having legal rights|Different from identical roles.`);
+EXTRA("rs","Theme B",`
+Many Christians use animals for food because|humans were given dominion|animals have souls like humans|the Bible forbids vegetables|animals never feel pain|Others are vegetarian out of kindness.
+In Islam, meat should be|halal|kosher|raw|smoked|Permitted and prepared properly.
+A khalifah is|a trustee looking after the earth|a leader of a pilgrimage|a type of prayer|a law about food|A Muslim idea like stewardship.
+Active euthanasia is|illegal in the UK|legal for anyone in the UK|required by doctors|supported by all religions|Religions often support hospice care.
+Hospices provide|care for people who are dying|homes for stray animals|schools for priests|abortion services|An alternative to euthanasia.
+'Pro-life' means|opposing abortion|supporting the choice to have an abortion|supporting euthanasia|supporting the death penalty|Pro-choice supports the woman's right.
+Some religious people accept both the Big Bang and creation because|they see God as the cause of it|the Bible describes atoms|science never changes|they reject all evidence|They read Genesis as symbolic.
+The theory of evolution was developed by|Charles Darwin|Isaac Newton|Stephen Hawking|Albert Einstein|Some believers think God guided it.`);
+EXTRA("rs","Theme C",`
+Paley compared the universe to|a watch|a tree|a ship|a coin|A complex thing needs a designer.
+Aquinas argued that|there must be an uncaused first cause|the universe has no cause|miracles can never happen|evil proves God is good|One of his Five Ways.
+A common criticism of the First Cause argument is|what caused God?|who saw the design?|why are there four Gospels?|when did Jesus live?|If everything needs a cause, so might God.
+Atheists often use evil and suffering to argue that|a loving, powerful God cannot exist|God must be testing them|free will is false|religion is always harmful|Believers may reply with free will.
+An immanent God is|involved in the world|beyond the world|unknowable|only in the past|Transcendent means beyond.
+A personal God is one that|people can have a relationship with|only one person can know|looks exactly like a human|has no feelings|Shown through prayer.
+Enlightenment is|gaining true knowledge in Buddhism|a kind of baptism|the study of light|a Muslim prayer|A source of knowledge about the divine or reality.
+Scripture is an example of|revelation|a miracle cure|a scientific theory|a just war|God's message in text.`);
+EXTRA("rs","Theme D",`
+Which would break just war rules?|Deliberately attacking civilians|Fighting for a just cause|Trying peace talks first|Being declared by a proper authority|Civilians must be protected.
+'Blessed are the peacemakers' was taught by|Jesus|Muhammad|Paul|Moses|From the Sermon on the Mount.
+Christians well known for pacifism are|Quakers|Catholics|Anglicans|Methodists|They refused to fight in the world wars.
+Proportional force means|using no more than is needed|using as much as possible|sending equal numbers|fighting for a set time|A condition of just war.
+Reasons for war in the course include|greed, self-defence and retaliation|sport, trade and tourism|science, music and art|love, prayer and fasting|Know an example of each.
+Many religious people oppose nuclear weapons because|they kill innocent people on a huge scale|they are too cheap to make|they are too small to matter|they never work|They cannot be aimed only at soldiers.
+Which organisation helps victims of war?|The Red Crescent|The World Bank|The Premier League|The Church Commissioners|Caritas is a Catholic one.
+Forgiveness means|showing mercy and letting go of blame|pretending nothing happened|refusing to talk|getting even|It does not have to remove punishment.
+Justice means|bringing about what is right and fair|winning at any cost|obeying the strongest|keeping the peace by silence|Unfairness can cause conflict.`);
+EXTRA("rs","Theme E",`
+Reasons for crime include|poverty, addiction and greed|prayer, fasting and charity|voting, tax and travel|marriage, birth and age|Upbringing and mental illness are others.
+'Love your enemies' is a teaching of|Jesus|Muhammad|Buddha|Moses|Used in debates on punishment.
+Community service is meant to|let offenders repay and reform|frighten offenders with pain|remove offenders for life|make a profit|Often seen positively by Christians.
+The death penalty in Great Britain was|abolished in the 1960s|introduced in 2010|never used|kept only for theft|Abolished for murder in 1965, made permanent in 1969.
+One argument against the death penalty is|an innocent person could be killed|it is always painless|it is used in every country|it always stops crime|It cannot be undone.
+'An eye for an eye' is often used to support|retribution|reformation|forgiveness|pacifism|Others see it as a limit on revenge.
+Sanctity of life is used to argue|against the death penalty|for corporal punishment|for longer wars|for higher taxes|Only God should take life.
+In Islam, the family of a murder victim may|accept compensation and forgive|carry out any revenge|ban the trial|become the judge|Forgiveness is praised.`);
+EXTRA("rs","Theme F",`
+'There is neither Jew nor Gentile...' is used to support|equality|slavery|segregation|celibacy|Galatians 3:28.
+Muhammad's last sermon taught that|no race is better than another|only Arabs can lead|women cannot pray|the rich will be saved|Superiority is only in piety.
+Human rights are|basic freedoms all people should have|rewards for good behaviour|laws for one country only|rights given to rich people|The UN declaration was in 1948.
+Tackling the causes of poverty is|long-term aid|emergency aid|short-term aid|a loan shark|For example, building schools or wells.
+Emergency aid is|food, water and shelter after a disaster|training farmers over many years|building a university|paying workers a fair wage|Short-term help.
+Fair trade means|producers get a fair price|goods are free|only local goods are sold|shops set any price|It helps workers escape poverty.
+Islam teaches that charging interest is|forbidden|a duty|a pillar|encouraged|It exploits the poor.
+Some Christians support women priests because|all are equal before God|the Bible never mentions women|it is a new law|men no longer apply|Catholic and Orthodox Churches do not ordain women.`);
+EXTRA("rs","Theme G",`
+At his baptism, a voice from heaven said|'You are my Son'|'Follow me to Rome'|'Build a temple'|'Go in peace'|The Spirit came down like a dove.
+'Son of Man' is a title Jesus used|for himself|for John the Baptist|for Peter|for Pilate|It can suggest both humanity and authority.
+At the Transfiguration, Jesus appeared with|Moses and Elijah|Abraham and Isaac|Peter and Paul|David and Solomon|The law and the prophets.
+The feeding of the five thousand used|five loaves and two fish|two loaves and five fish|seven loaves only|twelve baskets of grain|Twelve baskets were left over.
+Jesus entered Jerusalem on|a colt|a camel|a chariot|foot, in chains|People laid cloaks and branches.
+Which disciple betrayed Jesus?|Judas|Thomas|Andrew|Philip|For money, with a kiss.
+At the trial before the Jewish leaders, Jesus was accused of|blasphemy|theft|murder|tax avoidance|For claiming to be the Messiah.
+Who visited the tomb and found it empty?|Women, including Mary Magdalene|Roman soldiers and Pilate|Peter and John's fathers|The high priest|Mark 16.`);
+EXTRA("rs","Theme H",`
+In the sower, seed on rocky ground stands for people who|give up when trouble comes|never hear the word|let worries choke the word|hear it and grow|They have no root.
+The first disciples Jesus called were|fishermen|soldiers|priests|farmers|Simon, Andrew, James and John.
+Jesus said that to enter the kingdom, people must receive it like|a little child|a rich ruler|a Roman|a scholar|With trust.
+Jesus ate with tax collectors and sinners because|he came for those who needed him|he needed somewhere to stay|the priests told him to|he wanted their money|'It is not the healthy who need a doctor.'
+Jesus' teaching on the greatest commandment was|love God and love your neighbour|keep the Sabbath and fast|give a tenth and pray|honour your king|Mark 12.
+A camel through the eye of a needle is about|how hard it is for the rich to enter the kingdom|how hard it is to travel through the desert|how small the Roman gates were|how to treat animals|Mark 10.
+The costs of discipleship include|taking up your cross|gaining wealth|avoiding danger|becoming famous|Self-denial and possible suffering.
+The Greek woman whose daughter was healed shows|Jesus helped Gentiles too|only Jews had faith|women could not speak|illness was a punishment|The Syro-Phoenician woman.`);
+// Short exam-style answers, one or more for every science topic
+for(const [t,m,qn,l] of [
+["B1 Active transport",4,"Explain how root hair cells take in mineral ions from soil, where the concentration is lower than in the cell.",["Active transport","Against the concentration gradient","Needs energy from respiration","Large surface area or many mitochondria"]],
+["B2 Exchange in the lungs",4,"Explain how the alveoli are adapted for gas exchange.",["Large surface area from many alveoli","Thin walls, so a short diffusion distance","Good blood supply keeps the gradient steep","Links each feature to faster diffusion"]],
+["B3 Antibiotic resistance",3,"A doctor refuses to give antibiotics for a sore throat caused by a virus. Explain why.",["Antibiotics do not kill viruses","Overuse helps resistant bacteria survive","They would then work less well when needed"]],
+["B4 Exercise",4,"Explain why heart rate stays high for several minutes after a sprint.",["Muscles respired anaerobically","Lactic acid built up: an oxygen debt","Extra oxygen is needed to remove it","Blood carries lactic acid to the liver"]],
+["B5 Diabetes",4,"Compare the causes and treatment of Type 1 and Type 2 diabetes.",["Type 1: pancreas does not make enough insulin","Treated with insulin injections","Type 2: body cells do not respond to insulin","Treated with a controlled diet and exercise"]],
+["B6 Genetic cross",4,"Cystic fibrosis is caused by a recessive allele (f). Both parents are carriers. Use a Punnett square to find the chance of an affected child.",["Parents are both Ff","Gametes F and f shown","Offspring FF, Ff, Ff, ff","Chance is 25% or 1 in 4"]],
+["B7 Sampling",4,"Describe how to estimate the number of dandelions in a school field.",["Place quadrats at random using coordinates","Count dandelions in each and find the mean","Measure the area of the field","Mean per m2 x total area"]],
+["C1 Reactivity of Group 1",3,"Explain why potassium is more reactive than lithium.",["Outer electron is further away, with more shells","Weaker attraction to the nucleus, more shielding","Outer electron is lost more easily"]],
+["C2 Conductivity",3,"Explain why solid sodium chloride does not conduct electricity but molten sodium chloride does.",["In the solid, ions are held in fixed positions","When molten, the ions are free to move","So the ions can carry charge"]],
+["C3 Reacting masses",4,"Calculate the mass of iron made from 32 g of Fe2O3: Fe2O3 + 3CO -> 2Fe + 3CO2. (Ar: Fe 56, O 16)",["Mr of Fe2O3 = 160","32 / 160 = 0.2 mol","Moles of Fe = 0.4","0.4 x 56 = 22.4 g"]],
+["C4 Displacement",3,"Iron is added to copper sulfate solution. Describe what you would see and explain why.",["Blue colour fades","Brown or pink solid forms on the iron","Iron is more reactive so it displaces copper"]],
+["C5 Bond energies",3,"In a reaction, breaking bonds takes 1370 kJ and making bonds releases 1850 kJ. Find the energy change and explain what type of reaction it is.",["1370 - 1850 = -480 kJ","Exothermic","More energy is released making bonds than is taken in breaking them"]],
+["C6 Reading a rate graph",3,"Explain why a graph of gas volume against time is steep at first, then levels off.",["Most reactant particles at the start, so more frequent collisions","Fewer particles as they are used up, so slower","Flat when one reactant has run out"]],
+["C7 Fractional distillation",4,"Explain how crude oil is separated into fractions.",["Oil is heated and evaporates","Column is hot at the bottom, cooler at the top","Vapours rise and condense at their boiling points","Longer chains have higher boiling points so condense lower down"]],
+["C8 Chromatography",4,"Describe how to use paper chromatography to find out if a drink contains a banned dye.",["Pencil start line with spots of drink and banned dye","Solvent level below the spots","Leave until the solvent nears the top","Compare height or Rf of the spots"]],
+["C9 Greenhouse effect",4,"Explain how greenhouse gases keep the Earth warm.",["Short wavelength radiation passes through the atmosphere","The Earth absorbs it and gives out longer wavelengths","Greenhouse gases absorb the longer wavelengths","Some is sent back, warming the surface"]],
+["C10 Potable water",3,"Describe how river water is made safe to drink.",["Screening or sedimentation removes large solids","Filtered through sand or gravel","Sterilised with chlorine, ozone or UV"]],
+["P1 Roller coaster",4,"A 500 kg roller coaster car drops 20 m from rest. Calculate its speed at the bottom, ignoring friction. (g = 9.8 N/kg)",["Ep = 500 x 9.8 x 20 = 98,000 J","Ek at the bottom = 98,000 J","v2 = 2 x 98,000 / 500 = 392","v = 19.8 m/s"]],
+["P2 National grid",3,"Explain why electricity is sent through the national grid at a high potential difference.",["For the same power, a higher p.d. means a lower current","Lower current means less heating in the cables","So less energy is wasted and it is more efficient"]],
+["P3 Density",4,"Describe how to find the density of an irregular stone.",["Measure mass on a balance","Lower it into a eureka can or measuring cylinder","Volume of water displaced = volume of stone","Density = mass / volume"]],
+["P4 Half-life",3,"A source has a count rate of 480 per minute. Its half-life is 5 hours. Find the count rate after 15 hours, and explain what half-life means.",["15 hours is 3 half-lives","480, 240, 120, 60 per minute","Time for half the unstable nuclei to decay"]],
+["P5 Braking",4,"A car travels at 20 m/s. The driver's reaction time is 0.7 s and the braking distance is 38 m. Find the stopping distance, and give one thing that would increase it.",["Thinking distance = 20 x 0.7 = 14 m","14 + 38 = 52 m","Names a factor, such as ice or tiredness","Says which part of the distance it increases"]],
+["P6 EM waves in medicine",4,"X-rays are used to look at broken bones. Give the benefits and risks, and one way to reduce the risk.",["Pass through soft tissue, absorbed by bone","Quick and no surgery needed","Ionising: can damage cells and cause cancer","Limit the dose or staff stand behind a screen"]],
+["P7 Motor effect (Higher)",4,"Explain why a coil in an electric motor turns when there is a current in it.",["Current makes a magnetic field around the coil","This interacts with the magnet's field","Forces act on opposite sides in opposite directions","The commutator keeps it turning the same way"]]
+])EXAM.push(["sci",t+` (${m} marks)`,m,m+2,"",qn,l]);
+const BETTER2={
+"After the murder, Macbeth says all of Neptune's ocean could not":["carry him safely to England","drown the witches' prophecy","wake Duncan from his sleep"],
+"What does Scrooge see at the end of Stave 4?":["Belle at her wedding party","Marley dragging his chains","Fred's house standing empty"],
+"Enjambment can suggest":["a full and sudden stop","a neat, controlled ending","two voices in agreement"],
+"A caesura can create":["a faster, bouncing rhythm","an extra rhyme in the line","a link into the next stanza"],
+"In the unseen poetry question, start by":["listing every technique you can name first","writing what you know about the poet's life","copying out the first stanza and its rhyme"],
+"Diffusion is faster when there is":["a smaller concentration gradient","a thicker membrane to cross","a lower surrounding temperature"],
+"Which uses an endothermic reaction?":["Hand warmers for cold weather","Self-heating cans of coffee","Burning fuel in a car engine"],
+"Why must the solvent start below the spots?":["So the paper absorbs the solvent more slowly","So the spots move down the paper, not up","So the solvent does not evaporate too soon"],
+"The early atmosphere was probably mostly":["oxygen and argon","methane and oxygen","nitrogen and oxygen"],
+"Which would reduce someone's carbon footprint?":["Taking short flights more often","Eating more beef and dairy","Buying new clothes every week"],
+"To test if water is pure, you could":["look to see if it is clear","check it dissolves some salt","see if it freezes below -10 °C"],
+"The I-V graph of a resistor at constant temperature is":["a curve that gets less steep","a flat line along the x-axis","a line only on the positive side"],
+"While water boils, the energy supplied":["increases the particles' average speed","increases the temperature of the water","increases the mass of the particles"],
+"Gas pressure is caused by":["particles attracting the container walls","particles colliding only with each other","particles expanding when they get hot"],
+"Inertia is the tendency to":["speed up when no force acts","slow down when no force acts","fall towards a larger mass"],
+"Gamma rays are used to":["send signals to satellites","heat food in an oven","carry data in optical fibres"],
+"In a ripple tank, wavelength is best measured by":["measuring one single wave very quickly","timing how long one wave takes to pass","counting how many waves pass each second"],
+"In a motor, the split-ring commutator":["increases the current every half turn","keeps the coil cool as it spins round","swaps the magnet's poles every half turn"],
+"In the specific heat capacity practical, insulation is used to":["increase the energy from the heater","make the block's mass easier to find","stop the current changing over time"],
+"Salvation means":["being baptised as an adult believer","having a miracle happen to you","being chosen to lead a church"],
+"The Holy Spirit is believed to":["have been crucified by the Romans","judge people instead of God","be an angel who brought the Bible"],
+"Genesis 1 describes God creating the world in":["seven days, without resting","forty days and forty nights","one moment, from nothing"],
+"Private prayer helps Christians":["replace the need for the Bible","receive the Eucharist at home","become members of a parish"],
+"On the Day of Judgement, Muslims believe people are judged on":["their family and ancestors","their knowledge of Arabic","their wealth and position"],
+"Id-ul-Adha remembers":["the end of the Ramadan fast","the first revelation of the Qur'an","Husayn's death at Karbala"],
+"Aquinas argued that":["the universe has always existed","evil proves there is no designer","miracles are the best proof of God"],
+"Enlightenment is":["a vision of God in Christianity","reciting the Qur'an from memory","the soul leaving the body at death"],
+"Reasons for war in the course include":["forgiveness, justice and peace","pacifism, protest and pity","reconciliation and mercy"],
+"Many religious people oppose nuclear weapons because":["they are less powerful than normal weapons","they can only ever be used in self-defence","they target soldiers but not civilians"],
+"Forgiveness means":["agreeing that no wrong was done","always cancelling any punishment","making the offender pay you back"],
+"In Islam, the family of a murder victim may":["take revenge on any relative","decide the verdict themselves","stop a trial from taking place"],
+"Muhammad's last sermon taught that":["Arabs are better than non-Arabs","faith matters less than wealth","only men have rights in marriage"],
+"Human rights are":["rights earned through good behaviour","laws that apply in only one country","benefits given only to citizens who vote"],
+"The Equality Act 2010 makes it illegal to":["pay two people different wages for any reason","dismiss an employee for poor work or lateness","hire staff on part-time or temporary contracts"],
+"Weber argued that inequality comes from":["class and nothing else","natural ability alone","a lack of shared values"],
+"Murray's 'underclass' idea blames poverty on":["low wages and insecure work","the way capitalism is organised","discrimination by employers"]};
+for(const b of BANK)for(const x of b[4])if(BETTER2[x[0]]){x.splice(2,3,...BETTER2[x[0]]);x.used=1}
 function exam(q,s){clearInterval(timer);nav("#/"+s+"/question/"+enc(q[1]),q[1]);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
  const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
  const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();let off=false;timer=setInterval(()=>{if(off)return;left--;tick()},1000);
@@ -1060,14 +1654,17 @@ function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q
  if(s==="rs"){pick=el("details",{},el("summary",{},"Choose her themes",el("span",{},`${themes.filter(n=>!(S.off||{})[n]).length} on`)),...themes.map(n=>item(n,(S.off||{})[n]?"Off":"On ✓",()=>{S.off=S.off||{};S.off[n]=!S.off[n];OPEN.pick=true;save();subject(s)})));pick.open=!!OPEN.pick;pick.ontoggle=()=>OPEN.pick=pick.open}
  show(btn("← Home",home,"back"),el("h1",{},META[s][0]),el("div",{class:"mut"},META[s][1]),
  EXAM.some(q=>q[0]===s)?el("div",{class:"tabs"},btn("Quizzes",()=>subject(s,"topics"),TAB==="topics"?"on":""),btn("Exam questions",()=>subject(s,"exam"),TAB==="exam"?"on":"")):el("div",{class:"tabs"}),
- ...(TAB==="topics"?folds(s,"topics",topics(s),t=>t.name,t=>item(t.name.replace(/^(Language|Literature|Biology|Chemistry|Physics): /,""),seen(t),()=>lesson(t,s))):folds(s,"exam",qs,q=>q[1],q=>item(q[1].replace(/ \(\d+ marks\)$/,""),`${q[2]} marks`,()=>exam(q,s)))),pick)}
-function lesson(t,s){nav("#/"+s+"/topic/"+enc(t.name),t.name);const go=()=>run(t.gen?Array.from({length:8},()=>make(t)):shuffle(t.qs.map((x,i)=>make(t,i))),t.name,t.gen);
- show(btn("← Back",()=>subject(s),"back"),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"))}
-function run(list,title,typed){nav("#/play",title);let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),btn("Home",home,"main"));return}
+ TAB==="topics"?btn("Mixed test: 20 questions from every topic",function go(){run(deal(topics(s),20),META[s][0]+" mixed test",false,go)},"main"):"",...(TAB==="topics"?folds(s,"topics",topics(s),t=>t.name,t=>item(t.name.replace(/^(Language|Literature|Biology|Chemistry|Physics): /,""),seen(t),()=>lesson(t,s))):folds(s,"exam",qs,q=>q[1],q=>item(q[1].replace(/ \(\d+ marks\)$/,""),`${q[2]} marks`,()=>exam(q,s)))),pick)}
+// new questions first, then the ones she knows least
+function deal(ts,n){const r=ts.flatMap(t=>t.gen?Array.from({length:ts.length>1?1:n},()=>make(t)):t.qs.map((x,i)=>make(t,i)));if(ts.length===1&&ts[0].gen)return r;
+ const k=c=>{const b=S.box[c.id];return ts.length>1?(b?.n>2?2:0)+Math.random():b?b.n+1:0};return shuffle(shuffle(r).map(c=>[k(c),c]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]))}
+function lesson(t,s){nav("#/"+s+"/topic/"+enc(t.name),t.name);const go=()=>run(deal([t],10),t.name,t.gen,go);
+ show(btn("← Back",()=>subject(s),"back"),el("h1",{},t.name),el("div",{class:"card"},t.note),el("div",{class:"card"},el("b",{},"Watch out: "),t.watch),btn("Test me",go,"main"),el("p",{class:"mut"},t.gen?"New numbers every time, so it never runs out.":`${t.qs.length} questions, 10 at a time. New ones come first.`))}
+function run(list,title,typed,again){nav("#/play",title);let i=0,right=0;const next=()=>{if(i>=list.length){show(el("h1",{},`${right} / ${list.length}`),el("div",{class:"card"},right===list.length?"Full marks. These come back later to check they stuck.":"The ones you missed are waiting in today's review."),again?btn(list.length>10?"Another mixed test":"10 more",again,"main"):"",btn("Home",home,again?"":"main"));return}
  const c=list[i++],fb=el("div"),box=el("div",{class:"grid"});let done=false;
  const answer=(v,node)=>{if(done)return;done=true;const norm=x=>x.replace(/\s/g,"").replace(/^(x=|£)/,""),num=x=>/^-?\d+(\.\d+)?$/.test(x)?String(+x):x;const ok=num(norm(v))===num(norm(c.a));if(ok)right++;mark(c.id,ok);node&&node.classList.add(ok?"ok":"no");
   fb.replaceChildren(el("div",{class:"card "+(ok?"ok":"no")},el("b",{},ok?"Correct. ":`Not yet. Answer: ${c.a}. `),c.why),btn("Next",next,"main"))};
- if(typed&&/^-?[\d./]+$/.test(c.a)){const inp=el("input",{inputmode:"text",placeholder:"Type your answer",autocomplete:"off"});inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.stopPropagation();answer(inp.value,inp)}};box.append(inp,btn("Check",()=>inp.value.trim()&&answer(inp.value,inp)))}
+ if((typed||c.t.gen)&&/^-?[\d./]+$/.test(c.a)){const inp=el("input",{inputmode:"text",placeholder:"Type your answer",autocomplete:"off"});inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.stopPropagation();answer(inp.value,inp)}};box.append(inp,btn("Check",()=>inp.value.trim()&&answer(inp.value,inp)))}
  else c.opts.forEach(o=>{const b=btn(o,()=>answer(o,b));box.append(b)});
  show(btn("← Quit",home,"back"),el("div",{class:"mut"},`${title} · ${i} of ${list.length}`),el("h3",{class:"q"},c.text),box,fb);box.querySelector("input")?.focus()};next()}
 function blitz(k){nav("#/play","Blitz");const pool=k==="mix"?all():topics(k);let score=0,combo=0,left=120,hold=false;

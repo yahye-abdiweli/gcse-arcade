@@ -9,7 +9,7 @@ button,input,textarea{font:inherit;color:inherit}button{background:var(--card);b
 button:hover{border-color:var(--acc)}button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .back{border:0;background:none;padding:6px 0;color:var(--acc)}.main{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700;text-align:center;width:100%;margin-top:8px}
 .grid{display:grid;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-.mut{color:var(--mut);font-size:14px}.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.q{font-size:20px;line-height:1.35;margin:16px 0}.mut+.row{margin:10px 0}.mut{color:var(--mut);font-size:14px}.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}.stats b{display:block;font-size:22px;color:var(--ink)}
 .subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sub{border-top:5px solid var(--c);padding:14px}.sub b{display:block;font-size:17px}.sub span{font-size:13px;color:var(--mut)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}.tabs button{text-align:center;font-weight:600}
@@ -635,18 +635,371 @@ for(const [t,s,e] of [
 ["Theme G: Mark, life of Jesus","The most important title for Jesus is Son of God.","two beliefs about the Last Supper"],
 ["Theme H: Mark, truths","The Kingdom of God is only a future hope.","two things Mark's Gospel teaches about faith"]]){
  EXAM.push(["rs",t+": evaluate",12,15,"",`'${s}' Evaluate this statement.`,EV,t],["rs",t+": explain",5,7,"",`Explain ${e}. Refer to sacred writings or another source of religious belief and teaching.`,EX,t])}
+for(let i=BANK.length-1;i>=0;i--)if(["bus","soc"].includes(BANK[i][0]))BANK.splice(i,1);
+const ADD=(s,name,note,watch,rows)=>BANK.push([s,name,note,watch,rows.trim().split("\n").map(r=>r.split("|"))]);
+ADD("bus","1 Business in the real world","Businesses provide goods and services, using land, labour, capital and enterprise. Ownership changes who has control, who takes the profit and who is liable for debts.","Limited liability protects owners' personal possessions. It does not mean the business cannot fail.",`
+Who has unlimited liability?|A sole trader|A shareholder in a plc|A shareholder in an ltd|An employee of a plc|A sole trader's personal possessions are at risk.
+Which is a stakeholder but not an owner?|A supplier|A shareholder|A sole trader|A partner|Stakeholders have an interest in the business.
+A farm growing wheat is in which sector?|Primary|Secondary|Tertiary|Public|Primary means extracting or growing raw materials.
+A hairdresser is in which sector?|Tertiary|Primary|Secondary|Manufacturing|Tertiary businesses provide services.
+What makes a plc different from an ltd?|Its shares can be sold to the general public|Its owners have unlimited liability for debts|It is owned and run by the government|It can only ever have one shareholder|An ltd sells shares privately.
+Opportunity cost is|the next best alternative you give up|the total cost of starting a business|the money lost when a product fails|the extra cost of making one more unit|Choosing one option means losing another.
+A shop buys out one of its suppliers. This is|backward vertical integration|forward vertical integration|horizontal integration|conglomerate integration|Backward means towards the raw materials.
+Two supermarket chains join together. This is|horizontal integration|forward vertical integration|backward vertical integration|diversification into a new market|Same industry, same stage of production.
+Which is organic (internal) growth?|Opening new stores of its own|Taking over a competitor|Merging with a supplier|Buying a rival's shares|Takeovers and mergers are external growth.
+Buying in bulk lowers the cost per unit. This is|a purchasing economy of scale|a technical economy of scale|a diseconomy of scale|an opportunity cost|Technical economies come from better machinery.
+Why might average costs rise when a firm gets very big?|Communication and coordination get harder|Suppliers charge less for large orders|Machines are used more of the time|Fixed costs are spread over more units|These are diseconomies of scale.
+One benefit of buying a franchise is|using an already known brand name|keeping all of the profit made|having full control over the products|paying no fees to anyone else|Franchisees pay fees and follow the franchisor's rules.
+Which stakeholders are most likely to clash over a pay rise?|Employees and shareholders|Customers and local residents|Suppliers and the government|Employees and trade unions|Higher wages can cut profit.
+The main purpose of a business plan for a bank is to show|how the loan could be repaid|that the business cannot fail|who the first customers were|how staff will be motivated|Lenders want to judge risk.`);
+ADD("bus","2 Influences on business","Outside factors change a business: technology, ethics, the environment, the economy, globalisation, law and competition.","Say which way it goes. A rise in interest rates does not affect every business equally.",`
+Interest rates rise. A business with a large loan will probably|pay more in repayments|pay less in repayments|receive a cheaper loan|see no change in costs|This assumes the loan rate is variable.
+When interest rates rise, consumers with mortgages usually|have less to spend on luxuries|have more to spend on luxuries|buy more on credit cards|stop paying income tax|Repayments take more of their income.
+The pound gets stronger. UK exports become|more expensive for foreign buyers|cheaper for foreign buyers|free from any import taxes|impossible to sell abroad|SPICED: strong pound, imports cheap, exports dear.
+The pound gets stronger. A UK shop importing shoes will find them|cheaper to buy|more expensive to buy|harder to deliver|lower in quality|Each pound buys more foreign currency.
+Ethical behaviour means|doing what is seen as morally right|doing only what the law requires|making the largest profit possible|copying what competitors are doing|It often goes beyond the law.
+One drawback of being ethical can be|higher costs|a worse reputation|breaking the law|fewer loyal customers|Fair pay and better materials cost more.
+Sustainable production aims to|protect resources for future generations|use up resources as quickly as possible|keep producing the same product forever|make every product by hand|For example, renewable energy and recycled materials.
+E-commerce lets a small shop|reach customers far away|avoid all of its delivery costs|stop competing with other firms|ignore consumer law|But it also faces more competitors.
+The Equality Act 2010 makes it illegal to|discriminate because of a protected characteristic|pay staff more than the minimum wage|dismiss any member of staff|employ people on part-time contracts|Examples are age, sex, race, religion and disability.
+The National Living Wage goes up. The most direct effect on a cafe is|higher labour costs|lower rent on the building|cheaper ingredients|fewer health and safety rules|Prices may then have to rise.
+Globalisation gives UK firms|more customers and more competitors|more customers and no competitors|fewer customers and fewer competitors|protection from foreign businesses|It cuts both ways.
+In a very competitive market, firms are likely to|keep prices down or stand out|raise prices without losing sales|stop spending on promotion|cut the quality of customer service|Customers can easily switch.
+Unemployment rises in a town. A discount supermarket there might|gain customers looking for lower prices|lose all of its customers|have to pay much higher wages|find it harder to recruit staff|People trade down when incomes fall.`);
+ADD("bus","3 Operations","Operations covers production, stock, suppliers, quality and customer service.","Link the method to the product: a wedding cake suits job production, a tin of beans suits flow.",`
+Making one unique item to order is|job production|flow production|mass production|lean production|Expensive per unit but high quality.
+Making identical items continuously is|flow production|job production|unique production|just in case|Low unit cost, high set-up cost.
+A drawback of flow production is|high set-up costs for machinery|high cost for every unit made|every product has to be different|it needs highly skilled craft workers|Repetitive work can also lower motivation.
+Producing to order with little stock is|just in time|just in case|flow production|job rotation|Cuts storage costs but risks delays.
+The biggest risk of just in time is|running out if a delivery is late|paying too much for storage|stock going out of date|having cash tied up in stock|The other three are risks of just in case.
+Buffer stock is|extra stock kept for emergencies|stock that has been sold on credit|faulty stock sent back to suppliers|the largest amount that can be stored|It covers late deliveries or sudden demand.
+Procurement means|finding and buying what the business needs|checking products as they leave the factory|promoting products to new customers|training new members of staff|It includes choosing suppliers.
+The cheapest supplier may not be best because|quality or reliability could be poor|the total cost would be too low|large orders are always refused|the law bans the lowest price|Judge price, quality and reliability together.
+Quality control means|checking products at the end of production|everyone checks quality at every stage|never having any faulty products|asking customers to test the products|Quality assurance happens throughout.
+Total quality management (TQM) means|every employee is responsible for quality|one inspector checks all the products|customers decide the quality standard|only managers are responsible for quality|It builds quality in at each stage.
+Good after-sales service is likely to increase|customer loyalty|raw material costs|staff turnover|the break-even output|Happy customers return and recommend.
+Lean production aims to|cut waste|build up stock|raise prices|employ more people|Waste can be time, materials or stock.
+Outsourcing means|paying another firm to do some of the work|moving staff between different job roles|selling products only in other countries|buying a competitor to gain its customers|It can cut cost but reduces control.`);
+ADD("bus","4 Human resources","HR covers structure, recruitment, training and motivation. Good HR raises productivity and keeps staff.","Do not just say 'staff will be motivated'. Say what that leads to: fewer mistakes, better service, lower recruitment costs.",`
+Span of control is|the number of people a manager is directly in charge of|the number of levels in the organisation|the route messages take through the business|the right to make decisions about spending|Wide spans go with flat structures.
+A tall structure usually has|many layers and narrow spans|few layers and wide spans|no managers at all|only one layer of staff|Messages can take longer to pass down.
+Delegation means|giving a task and authority to someone lower down|removing a layer of managers from the structure|moving production to a cheaper country|telling staff about a decision already made|The manager still holds responsibility.
+Removing a layer of management is|delayering|delegating|outsourcing|centralising|It cuts cost and widens spans.
+In a centralised business, decisions are made|by senior managers at head office|by each branch for itself|by a vote of all employees|by the firm's suppliers|This keeps branches consistent.
+A person specification lists|the skills and qualities needed|the duties of the job|the profits of the business|the terms of the contract|A job description lists the duties.
+Internal recruitment means|filling the job with an existing employee|advertising the job in a newspaper|using an outside recruitment agency|hiring someone from a rival business|Cheaper and quicker, but no new ideas.
+Which is a non-financial motivator?|Job enrichment|Commission|Bonus|Profit share|No money is paid.
+Being paid a percentage of what you sell is|commission|a salary|piece rate|a fringe benefit|Piece rate is per item made.
+On-the-job training means|learning while doing the work|attending a course at college|a first-day tour of the building|reading a manual at home|Cheap, but bad habits can pass on.
+Induction training is for|new employees|retiring employees|managers only|suppliers|It introduces the firm, its rules and its people.
+A zero-hours contract means|no set number of hours is guaranteed|staff work without being paid|staff always work full time|the job lasts exactly one year|Flexible for the firm, uncertain for the worker.
+High staff turnover is a problem because|recruiting and training again costs money|too many staff stay for too long|sales revenue is always too high|workers become over-experienced|It can also harm customer service.`);
+ADD("bus","5 Marketing","Marketing mix: product, price, place, promotion. The four must fit each other and the target market.","Skimming starts high and falls. Penetration starts low and rises.",`
+Setting a low price to enter a market, then raising it, is|penetration pricing|price skimming|cost-plus pricing|loss leading|Skimming starts high.
+Starting with a high price for a new gadget, then lowering it, is|price skimming|penetration pricing|competitive pricing|cost-plus pricing|Early buyers will pay more.
+Selling one item below cost to bring customers in is|a loss leader|price skimming|cost-plus pricing|a premium price|They may then buy other things.
+A product costs £8 to make. The firm adds a 25% mark-up. What is the price?|£10|£8.25|£12|£33|25% of £8 is £2.
+Dividing a market into groups of similar customers is|segmentation|sampling|diversification|differentiation|For example by age, income or location.
+Primary research is|new data collected for your own purpose|data that someone else already collected|research done only by the government|always cheaper than secondary research|Surveys, interviews and focus groups.
+Which is secondary research?|Reading a published market report|Interviewing customers in a shop|Running your own focus group|Handing out a questionnaire|The data already exists.
+Qualitative data is about|opinions and reasons|numbers and percentages|sales figures only|the size of the market|Quantitative data is numerical.
+Order of the product life cycle|Introduction, growth, maturity, decline|Growth, introduction, maturity, decline|Introduction, maturity, growth, decline|Maturity, growth, introduction, decline|Research and development comes before launch.
+An extension strategy is used to|delay the decline stage|speed up the decline stage|end production of a product|raise the cost of a product|For example new packaging or a new market.
+In the Boston Matrix, a cash cow has|high market share in a low-growth market|low market share in a high-growth market|high market share in a high-growth market|low market share in a low-growth market|Its profits can fund question marks.
+In the Boston Matrix, a dog has|low share in a low-growth market|high share in a low-growth market|low share in a high-growth market|high share in a high-growth market|It may be dropped.
+A unique selling point (USP) is|what makes a product different from rivals|the lowest price a firm will accept|the place where a product is sold|the total number of products sold|It gives customers a reason to choose it.
+A buy-one-get-one-free offer is|sales promotion|advertising|public relations|sponsorship|A short-term boost to sales.
+Market share is 20% and the market is worth £5 million. The firm's sales are|£1 million|£100,000|£4 million|£25 million|20% of 5 million.`);
+ADD("bus","6 Finance","Break-even units = fixed costs / (price - variable cost per unit). Gross profit = revenue - cost of sales. Net profit = gross profit - other expenses.","Profit is not the same as cash. A profitable firm can run out of cash.",`
+Fixed £2,000, price £10, variable £6. Break-even units?|500|200|333|125|2000 / (10 - 6).
+Fixed £9,000, price £25, variable £10. Break-even units?|600|360|900|257|9000 / (25 - 10).
+Break-even is 400 units and the firm sells 550. The margin of safety is|150 units|950 units|400 units|550 units|Actual sales minus break-even.
+Gross profit equals|sales revenue minus cost of sales|sales revenue minus all costs|cash inflow minus cash outflow|total assets minus liabilities|Expenses come off later for net profit.
+Revenue £80,000 and gross profit £20,000. Gross profit margin?|25%|40%|20%|4%|20,000 / 80,000 x 100.
+Revenue £50,000, cost of sales £30,000, expenses £15,000. Net profit?|£5,000|£20,000|£35,000|£15,000|50,000 - 30,000 - 15,000.
+Which is a fixed cost?|Rent|Raw materials|Packaging|Piece-rate wages|It does not change with output.
+A negative net cash flow means|more cash went out than came in|the business made a loss that month|total sales were zero that month|the business has to close at once|A profitable firm can still have it.
+Which would help cash flow quickest?|Asking customers to pay sooner|Paying suppliers earlier than needed|Giving customers longer to pay|Buying a new delivery van outright|Bring money in earlier, send it out later.
+Which is an internal source of finance?|Retained profit|Bank loan|Share issue|Overdraft|It comes from inside the business.
+An overdraft is best for|covering a short cash shortage|buying a new factory building|paying for ten years of research|replacing all the machinery|Interest is high, so use it short term.
+Investment of £10,000 returns total profit of £6,000 over 3 years. Average rate of return?|20%|60%|30%|18%|£2,000 a year / £10,000 x 100.
+Money owed to a business by its customers is|trade receivables|trade payables|long-term liabilities|share capital|Payables are what it owes to suppliers.
+A statement of financial position shows|what a business owns and owes at one moment|the cash moving in and out each month|the profit made over a whole year|the number of units needed to break even|It lists assets, liabilities and capital.`);
+ADD("soc","1 The sociological approach","Functionalism: society is like a body and its parts work together. Marxism: class conflict under capitalism. Feminism: gender inequality. Interactionism: small-scale meanings and labels.","Consensus theories stress agreement. Conflict theories stress power.",`
+Which is a consensus theory?|Functionalism|Marxism|Feminism|Conflict theory|It stresses shared values.
+Marxists see society as based on conflict between|the bourgeoisie and the proletariat|men and women in families|older and younger generations|teachers and their students|Owners and workers.
+Patriarchy means|a society dominated by men|a society run by the ruling class|a society with shared values|a society led by religion|A key feminist idea.
+Primary socialisation mostly happens in|the family|the workplace|the media|the criminal courts|Secondary comes later, such as school and media.
+Norms are|expected ways of behaving|beliefs about what is important|punishments given by courts|positions people hold in society|Values are beliefs about what matters.
+An example of informal social control is|a parent's disapproval|a prison sentence|a police caution|a court fine|Formal control uses official rules.
+Social status you are born with is|ascribed|achieved|earned|mobile|Achieved status is gained.
+Weber argued that inequality comes from|class, status and power|class alone|biology alone|shared values|Broader than Marx's focus on class.
+Durkheim is most linked to|functionalism|Marxism|feminism|interactionism|He stressed social solidarity.
+Culture means|the whole way of life of a group|the laws passed by a government|the wealth owned by a family|the job someone does for a living|Includes norms, values, language and beliefs.`);
+ADD("soc","2 Families","Functions, types, conjugal roles, divorce and criticisms of the family. Know what each named writer argued.","Do not say 'sociologists think'. Name the perspective or the person.",`
+Who argued the family has two basic functions for personalities?|Parsons|Zaretsky|Oakley|Willis|Primary socialisation and stabilising adult personalities.
+The symmetrical family idea is from|Young and Willmott|Delphy and Leonard|the Rapoports|Bowles and Gintis|Roles becoming more similar.
+Who identified different types of family diversity?|The Rapoports|Young and Willmott|Davis and Moore|Delphy and Leonard|They argued there is no single normal family.
+Oakley's research on housework argued that|women still did most of the domestic work|men and women shared housework equally|housework had disappeared by the 1970s|housework was better paid than factory work|She criticised the symmetrical family.
+Zaretsky, a Marxist, saw the family as|serving the needs of capitalism|a source of equality for women|no longer needed in society|separate from the economy|It supports workers and buys goods.
+Delphy and Leonard argued that|men benefit from women's work in the family|the family benefits all members equally|children hold most power in the family|marriage has no link to inequality|A radical feminist view.
+A reconstituted family is|a family with step-relations|a couple living without children|three generations in one home|one parent living with children|Also called a blended family.
+A beanpole family has|many generations with few people in each|many children but only one generation|two families sharing one household|one parent and no wider relatives|Longer lives and fewer children.
+Segregated conjugal roles means|partners have separate tasks and leisure|partners share tasks and leisure|partners live in separate homes|partners have had a divorce|Joint roles are shared.
+One reason divorce rose after the 1969 reform was|the law made divorce easier to get|marriage became compulsory|women lost the right to work|religious influence became stronger|The Divorce Reform Act took effect in 1971.
+The dual burden describes women doing|paid work and most of the housework|two paid jobs at the same time|childcare for two different families|both parents' jobs after divorce|Some add emotional work: the triple shift.
+Family life being harmful to some members is called|the dark side of the family|the symmetrical family|the functional fit|the empty nest|Includes domestic abuse.`);
+ADD("soc","3 Education","Functionalists: skills, shared values, role allocation. Marxists: reproduces inequality. Interactionists: labels and streaming.","Separate factors inside school from factors outside school.",`
+Who studied 'the lads' in Learning to Labour?|Willis|Durkheim|Ball|Halsey|A counter-school culture.
+The hidden curriculum is|values learnt without being formally taught|subjects that only some students can choose|lessons taught outside of school hours|exam content that teachers keep secret|For example, obedience.
+The correspondence principle, where school mirrors work, is from|Bowles and Gintis|Davis and Moore|Young and Willmott|Delphy and Leonard|A Marxist idea.
+Durkheim thought schools mainly|teach shared values and build solidarity|keep working-class pupils down|serve the interests of men|label pupils unfairly|A functionalist view.
+Parsons saw school as a bridge between|the family and wider society|primary and secondary school|the rich and the poor|work and retirement|It judges everyone by the same standards.
+Meritocracy means|rewards come from ability and effort|rewards come from family wealth|everyone gets the same reward|teachers choose who succeeds|Marxists call it a myth.
+Ball's study of Beachside Comprehensive looked at|banding and its effect on pupils|private tuition and exam results|the subjects chosen by girls|school meals and attendance|Pupils' behaviour changed with their band.
+Halsey's research found that|class affected chances of educational success|gender no longer mattered in schools|all classes had equal chances of success|streaming helped every pupil equally|Middle and upper-class boys had better chances.
+A self-fulfilling prophecy is when|a label comes true because it is believed|a teacher predicts exam questions|a pupil always ignores their label|a school changes its uniform rules|Labelled pupils may live up to the label.
+Which is an outside-school factor?|Lack of money at home|Teacher labelling|Streaming|The school's ethos|Material deprivation.
+Cultural capital means|knowledge and tastes that help children succeed|money saved to pay for university fees|a school's budget for trips and arts|the subjects on the National Curriculum|Linked to middle-class advantage.
+Marketisation of education includes|league tables and parental choice|removing all school inspections|every pupil going to the same school|teachers choosing pupils' jobs|Schools compete for pupils.`);
+ADD("soc","4 Crime and deviance","Crime breaks the law. Deviance breaks social norms. What counts changes over time and place.","Official statistics miss crime that is not reported or not recorded.",`
+Who linked strain between goals and means to deviance?|Merton|Becker|Carlen|Heidensohn|Strain theory.
+Labelling theory is most linked to|Becker|Merton|Durkheim|Parsons|Deviance depends on the reaction.
+Which act is deviant but not usually illegal in the UK?|Talking loudly in a library|Shoplifting|Burglary|Driving with no insurance|It breaks a norm, not a law.
+In Merton's theory, an 'innovator'|accepts the goals but uses illegal means|rejects both the goals and the means|accepts both the goals and the means|replaces goals and means with new ones|For example, stealing to get rich.
+Albert Cohen explained working-class delinquency through|status frustration|biological differences|gender socialisation|the glass ceiling|Boys gain status in a subculture.
+Heidensohn argued women commit less crime because|they are controlled more at home, work and in public|they are born less able to break the law|the police never arrest women for crimes|they always have better-paid jobs than men|Control theory.
+Carlen studied|working-class women who had offended|middle-class boys at grammar school|police officers in training|young men in street gangs|She looked at the 'class deal' and 'gender deal'.
+The chivalry thesis says women may be|treated more leniently by the justice system|treated more harshly than men in every case|more likely to be victims of fraud|less likely to report a crime|Male officials may be protective.
+The 'dark figure' of crime is|crime missing from official statistics|crime that takes place at night|crime by organised gangs only|the number of people in prison|Not reported or not recorded.
+A victim survey asks people about|crimes they have experienced|crimes they have committed|their views on prison food|their contact with teachers|Self-report studies ask about offending.
+White-collar crime is|committed by people in respected jobs|always violent street crime|committed only by young people|crime against office buildings|Often under-reported.
+Durkheim argued some crime can be functional because|it reminds people of shared rules|it always makes people richer|it reduces the prison population|it makes the police unnecessary|Punishment reinforces values.`);
+ADD("soc","5 Social stratification","Stratification means society is layered by class, gender, ethnicity, age and more. Life chances differ by layer.","Wealth is what you own. Income is money coming in.",`
+Davis and Moore argued inequality is needed because|the most important jobs need high rewards|the ruling class exploits the workers|men benefit from women's low pay|people are poor because of bad luck|A functionalist view.
+Life chances are|your opportunities for things like health and education|the number of years you are expected to live|the chance of winning money|your chances of having children|Weber's term.
+Relative poverty means|being poor compared with others in society|having no food, water or shelter|being poorer than your parents were|living in a poor country|Absolute poverty is lacking basic needs.
+Townsend measured poverty using|a deprivation index|a prison survey|a school league table|birth certificates|He looked at relative deprivation.
+Murray's 'underclass' idea blames poverty on|welfare dependency and people's values|low wages paid by employers|discrimination by landlords|the way capitalism works|A New Right view, strongly criticised.
+Walby is known for work on|patriarchy|poverty indexes|school subcultures|white-collar crime|She set out six patriarchal structures.
+Devine's study of car workers in Luton looked at|whether workers had become middle class|why workers turned to crime|how workers' children did at school|whether workers trusted the police|She revisited the affluent worker idea.
+Social mobility is|moving between social classes|moving from one town to another|having access to a car|changing from school to college|Up or down.
+The glass ceiling is|an unseen barrier to promotion|a law limiting top salaries|a limit on hours worked|a rule about office design|Often used about women at work.
+Which is wealth rather than income?|Owning a house|A monthly wage|A state pension|Universal Credit|Wealth is assets.
+Marx defined class by|ownership of the means of production|a person's level of education|the area where a person lives|a person's age and gender|Owners and non-owners.
+Feminists point to the gender pay gap as evidence of|inequality between men and women|equality having been achieved|a fair reward for ability|class no longer mattering|It compares average pay.`);
+ADD("soc","6 Research methods","Quantitative data is numbers. Qualitative data is words and meanings. Every method trades reliability against depth.","Validity is truthfulness. Reliability is repeatability.",`
+Which method is usually most reliable?|Closed questionnaire|Unstructured interview|Participant observation|Personal diary|Easy to repeat.
+Which method usually gives the most detail?|Unstructured interview|Closed questionnaire|Official statistics|Structured interview|The person can explain in their own words.
+Validity means the data|gives a true picture|can be repeated exactly|comes from a large group|is made up of numbers|Reliability is about repeating.
+A sampling frame is|a list from which a sample is chosen|a group of people who refuse to answer|the questions used in an interview|the results shown in a table|For example, a school register.
+Choosing every 10th name from a list is|systematic sampling|quota sampling|snowball sampling|stratified sampling|A regular interval.
+Asking participants to pass you on to others is|snowball sampling|random sampling|systematic sampling|stratified sampling|Useful for hard-to-reach groups.
+In covert observation|people do not know they are being studied|people have agreed to be studied|the researcher stays outside the room|only official records are used|It raises ethical problems.
+Informed consent means|people agree, knowing what the study involves|people are paid to take part in a study|results are published with full names|parents always answer for the child|Under-16s usually need parental consent too.
+A pilot study is|a small trial run|the final report|a study of travel|a very large survey|It finds problems early.
+Which is secondary data?|Official statistics|Your own interviews|Your own survey|Your own observation|Someone else collected it.
+A longitudinal study|follows the same group over time|compares countries at one moment|uses only very long questionnaires|studies one person for one day|Shows change, but people drop out.
+The Hawthorne effect is when|people change because they are being watched|people forget what they did last week|the sample is too small to be useful|the interviewer writes answers down wrongly|Lowers validity.`);
+// Science calculations with new numbers every time. Answers are typed.
+const near=(a,...w)=>{a=+(+a).toFixed(3);const s=[];for(const x of [...w,a*2,a/2,a*10,a+1,a+2,a*3]){const v=+(+x).toFixed(3);if(v!==a&&v>0&&!s.includes(v))s.push(v);if(s.length===3)break}return[String(a),s.map(String)]};
+const calc=(t,a,w,why)=>{const [x,y]=near(a,...w);return[t,x,y,why]};
+const GEN=(name,note,watch,...fs)=>BANK.push(["sci",name,note,watch,[],()=>pick(fs)()]);
+GEN("B1 Calculations: magnification","Magnification = image size / actual size. 1 mm = 1000 micrometres.","Put both sizes in the same unit first.",
+()=>{const m=pick([100,200,400,500]),a=pick([10,20,30,50,80]);const i=m*a/1000;return calc(`A cell is ${a} micrometres wide. Its image is ${i} mm wide. Magnification?`,m,[i/a,m*10,m/10],`${i} mm = ${i*1000} micrometres, then / ${a}.`)},
+()=>{const m=pick([100,200,400]),a=pick([10,20,40,50]);const i=m*a/1000;return calc(`An image is ${i} mm wide at x${m} magnification. Actual size in micrometres?`,a,[a/1000,a*10,i*m],`${i} mm = ${i*1000} micrometres, then / ${m}.`)});
+GEN("C3 Calculations: moles and concentration","Moles = mass / Mr. Concentration (g/dm3) = mass / volume in dm3. 1 dm3 = 1000 cm3.","Convert cm3 to dm3 by dividing by 1000.",
+()=>{const [f,M]=pick([["CO2",44],["H2O",18],["NaOH",40],["CaCO3",100],["MgO",40],["O2",32]]),n=pick([.1,.2,.5,2,3]);return calc(`How many moles are in ${+(M*n).toFixed(1)} g of ${f}? (Mr = ${M})`,n,[1/n,M*n*M,n*10],`${+(M*n).toFixed(1)} / ${M}.`)},
+()=>{const [f,M]=pick([["CO2",44],["H2O",18],["NaOH",40],["CaCO3",100],["MgO",40]]),n=pick([.1,.25,.5,2,4]);return calc(`Mass in g of ${n} mol of ${f}? (Mr = ${M})`,M*n,[M/n,M+n,M],`${n} x ${M}.`)},
+()=>{const v=pick([100,200,250,500]),c=pick([4,8,12,20,40]);const m=c*v/1000;return calc(`${m} g is dissolved in ${v} cm3 of water. Concentration in g/dm3?`,c,[m/v,m*v,c/10],`${v} cm3 = ${v/1000} dm3, then ${m} / ${v/1000}.`)},
+()=>{const n=pick([.1,.2,.5,2]);const m=24*n;return calc(`2Mg + O2 -> 2MgO. What mass of MgO in g forms from ${+m.toFixed(1)} g of Mg? (Ar: Mg 24, O 16)`,40*n,[80*n,m,56*n],`${n} mol Mg makes ${n} mol MgO. x 40.`)},
+()=>{const n=pick([.1,.2,.5]);return calc(`CaCO3 -> CaO + CO2. What mass of CO2 in g forms from ${100*n} g of CaCO3? (Mr: CaCO3 100, CO2 44)`,44*n,[56*n,100*n,440*n],`${n} mol of each. ${n} x 44.`)},
+()=>{const mg=pick([.1,.2,.3]),h=mg*pick([1,1.5]);return calc(`Mg + 2HCl -> MgCl2 + H2. ${mg} mol of Mg reacts with ${+h.toFixed(2)} mol of HCl. How many moles of H2 form?`,h/2,[mg,h,h*2],`${mg} mol Mg needs ${+(2*mg).toFixed(2)} mol HCl, so HCl is limiting. H2 = HCl / 2.`)});
+GEN("C6 Calculations: rates","Mean rate = amount changed / time. For a rate at one moment, use the gradient of a tangent.","Give the unit: cm3/s for gas volume, g/s for mass.",
+()=>{const t=pick([10,20,25,40,50]),r=pick([.4,.8,1.2,1.6,2]);return calc(`${+(r*t).toFixed(1)} cm3 of gas forms in ${t} s. Mean rate in cm3/s?`,r,[1/r,r*t*t,r*10],`${+(r*t).toFixed(1)} / ${t}.`)},
+()=>{const x=pick([10,20,30]),dx=pick([10,20,40]),g=pick([.2,.5,1.5]);const y=pick([12,20,30]);return calc(`A tangent goes through (${x} s, ${y} cm3) and (${x+dx} s, ${+(y+g*dx).toFixed(1)} cm3). Rate in cm3/s?`,g,[1/g,(y+g*dx)/(x+dx),g*dx],`Change in y / change in x = ${+(g*dx).toFixed(1)} / ${dx}.`)});
+GEN("P1 Calculations: energy and efficiency","Ek = 0.5mv2. Ep = mgh. Efficiency = useful output / total input. The equation sheet is given in the 2027 exams, so practise choosing and rearranging.","Square only the speed, not the whole answer.",
+()=>{const m=pick([2,4,10,60,800]),v=pick([2,3,5,10,20]);return calc(`Mass ${m} kg, speed ${v} m/s. Kinetic energy in J?`,.5*m*v*v,[m*v*v,.5*m*v,(.5*m*v)**2],`0.5 x ${m} x ${v}^2.`)},
+()=>{const m=pick([2,5,50]),h=pick([2,3,10,20]);return calc(`A ${m} kg object is lifted ${h} m. Energy gained in J? (g = 9.8 N/kg)`,m*9.8*h,[m*h,.5*m*h*h,m*9.8+h],`${m} x 9.8 x ${h}.`)},
+()=>{const m=pick([2,4,10]),v=pick([3,4,5,6,10]);const E=.5*m*v*v;return calc(`A ${m} kg object has ${E} J of kinetic energy. Speed in m/s?`,v,[v*v,E/m,2*v],`v2 = 2 x ${E} / ${m} = ${v*v}, then square root.`)},
+()=>{const i=pick([200,500,800,2000]),e=pick([20,35,60,75]);return calc(`A device takes in ${i} J and usefully transfers ${i*e/100} J. Efficiency as a percentage?`,e,[100-e,e/100,i*e/100],`${i*e/100} / ${i} x 100.`)},
+()=>{const m=pick([.5,1,2]),t=pick([5,10,20]),c=pick([900,390,4200]);return calc(`Energy in J to heat ${m} kg by ${t} °C, if c = ${c} J/kg°C?`,m*c*t,[c*t/m,m*c,c*t],`${m} x ${c} x ${t}.`)});
+GEN("P2 Calculations: electricity","Q = It. V = IR. P = IV. P = I2R. E = Pt.","Change minutes to seconds and kW to W.",
+()=>{const I=pick([.5,2,3,4]),R=pick([3,5,6,12]);return calc(`Current ${I} A flows through ${R} ohms. Potential difference in V?`,I*R,[R/I,I/R,I+R],`${I} x ${R}.`)},
+()=>{const I=pick([2,3,5]),t=pick([2,3,5]);return calc(`A current of ${I} A flows for ${t} minutes. Charge in C?`,I*t*60,[I*t,I*60/t,t*60/I],`${I} x ${t*60} s.`)},
+()=>{const I=pick([2,3,4,5]),R=pick([10,20,50]);return calc(`Power in W when ${I} A flows through ${R} ohms?`,I*I*R,[I*R,I*R*R,R/I],`I2R = ${I}^2 x ${R}.`)},
+()=>{const P=pick([2,3,1.5]),t=pick([2,5,10]);return calc(`A ${P} kW kettle runs for ${t} minutes. Energy in kJ?`,P*t*60,[P*t,P*t*60000,P*60/t],`${P} kW x ${t*60} s gives kJ.`)},
+()=>{const V=230,I=pick([2,4,10]);return calc(`An appliance on the 230 V mains draws ${I} A. Power in W?`,V*I,[V/I,V+I,V*I*I],`230 x ${I}.`)});
+GEN("P5 Calculations: forces and motion","F = ma. W = Fs. v2 - u2 = 2as. Momentum = mv (Higher). Total momentum stays the same in a closed system.","Rearrange first, then put the numbers in.",
+()=>{const m=pick([2,5,50,1200]),a=pick([2,3,4,5]);return calc(`Resultant force in N to accelerate ${m} kg at ${a} m/s2?`,m*a,[m/a,m+a,m*a*9.8],`${m} x ${a}.`)},
+()=>{const u=pick([0,2,5]),a=pick([2,3,4]),t=pick([2,3,5]);return calc(`Speed goes from ${u} m/s to ${u+a*t} m/s in ${t} s. Acceleration in m/s2?`,a,[(u+a*t)/t+(u?0:1),a*t,a*t*t],`(${u+a*t} - ${u}) / ${t}.`)},
+()=>{const [u,v,a]=pick([[0,10,5],[0,20,4],[5,15,2],[10,20,3],[0,12,6]]);return calc(`A car goes from ${u} m/s to ${v} m/s with acceleration ${a} m/s2. Distance in m?`,(v*v-u*u)/(2*a),[(v*v-u*u)/a,(v-u)/a,(v-u)**2/(2*a)+1],`(${v*v} - ${u*u}) / (2 x ${a}).`)},
+()=>{const m=pick([2,3,4]),v=pick([4,6,10]),k=pick([1,2,3]);return calc(`A ${m} kg trolley at ${v} m/s hits a still ${m*k} kg trolley and they stick. Speed after in m/s?`,v/(1+k),[v,v/k+(k===1?1:0),v*(1+k)],`Momentum ${m*v} kg m/s, total mass ${m+m*k} kg.`)},
+()=>{const F=pick([20,50,300]),s=pick([2,5,8]);return calc(`A force of ${F} N moves an object ${s} m. Work done in J?`,F*s,[F/s,F+s,F*s*s],`${F} x ${s}.`)});
+GEN("P6 Calculations: waves","Wave speed = frequency x wavelength. Period = 1 / frequency.","Turn kHz into Hz and cm into m.",
+()=>{const f=pick([2,5,50,200]),l=pick([.5,2,3,1.5]);return calc(`Frequency ${f} Hz, wavelength ${l} m. Wave speed in m/s?`,f*l,[f/l,l/f,f+l],`${f} x ${l}.`)},
+()=>{const l=pick([.5,2,.2]),f=pick([170,340,660]);const v=f*l;return calc(`A wave travels at ${+v.toFixed(1)} m/s with wavelength ${l} m. Frequency in Hz?`,f,[v*l,l/v*1000,v],`${+v.toFixed(1)} / ${l}.`)},
+()=>{const f=pick([2,4,5,10,20,50]);return calc(`A wave has frequency ${f} Hz. Period in s?`,1/f,[f,10/f,60/f],`1 / ${f}.`)});
+ADD("sci","C4 Equations: ionic and half equations (Higher)","OIL RIG: oxidation is loss of electrons, reduction is gain. Charges and atoms must both balance.","At the cathode, positive ions gain electrons.",`
+Half equation for copper forming at the cathode|Cu2+ + 2e- -> Cu|Cu -> Cu2+ + 2e-|Cu2+ -> Cu + 2e-|Cu2+ + e- -> Cu|Two positive charges need two electrons.
+Half equation for chlorine forming at the anode|2Cl- -> Cl2 + 2e-|Cl2 + 2e- -> 2Cl-|Cl- + e- -> Cl|2Cl- + 2e- -> Cl2|Chloride ions lose electrons.
+Half equation for hydrogen forming at the cathode|2H+ + 2e- -> H2|H2 -> 2H+ + 2e-|2H+ -> H2 + 2e-|H+ + 2e- -> H2|Hydrogen ions gain electrons.
+Ionic equation for neutralisation|H+ + OH- -> H2O|Na+ + Cl- -> NaCl|2H+ + O2- -> H2O2|H2 + O2 -> H2O|Acid H+ meets alkali OH-.
+Mg + Cu2+ -> Mg2+ + Cu. What is oxidised?|Magnesium atoms|Copper ions|Copper atoms|Magnesium ions|Mg loses two electrons.
+Zn + Fe2+ -> Zn2+ + Fe. What is reduced?|Iron ions|Zinc atoms|Zinc ions|Iron atoms|Fe2+ gains two electrons.
+Aluminium forms at the cathode. Its half equation is|Al3+ + 3e- -> Al|Al -> Al3+ + 3e-|Al3+ + 2e- -> Al|Al3+ -> Al + 3e-|Three charges need three electrons.
+Oxygen forms from oxide ions by|2O2- -> O2 + 4e-|O2 + 4e- -> 2O2-|O2- -> O2 + 2e-|2O2- + 4e- -> O2|Each oxide ion loses two electrons.
+Electrolysis of sodium chloride solution gives which gas at the cathode?|Hydrogen|Sodium|Chlorine|Oxygen|Sodium is more reactive than hydrogen.
+A strong acid is one that|fully ionises in water|always has a high concentration|partly ionises in water|has a pH above 7|Strength is not the same as concentration.`);
+ADD("sci","C6 Equilibrium shifts (Higher)","If you change a system at equilibrium, it shifts to oppose the change (Le Chatelier).","More gas molecules on one side? Higher pressure moves it to the other side.",`
+The forward reaction is exothermic. Raising the temperature gives|less product|more product|the same amount of product|no reaction at all|It shifts in the endothermic direction.
+N2 + 3H2 <-> 2NH3. Raising the pressure gives|more ammonia|less ammonia|the same yield of ammonia|more nitrogen|4 gas molecules become 2.
+H2 + I2 <-> 2HI (all gases). Raising the pressure|does not move the equilibrium|moves it to the right|moves it to the left|stops the reaction|2 gas molecules on each side.
+Adding more reactant moves equilibrium|towards the products|towards the reactants|nowhere|back to the start|It uses up the extra reactant.
+A catalyst added to an equilibrium|gets it there faster, same yield|increases the yield of product|moves equilibrium to the left|raises the temperature needed|Both directions speed up equally.
+Removing product as it forms gives|more product overall|less product overall|no change at all|only reactants|It shifts to replace what was removed.
+Equilibrium can only be reached in|a closed system|an open beaker|a vacuum|a solid|Nothing can escape.`);
+ADD("eng","Language: what each skill needs","Language questions reward method, effect and evidence. Structure means how the whole text is ordered, not word choice.","Never write 'this makes the reader want to read on'. Say what the reader now knows, fears or expects.",`
+A question about structure wants you to discuss|shifts in focus, time or viewpoint|similes, metaphors and adjectives|spelling, punctuation and grammar|whether you enjoyed the extract|For example, zooming from a town to one window.
+Which comment explains effect best?|'Clawed' makes the rain sound like an animal trying to get in|'Clawed' is a verb which makes the reader want to read on|'Clawed' is an effective word that creates a good image|'Clawed' is used by the writer to describe the rain|It says what the word suggests and why it matters.
+When comparing two writers' views, you should|compare their attitudes and how they show them|write about one, then retell the other|say which text is longer or older|list the techniques in each text|Attitude first, method as proof.
+In a summary question you should not|analyse language techniques|use details from both texts|make inferences from the texts|explain differences|Summary is about content and inference.
+A cyclical structure means the text|ends where it began|has no clear ending|is told backwards|repeats every sentence|Often shows change, or that nothing changed.
+'I agree to a large extent' should be followed by|evidence, method and why|a summary of the plot|a new, unrelated topic|your favourite quotation|Evaluation needs reasons.
+Which sentence is punctuated correctly?|The door was open; nobody was home.|The door was open, nobody was home.|The door was open nobody was home.|The door; was open nobody was home.|A comma alone cannot join two sentences.
+Which is correct?|The girls' coats were wet.|The girls coat's were wet.|The girl's coats' were wet.|The girls coats' were wet.|More than one girl: apostrophe after the s.
+Which opening shows rather than tells?|His knuckles whitened on the rail|He was very nervous that day|It was a scary situation for him|He felt a lot of fear inside|The detail lets the reader work it out.
+Best use of five minutes before a writing task|Plan a beginning, a shift and an ending|Write the first page straight away|Count how many lines you have|Copy out the question neatly|Marks reward organisation.`);
+// Longer, more believable wrong answers where the right one stood out.
+const BETTER={
+"'Who wants their child to breathe filthy air?' is":["an imperative","an expert opinion","a list of three"],
+"Best way to use a quotation":["Long, copied out on a separate line","Listed at the end of your answer","One quotation for the whole essay"],
+"What do the children Ignorance and Want represent?":["Scrooge's unhappy childhood","The Cratchit family's future","The dangers of celebrating"],
+"Fezziwig mainly shows":["how money ruins a friendship","why Scrooge fears poverty","how strict employers succeed"],
+"Why does Belle end the engagement?":["He has moved abroad for his work","Her family has forbidden the match","He has fallen in love with another"],
+"What news does Birling celebrate at the start?":["Eric's promotion at the works","His own knighthood being awarded","The opening of a new factory"],
+"Why did Birling sack Eva Smith?":["She was caught stealing from the works","She was often late and rude to staff","She complained about Sheila in the shop"],
+"Who does Mrs Birling blame, without knowing it is Eric?":["The owner of the shop","Eva's own parents","The other charity members"],
+"How does the play end?":["The Inspector returns and arrests Birling","Eric and Sheila leave home for good","Gerald and Sheila announce a wedding date"],
+"A poem spoken by one invented speaker to a silent listener is":["a Petrarchan sonnet","a narrative ballad","an elegy for the dead"],
+"Bacterial DNA is found in":["a nucleus and ribosomes","the cell wall","mitochondria"],
+"Osmosis is the movement of":["any particle against a concentration gradient","dissolved solute using energy from respiration","gases through the stomata of a leaf"],
+"A stem cell can":["only make copies of red blood cells","divide once and then dies","never divide after birth"],
+"A villus is adapted for absorption by having":["a thick wall and few capillaries","a small surface area and long path","many layers of cells for protection"],
+"Lipase turns fats into":["amino acids and water","glucose and maltose","starch and glycerol"],
+"What does bile do?":["Digests protein and makes acid","Turns starch into simple sugars","Absorbs water and kills bacteria"],
+"Transpiration is faster when it is":["cold, still and humid","warm, still and humid","dark, cold and windy"],
+"A vaccine contains":["antibiotics that kill the pathogen","white blood cells from a donor","a full dose of a live pathogen"],
+"In a double-blind trial, who knows who has the placebo?":["The patients but not the doctors","The doctors but not the patients","Both the patients and the doctors"],
+"Preclinical testing uses":["healthy human volunteers","patients with the disease","members of the general public"],
+"Fermentation in yeast makes":["lactic acid and water","glucose and oxygen","carbon dioxide and water"],
+"Order in a reflex arc":["Motor, relay, sensory neurone","Relay, sensory, motor neurone","Sensory, motor, relay neurone"],
+"Meiosis produces":["two identical cells with all the chromosomes","four identical cells with all the chromosomes","two different cells with double the chromosomes"],
+"A gene is":["a whole chromosome from one parent","a protein that is made from DNA","a cell containing half the DNA"],
+"Selective breeding can cause":["much more variation in the group","brand new species within a day","resistance to every disease"],
+"A community is":["all the members of one species","the non-living parts of a habitat","only the plants found in a habitat"],
+"A transect shows":["the exact total population of an area","which organisms eat each other","how carbon moves between organisms"],
+"Ionic compounds conduct when":["solid or powdered","cooled or frozen","solid or molten"],
+"Simple molecules have low boiling points because of":["weak covalent bonds inside molecules","free electrons between the layers","strong forces between the ions"],
+"Diamond is hard because each carbon forms":["three bonds with layers that slide","weak bonds between its layers","ionic bonds with other atoms"],
+"Alloys are harder than pure metals because":["all the atoms are now exactly the same size","the metal atoms form strong covalent bonds","the layers can slide over each other more easily"],
+"Graphene is":["a type of small diamond","an ionic compound of carbon","a ball made of 60 atoms"],
+"Acid + carbonate gives":["salt + hydrogen + oxygen","salt + water + hydrogen","salt + oxygen + water"],
+"Raising temperature speeds reactions because collisions are":["less frequent but more energetic","more frequent but less energetic","slower and better aimed"],
+"Smaller pieces react faster because of a larger":["mass to volume ratio","activation energy for collisions","number of moles overall"],
+"A catalyst works by":["raising the temperature","increasing the concentration","adding energy to products"],
+"Mean rate equals":["time / amount changed","amount changed x time","time - amount changed"],
+"At equilibrium":["both of the reactions have stopped","all reactants have become products","the amounts of each must be equal"],
+"Longer hydrocarbons are":["less viscous and more flammable","runnier with lower boiling points","easier to ignite and burn"],
+"A formulation is":["a pure compound with a fixed melting point","an element used to make medicines","a mixture made by accident"],
+"Test for hydrogen":["A glowing splint relights at once","Limewater turns from clear to cloudy","Damp litmus paper is bleached white"],
+"Test for oxygen":["Burning splint gives a squeaky pop","Turns limewater cloudy","Bleaches damp litmus paper"],
+"Test for carbon dioxide":["Glowing splint relights","Litmus paper is bleached","Splint gives a squeaky pop"],
+"CO2 decreased because it":["escaped from Earth into space","reacted to become nitrogen gas","was used up by burning fuels"],
+"Greenhouse gases absorb":["all of the sunlight reaching Earth","only short wavelength radiation from the Sun","sound waves travelling through air"],
+"Acid rain is caused by":["carbon monoxide and soot","methane and water vapour","argon and nitrogen gas"],
+"Fresh water is usually treated by":["distillation then cooling","cracking then filtration","electrolysis then drying"],
+"A life cycle assessment studies":["the price of a product from shop to customer","how long a product lasts before it breaks","the profit made at each stage of production"],
+"Sewage treatment includes":["cracking, distillation and cooling","electrolysis, filtering and drying","chromatography and evaporation"],
+"In series, the current is":["shared between components","different in each component","largest near the battery"],
+"Earth wire colour":["Brown and blue","Blue and yellow","Green and brown"],
+"Changes of state are":["chemical and permanent","chemical and reversible","physical and permanent"],
+"During melting, temperature":["rises steadily","falls slowly","rises, then falls"],
+"An alpha particle is":["a fast electron from the nucleus","one proton and one electron","two neutrons and two electrons"],
+"A beta particle is":["two protons and two neutrons","an electromagnetic wave from the nucleus","a slow neutron from the nucleus"],
+"Contamination is":["being exposed to radiation from outside","a nucleus splitting into smaller parts","radiation being blocked by a lead screen"],
+"Stopping distance equals":["braking minus thinking distance","reaction time plus speed","speed multiplied by mass"],
+"Newton's third law pairs are":["equal, opposite and on the same object","unequal, opposite and on different objects","equal, in the same direction and together"],
+"UV radiation can cause":["broken bones and bruising","hearing loss over time","radio interference in the skin"],
+"Test for sugar (reducing)":["Add iodine solution and wait","Add Biuret solution and shake","Bubble it through limewater"],
+"Repeating and taking a mean":["removes every error from the results","corrects a zero error on the balance","changes the independent variable"],
+"The problem of evil challenges belief that God is":["one being in three persons","the creator of the universe","present outside of time"],
+"Greater jihad is":["a pilgrimage made to Makkah","fighting to defend the faith","fasting through Ramadan"],
+"Lending at very high interest":["Charitable giving","Fair trade lending","Ethical investment"],
+"Moving people by force to exploit them":["Economic migration","Seeking asylum","Missionary work"],
+"Right to practise and speak about faith":["Freedom from all religion","Positive discrimination","Stewardship and dominion"],
+"The widow at the treasury gave":["a tenth of her income","nothing, as she was poor","a large sum of silver"],
+"Who was healed after touching Jesus' cloak?":["A man with an evil spirit","A blind man near Jericho","A paralysed man on a mat"]};
+for(const b of BANK)for(const x of b[4])if(BETTER[x[0]]){x.splice(2,3,...BETTER[x[0]]);x.used=1}
+const MISSED=Object.keys(BETTER).filter(k=>!BANK.some(b=>b[4].some(x=>x[0]===k)));
+// More written questions
+for(let i=EXAM.length-1;i>=0;i--)if(["bus","soc"].includes(EXAM[i][0]))EXAM.splice(i,1);
+const CASE=["Makes a clear point","Develops it: 'this means... which leads to...'","Uses facts from the case, not general theory","Keeps to the question's focus (such as sales or profit)"];
+const REC=[...CASE,"Weighs up the other option","Ends with a justified choice that depends on this business"];
+const S4=["Identifies the point clearly","Explains it with a developed reason","Uses a correct sociological term or example"];
+EXAM.push(
+["bus","1 Real world: ownership (6 marks)",6,8,"Dev runs a phone repair stall as a sole trader. Demand is growing and he wants to open two shops. He is thinking about becoming a private limited company.","Analyse the benefits to Dev of becoming a private limited company.",CASE],
+["bus","1 Real world: location (9 marks)",9,12,"Amira runs a successful cafe as a sole trader. She wants to open a second one, either in a busy shopping centre with high rent or on a quiet street near a college.","Recommend which location Amira should choose. Justify your answer.",REC],
+["bus","2 Influences: interest rates (6 marks)",6,8,"BrightHomes sells sofas costing £900 to £2,500. Most customers pay with credit. The business has a £200,000 variable rate loan. Interest rates have just risen.","Analyse the effect of the rise in interest rates on BrightHomes.",CASE],
+["bus","2 Influences: ethics (9 marks)",9,12,"A clothing firm can keep its cheap overseas supplier, which pays workers very little, or switch to a fair-pay supplier that costs 15% more. Its customers are mainly teenagers looking for low prices.","Recommend whether the firm should switch supplier. Justify your answer.",REC],
+["bus","3 Operations: just in time (9 marks)",9,12,"A bike maker stores three months of parts in a warehouse that costs £4,000 a month. Its main supplier delivered late twice last year. The manager is considering just in time.","Recommend whether the business should change to just in time. Justify your answer.",REC],
+["bus","4 HR: motivation (6 marks)",6,8,"Staff at a small bakery keep leaving. The owner is considering paying a bonus.","Analyse how a bonus could affect the bakery.",CASE],
+["bus","4 HR: recruitment (9 marks)",9,12,"A hotel needs a new restaurant manager. It could promote its head waiter, who has worked there six years, or advertise outside. Recent reviews say the menu and service feel out of date.","Recommend whether the hotel should recruit internally or externally. Justify your answer.",REC],
+["bus","5 Marketing: pricing (9 marks)",9,12,"A start-up has made a reusable water bottle that tracks how much you drink. No rival sells one yet. It cost £60,000 to develop.","Recommend whether the business should use price skimming or price penetration. Justify your answer.",REC],
+["bus","6 Finance: break-even (6 marks)",6,10,"A candle maker has fixed costs of £3,600 a month. Each candle sells for £12 and has a variable cost of £4. It sells 500 a month. Rent is about to rise by £800 a month.","Calculate break-even before and after the rent rise, then analyse what the rise means for the business.",["Before: 3,600 / 8 = 450 candles","After: 4,400 / 8 = 550 candles","Margin of safety was 50 candles","Now 50 below break-even, so a £400 monthly loss","Suggests a sensible response, such as raising price or sales","Explains a drawback of that response"]],
+["bus","6 Finance: evaluate growth (12 marks)",12,16,"A family bakery made £18,000 net profit last year and has £6,000 in the bank. It needs £50,000 to open a second shop. It could take a five-year bank loan or bring in a partner who would own 40%.","Evaluate which source of finance would be best for the bakery.",[...REC,"Uses the figures (£18,000, £6,000, £50,000, 40%)","Says what the decision depends on"]],
+["soc","1 Approach: socialisation (4 marks)",4,5,"","Identify and explain one way the family socialises children.",S4],
+["soc","2 Families: nuclear family (12 marks)",12,15,"","Discuss how far sociologists would agree that the nuclear family benefits all its members.",[...SOC,"Possible names: Parsons, Zaretsky, Delphy and Leonard"]],
+["soc","2 Families: conjugal roles (12 marks)",12,15,"","Discuss how far sociologists would agree that roles within the family are now equal.",[...SOC,"Possible names: Young and Willmott, Oakley"]],
+["soc","2 Families: divorce (4 marks)",4,5,"","Identify and explain one reason for the rise in divorce since the 1960s.",S4],
+["soc","3 Education: preparing for work (12 marks)",12,15,"","Discuss how far sociologists would agree that the main role of education is to prepare young people for work.",[...SOC,"Possible names: Durkheim, Parsons, Bowles and Gintis, Willis"]],
+["soc","3 Education: factors in school (12 marks)",12,15,"","Discuss how far sociologists would agree that processes within schools are the main reason for differences in achievement.",[...SOC,"Possible names: Ball, Willis, Halsey","Contrasts inside and outside school factors"]],
+["soc","4 Crime: gender (12 marks)",12,15,"","Discuss how far sociologists would agree that women commit less crime because they are more closely controlled.",[...SOC,"Possible names: Heidensohn, Carlen","Considers the chivalry thesis and the dark figure"]],
+["soc","4 Crime: causes (12 marks)",12,15,"","Discuss how far sociologists would agree that crime is caused by people being unable to achieve society's goals.",[...SOC,"Possible names: Merton, Albert Cohen, Becker"]],
+["soc","5 Stratification: inequality (12 marks)",12,15,"","Discuss how far sociologists would agree that inequality is necessary for society.",[...SOC,"Possible names: Davis and Moore, Marx, Weber"]],
+["soc","5 Stratification: poverty (12 marks)",12,15,"","Discuss how far sociologists would agree that poverty is caused by the way society is organised.",[...SOC,"Possible names: Townsend, Murray, Marx"]],
+["soc","6 Methods: interviews (4 marks)",4,5,"","Identify and explain one advantage of using unstructured interviews to study experiences of being a victim of crime.",[...S4,"Links the method to this sensitive topic"]],
+["eng","Macbeth: guilt (Act 5)",34,50,"Out, damned spot! out, I say! One: two: why, then, 'tis time to do't. Hell is murky! Fie, my lord, fie! a soldier, and afeard?","Starting with this extract, how does Shakespeare present guilt in Macbeth? Write about the extract and the play as a whole.",ARG],
+["eng","A Christmas Carol: poverty (Stave 1)",30,45,"\"Are there no prisons?\" asked Scrooge.\n\"Plenty of prisons,\" said the gentleman, laying down the pen again.\n\"And the Union workhouses?\" demanded Scrooge. \"Are they still in operation?\"","Starting with this extract, how does Dickens present attitudes to the poor? Write about the extract and the novel as a whole.",ARG],
+["eng","An Inspector Calls: Sheila",34,45,"","How far does Priestley present Sheila as a character who changes in An Inspector Calls?",ARG],
+["eng","An Inspector Calls: age",34,45,"","How does Priestley explore differences between the older and younger generations in An Inspector Calls?",ARG],
+["eng","Language: describe a place",40,45,"","Describe a place that was once busy and is now empty.",["One place, seen in detail","A clear shift, such as then to now or far to near","Imagery that is not cliched","Precise verbs instead of piles of adjectives","Varied sentence lengths and openings","An ending that links back to the start","Accurate full stops, commas and apostrophes"]],
+["eng","Language: school viewpoint",40,45,"","'Homework does more harm than good.' Write a letter to a headteacher giving your view.",["Sounds like a letter to that reader","A line of argument that builds","Answers the other side","Rhetorical methods used with purpose","Linked paragraphs","Varied sentences and accurate punctuation"]]);
+for(const [t,qn,l] of [
+["B3 Vaccination","Explain how a vaccine protects someone from a disease.",["Dead or inactive pathogen is injected","White blood cells respond to its antigens","They make specific antibodies","Memory cells remain","On infection, antibodies are made faster and in larger amounts","The pathogen is destroyed before illness"]],
+["B4 Limiting factors","Explain how light intensity, carbon dioxide and temperature can limit the rate of photosynthesis.",["More light raises the rate at first","Then another factor limits it and the graph levels off","More carbon dioxide raises the rate up to a point","Warmer means faster enzymes and collisions","Too hot and enzymes denature","Greenhouse example with cost against extra growth"]],
+["B7 Biodiversity","Explain how human activity reduces biodiversity and how this can be limited.",["Deforestation or peat removal destroys habitats","Pollution of water, air or land","Global warming changes distribution","Breeding programmes or protected habitats","Recycling or less waste to landfill","Links each action to its effect on species"]],
+["C2 Structure and properties","Compare the structure and properties of diamond and graphite.",["Both are giant covalent carbon","Diamond: four bonds per atom, very hard","Graphite: three bonds per atom, in layers","Weak forces between layers, so they slide","Graphite has delocalised electrons and conducts","Both have high melting points because covalent bonds are strong"]],
+["C6 Equilibrium (Higher)","N2 + 3H2 <-> 2NH3 is exothermic in the forward direction. Explain how temperature and pressure affect the yield and rate.",["Lower temperature gives a higher yield","Because equilibrium shifts in the exothermic direction","But the rate is slower at low temperature","Higher pressure gives a higher yield","Because there are fewer gas molecules on the right","Higher pressure also raises the rate, but costs more"]],
+["C9 Atmosphere","Explain how the Earth's early atmosphere changed to become like today's.",["Volcanoes released carbon dioxide, water vapour and nitrogen","Water vapour condensed to form oceans","Carbon dioxide dissolved in the oceans","Carbon locked up in rocks and fossil fuels","Algae and plants photosynthesised","Oxygen increased and carbon dioxide decreased"]],
+["P2 Resistance practical","Describe how to investigate how the length of a wire affects its resistance.",["Circuit with ammeter in series and voltmeter in parallel","Change the length using crocodile clips and a ruler","Measure current and potential difference","Calculate R = V / I","Keep wire type, thickness and temperature the same","Switch off between readings, repeat, plot a graph"]],
+["P4 Radiation","Compare alpha, beta and gamma radiation, and explain which is best for use as a medical tracer.",["Alpha: helium nucleus, stopped by paper","Beta: electron, stopped by thin aluminium","Gamma: EM wave, reduced by thick lead or concrete","Alpha is the most ionising, gamma the least","Gamma passes out of the body to be detected","Short half-life so the dose is small"]],
+["P5 Terminal velocity","Explain the motion of a skydiver from jumping to reaching terminal velocity.",["At first weight is the only large force","So they accelerate downwards","Air resistance increases with speed","Resultant force and acceleration decrease","Air resistance becomes equal to weight","Resultant force is zero so speed is constant"]]
+])EXAM.push(["sci",t+" (6 marks)",6,8,"",qn,l]);
 function exam(q,s){clearInterval(timer);const [,title,marks,mins,ext,question,list]=q,key="d:"+title;let left=mins*60;S.draft=S.draft||{};
  const clock=el("div",{class:"mut"}),ta=el("textarea",{rows:"12",placeholder:"Plan in 3 lines, then write your answer"});ta.value=S.draft[key]||"";ta.oninput=()=>{S.draft[key]=ta.value;save()};
- const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();timer=setInterval(()=>{left--;tick()},1000);
+ const tick=()=>clock.textContent=left>0?`${marks} marks · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} left`:"Time. Finish your sentence.";tick();let off=false;timer=setInterval(()=>{if(off)return;left--;tick()},1000);
+ const more=btn("+5 minutes",()=>{left=Math.max(left,0)+300;tick()}),none=btn("No timer",()=>{off=!off;none.textContent=off?"Use timer":"No timer";off?clock.textContent=`${marks} marks · no timer`:tick()});
  const after=el("div"),done=btn("Finished: show mark checklist",()=>{if(ta.value.trim().length<40){after.replaceChildren(el("div",{class:"card no"},"Write your answer first."));return}clearInterval(timer);
   const boxes=list.map(x=>el("input",{type:"checkbox"})),res=el("div",{class:"mut"});if(!S.days.includes(day()))S.days.push(day());S.xp+=50;tally("exam",0);save();
   after.replaceChildren(el("div",{class:"card"},el("b",{},"Tick only what is really in your answer"),...list.map((x,i)=>el("label",{class:"tick"},boxes[i]," "+x))),
    btn("Check",()=>{const miss=list.filter((x,i)=>!boxes[i].checked);res.textContent=miss.length?"Now add these: "+miss.join("; "):"All covered. Ask a teacher to mark it, because a checklist cannot judge quality."},"main"),res)},"main");
- show(btn("← Back",()=>subject(s),"back"),el("h1",{},title),clock,ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
+ show(btn("← Back",()=>subject(s),"back"),el("h1",{},title),clock,el("div",{class:"row"},more,none),ext?el("div",{class:"card extract"},ext):"",el("div",{class:"card"},el("b",{},question)),ta,done,after)}
 
 const HER=false,REPORT_URL="https://script.google.com/macros/s/AKfycbzJTm9Rj3pqsJtd-OAflbZF0fGduNpzyC2HaRC_gjesbl4Xntiyw9xW-aoxUb_ZVQ/exec",KEY=HER?"gcseArcadeHer":"gcseArcade2",app=document.getElementById("app");
 let S={xp:0,best:{},box:{},mins:{},days:[],triple:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+{const at={};for(const b of BANK)for(const x of b[4])at[x[0]]=b[0]+":"+b[1]+"|"+x[0];const ids=new Set(Object.values(at));for(const k in S.box)if(k.includes("|")&&!ids.has(k)){const n=at[k.slice(k.indexOf("|")+1)];if(n&&!S.box[n])S.box[n]=S.box[k];if(n)delete S.box[k]}const ren={"Business: location":"1 Real world: location","Business: motivation":"4 HR: motivation","Sociology: education":"3 Education: preparing for work","Sociology: family":"2 Families: nuclear family"};for(const a in ren)for(const m of[" (6 marks)"," (9 marks)"," (12 marks)"]){const o="d:"+a+m,w="d:"+ren[a]+m;if(S.draft?.[o]&&!S.draft[w]){S.draft[w]=S.draft[o];delete S.draft[o]}}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const day=()=>new Date().toLocaleDateString("en-CA");
 setInterval(()=>{if(!document.hidden&&Date.now()-touched<90000){S.mins[day()]=(S.mins[day()]||0)+.25;save()}},15000);
@@ -658,7 +1011,7 @@ const show=(...k)=>{app.replaceChildren(...k);scrollTo(0,0)};
 const SUBJ={maths:"Maths (Edexcel Foundation)",eng:"English (AQA)",sci:"Science (AQA)",bus:"Business (AQA)",soc:"Sociology (AQA)",rs:"RS (AQA)"};
 const allow=f=>!(f==="T"&&!S.triple);
 function topics(s){if(s==="maths")return MATHS.filter(m=>!m[3]).map(m=>({id:"m:"+m[0],name:m[0],note:m[1],watch:m[2],gen:m[4]}));
- return BANK.filter(b=>b[0]===s&&!(S.off||{})[b[1]]).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],qs:b[4].filter(x=>allow(x[6]))}))}
+ return BANK.filter(b=>b[0]===s&&!(S.off||{})[b[1]]).map(b=>({id:s+":"+b[1],name:b[1],note:b[2],watch:b[3],gen:b[5],qs:b[4].filter(x=>allow(x[6]))}))}
 const all=()=>Object.keys(SUBJ).flatMap(topics);
 function make(t,i){if(t.gen){const [text,a,w,why]=t.gen();return{id:t.id,t,text,a,opts:shuffle([a,...w]),why}}
  const x=t.qs[i??Math.floor(Math.random()*t.qs.length)];return{id:t.id+"|"+x[0],t,text:x[0],a:x[1],opts:shuffle(x.slice(1,5)),why:x[5]}}
@@ -676,7 +1029,7 @@ maths:[["Number",n=>has(n,"Negatives","Decimals","Factors","Rounding","Bounds","
 eng:[["Language",n=>has(n,"Language")],["Literature",n=>!has(n,"Language")]],
 sci:[["Biology Paper 1",n=>/^B[1-4] /.test(n)||has(n,"Biology: osmosis")],["Biology Paper 2",n=>/^B[5-7] /.test(n)||has(n,"Biology: blood","Biology: natural")],["Chemistry Paper 1",n=>/^C[1-5] /.test(n)||has(n,"Chemistry: electrolysis","Chemistry: making")],["Chemistry Paper 2",n=>/^C([6-9]|10) /.test(n)||has(n,"Chemistry: rates")],["Physics Paper 1",n=>/^P[1-4] /.test(n)||has(n,"Physics: specific")],["Physics Paper 2",n=>/^P[5-7] /.test(n)||has(n,"Physics: stopping")],["Practicals and more",n=>true]],
 rs:[["Christianity",n=>has(n,"Christianity")],["Islam",n=>has(n,"Islam")],["Themes",n=>has(n,"Theme")]]};
-function grouped(s,list,name){const g=[...(GROUPS[s]||[]),["All topics",()=>true]],used=new Set;return g.map(([t,f])=>{const m=list.filter(x=>!used.has(x)&&f(name(x)));m.forEach(x=>used.add(x));return[t,m]}).filter(x=>x[1].length)}
+function grouped(s,list,name){const g=[...(GROUPS[s]||[]),["All topics",()=>true]],used=new Set;return g.map(([t,f])=>{const m=list.filter(x=>!used.has(x)&&f(name(x)));m.forEach(x=>used.add(x));const no=x=>+(name(x).match(/^[BCP]?(\d+) /)?.[1]||99);return[t,m.sort((p,q)=>no(p)-no(q))]}).filter(x=>x[1].length)}
 const OPEN={};
 function folds(s,tab,list,name,row){const gs=grouped(s,list,name);return gs.map(([title,items])=>{const key=s+tab+title,d=el("details",{},el("summary",{},title,el("span",{},`${items.length} ${(tab==="exam"?"question":"topic")+(items.length===1?"":"s")}`)),...items.map(row));d.open=OPEN[key]??gs.length===1;d.ontoggle=()=>OPEN[key]=d.open;return d})}
 const seen=t=>t.gen?(S.box[t.id]?"✓ tried":""):(n=>n?`${n}/${t.qs.length} right`:"")(t.qs.filter(x=>S.box[t.id+"|"+x[0]]?.n>0).length);
@@ -685,7 +1038,7 @@ function home(){clearInterval(timer);report();const d=due(),stat=(n,l)=>el("div"
  show(el("h1",{},"GCSE Arcade"),el("div",{class:"stats"},stat(streak(),"day streak"),stat(S.xp,"XP"),stat(Math.round(S.mins[day()]||0),"min today")),
  el("h2",{},"Today"),el("div",{class:"card"},el("b",{},d.length?`${d.length} questions to bring back`:"Nothing to review yet"),el("div",{class:"mut"},d.length?"Do these first.":"Pick a subject below. Anything you get wrong comes back here."),d.length?btn("Start review",()=>run(shuffle(d).slice(0,20),"Review"),"main"):""),
  el("h2",{},"Subjects"),el("div",{class:"subs"},...Object.keys(SUBJ).map(k=>el("button",{class:"sub",style:`--c:${META[k][2]}`,onclick:()=>subject(k,"topics")},el("b",{},META[k][0]),el("span",{},META[k][1])))),
- el("h2",{},"60 second blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))),HER&&REPORT_URL?el("p",{class:"mut"},"A weekly summary of your practice (minutes and scores) is emailed to your brother."):"")}
+ el("h2",{},"2 minute blitz"),el("div",{class:"row"},...[...Object.keys(SUBJ),"mix"].map(k=>btn(`${META[k]?.[0]||"Everything"}${S.best[k]?" · "+S.best[k]:""}`,()=>blitz(k)))),HER&&REPORT_URL?el("p",{class:"mut"},"A weekly summary of your practice (minutes and scores) is emailed to your brother."):"")}
 let TAB="topics";
 function subject(s,tab){clearInterval(timer);TAB=tab||TAB;const qs=EXAM.filter(q=>q[0]===s&&!(S.off||{})[q[7]]);if(!EXAM.some(q=>q[0]===s))TAB="topics";
  const themes=BANK.filter(b=>b[0]==="rs"&&b[1].startsWith("Theme")).map(b=>b[1]);let pick="";
@@ -701,13 +1054,13 @@ function run(list,title,typed){let i=0,right=0;const next=()=>{if(i>=list.length
   fb.replaceChildren(el("div",{class:"card "+(ok?"ok":"no")},el("b",{},ok?"Correct. ":`Not yet. Answer: ${c.a}. `),c.why),btn("Next",next,"main"))};
  if(typed&&/^-?[\d./]+$/.test(c.a)){const inp=el("input",{inputmode:"text",placeholder:"Type your answer",autocomplete:"off"});inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.stopPropagation();answer(inp.value,inp)}};box.append(inp,btn("Check",()=>inp.value.trim()&&answer(inp.value,inp)))}
  else c.opts.forEach(o=>{const b=btn(o,()=>answer(o,b));box.append(b)});
- show(btn("← Quit",home,"back"),el("div",{class:"mut"},`${title} · ${i} of ${list.length}`),el("h2",{},c.text),box,fb);box.querySelector("input")?.focus()};next()}
-function blitz(k){const pool=k==="mix"?all():topics(k);let score=0,combo=0,left=60;
+ show(btn("← Quit",home,"back"),el("div",{class:"mut"},`${title} · ${i} of ${list.length}`),el("h3",{class:"q"},c.text),box,fb);box.querySelector("input")?.focus()};next()}
+function blitz(k){const pool=k==="mix"?all():topics(k);let score=0,combo=0,left=120,hold=false;
  const head=el("div",{class:"mut"}),body=el("div");const draw=()=>head.textContent=`${left}s · score ${score} · combo x${1+Math.floor(combo/3)}`;
  const next=()=>{const c=make(pool[Math.floor(Math.random()*pool.length)]),g=el("div",{class:"grid"});let done=false;
   c.opts.forEach(o=>{const b=btn(o,()=>{if(done||left<=0)return;done=true;const ok=o===c.a;mark(c.id,ok);if(ok){score+=1+Math.floor(combo/3);combo++}else combo=0;b.classList.add(ok?"ok":"no");draw();
-   if(!ok)g.append(el("div",{class:"card"},`${c.a}. ${c.why}`));setTimeout(()=>left>0&&next(),ok?350:1800)});g.append(b)});body.replaceChildren(el("h2",{},c.text),g)};
- clearInterval(timer);timer=setInterval(()=>{left--;draw();if(left<=0){clearInterval(timer);const nb=score>(S.best[k]||0);if(nb){S.best[k]=score;save()}show(el("h1",{},`Score ${score}`),el("div",{class:"card"},nb?"New best!":`Best: ${S.best[k]||0}`),btn("Play again",()=>blitz(k),"main"),btn("Home",home))}},1000);
+   if(ok)setTimeout(()=>left>0&&next(),350);else{hold=true;g.append(el("div",{class:"card"},el("b",{},`${c.a}. `),c.why,el("div",{class:"mut"},"Clock stopped. Take your time.")),btn("Next",()=>{hold=false;next()},"main"))}});g.append(b)});body.replaceChildren(el("h3",{class:"q"},c.text),g)};
+ clearInterval(timer);timer=setInterval(()=>{if(hold)return;left--;draw();if(left<=0){clearInterval(timer);const nb=score>(S.best[k]||0);if(nb){S.best[k]=score;save()}show(el("h1",{},`Score ${score}`),el("div",{class:"card"},nb?"New best!":`Best: ${S.best[k]||0}`),btn("Play again",()=>blitz(k),"main"),btn("Home",home))}},1000);
  show(btn("← Quit",home,"back"),head,body);draw();next()}
 home();
 </script></body></html>
